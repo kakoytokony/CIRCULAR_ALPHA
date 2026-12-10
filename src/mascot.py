@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import base64
+import html
 import json
 import logging
 import time
 import uuid
+from functools import lru_cache
 from pathlib import Path
 
 import requests
@@ -20,6 +22,54 @@ _MAX_HISTORY_ITEMS = 6
 _MAX_CONTEXT_CHARS = 2400
 _FRIENDLY_API_ERROR = "I’m having trouble reaching Alpha-chan right now. Please try again in a moment."
 _LOGGER = logging.getLogger(__name__)
+
+
+# --- Alpha-chan Monitor (sidebar status window) ------------------------------------
+MOODS = ("chill", "analyzing", "worried", "panic")
+_MOOD_BADGE = {"chill": "ok", "analyzing": "info", "worried": "warn", "panic": "risk"}
+_SPRITE_DIR = Path(__file__).resolve().parents[1] / "assets" / "mascot"
+
+
+def mascot_mood(shock_pct: float, worst_drawdown_pct: float | None = None, red_triggers: int | None = None) -> str:
+    """Display-only mood from the current scenario (no model is changed or re-run).
+
+    The shock slider sets the level (<= 40% chill, <= 60% analyzing, <= 85% worried,
+    else panic); a worst modelled drawdown of -15% or deeper, or 3+ red Bubble Radar
+    triggers, raises it one step.
+    """
+    level = 0 if shock_pct <= 40 else 1 if shock_pct <= 60 else 2 if shock_pct <= 85 else 3
+    if (worst_drawdown_pct is not None and worst_drawdown_pct <= -15) or (red_triggers or 0) >= 3:
+        level = min(level + 1, 3)
+    return MOODS[level]
+
+
+@lru_cache(maxsize=len(MOODS))
+def _sprite_uri(mood: str) -> str:
+    path = _SPRITE_DIR / f"alpha_{mood}.png"
+    if not path.exists():
+        return ""
+    return "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+
+
+def render_status_monitor(t: Translator, mood: str, line: str) -> None:
+    """Sidebar window: sprite, status badge and a one-line retro speech bubble."""
+    from src.ui.layout import badge, window  # local import: layout imports streamlit theme helpers
+
+    mood = mood if mood in MOODS else "analyzing"
+    status = t(f"mascot.monitor.status.{mood}")
+    uri = _sprite_uri(mood)
+    sprite = (
+        f'<img class="ca-monitor__sprite" src="{uri}" alt="{html.escape(t("mascot.monitor.alt", status=status))}">'
+        if uri else ""
+    )
+    with window("monitor", t("mascot.monitor.title")):
+        st.html(
+            f'<div class="ca-monitor ca-monitor--{mood}" role="status" aria-live="polite">'
+            f'<div class="ca-monitor__stage">{sprite}</div>'
+            f'<div class="ca-monitor__badge">{badge(status, _MOOD_BADGE[mood])}</div>'
+            f'<p class="ca-monitor__bubble">{html.escape(line)}</p>'
+            "</div>"
+        )
 
 
 def _clean_key(value: object) -> str:
@@ -196,19 +246,19 @@ def render_mascot(lang: str, context_summary: dict) -> None:
     # Colours and fonts come from the design-system tokens (src/ui/palette.py).
     st.html(
         f'''<style>
-        .st-key-alpha-mascot-widget {{ position:fixed; right:28px; bottom:28px; z-index:2147483647; width:96px; }}
+        .st-key-alpha-mascot-widget {{ position:fixed; right:28px; bottom:78px; z-index:2147483647; width:96px; }}
         .st-key-alpha-mascot-widget button {{ width:96px; height:96px; padding:0; border:2px solid var(--ca-rule-strong); border-radius:4px; {asset_background} image-rendering:pixelated; cursor:pointer; box-shadow:3px 3px 0 var(--ca-bar-strong); transition:transform 120ms ease, box-shadow 120ms ease; }}
         .st-key-alpha-mascot-widget button:hover {{ transform:translate(-2px,-2px); box-shadow:5px 5px 0 var(--ca-bar-strong); border-color:var(--ca-accent); }}
         .st-key-alpha-mascot-widget button:active {{ transform:translate(2px,2px); box-shadow:none; }}
         .st-key-alpha-mascot-widget button:focus-visible {{ outline:2px solid var(--ca-accent); outline-offset:3px; }}
         .st-key-alpha-mascot-widget button p {{ display:{'none' if asset else 'block'}; color:var(--ca-ink); font-size:11px; line-height:1.2; }}
-        .st-key-alpha-chat-panel {{ box-sizing:border-box; position:fixed; right:28px; bottom:140px; z-index:2147483646; width:min(370px,calc(100vw - 32px)); max-height:calc(100dvh - 164px); overflow-y:auto; padding:0 0 12px; gap:10px; background:var(--ca-surface); border:2px solid var(--ca-rule-strong); border-radius:3px; box-shadow:3px 3px 0 var(--ca-bar-strong); }}
+        .st-key-alpha-chat-panel {{ box-sizing:border-box; position:fixed; right:28px; bottom:190px; z-index:2147483646; width:min(370px,calc(100vw - 32px)); max-height:calc(100dvh - 214px); overflow-y:auto; padding:0 0 12px; gap:10px; background:var(--ca-surface); border:2px solid var(--ca-rule-strong); border-radius:3px; box-shadow:3px 3px 0 var(--ca-bar-strong); }}
         .st-key-alpha-chat-panel > :not(:first-child) {{ padding-left:12px; padding-right:12px; }}
         .st-key-alpha-chat-head {{ background:var(--ca-bar); border-bottom:2px solid var(--ca-rule-strong); padding:4px 6px 4px 12px; justify-content:space-between; position:sticky; top:0; z-index:2; }}
         .st-key-alpha-chat-head button {{ min-height:1.6rem; height:1.6rem; width:1.8rem; padding:0; border:1.5px solid var(--ca-rule-strong); border-radius:2px; background:var(--ca-surface); box-shadow:1px 1px 0 var(--ca-rule); font-family:var(--ca-font-mono); }}
         .st-key-alpha-chat-panel [data-testid="stChatMessage"] {{ padding:.25rem .45rem; margin:0 0 .2rem; background:var(--ca-bg); border:1px solid var(--ca-bar); border-radius:2px; }}
         .st-key-alpha-chat-panel [data-testid="stChatMessageContent"] {{ padding:.2rem .4rem; }}
-        @media (max-width:700px) {{ .st-key-alpha-mascot-widget {{ right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); width:84px; }} .st-key-alpha-mascot-widget button {{ width:84px; height:84px; }} .st-key-alpha-chat-panel {{ right:12px; bottom:calc(108px + env(safe-area-inset-bottom)); width:calc(100vw - 24px); max-height:calc(100dvh - 124px); }} }}
+        @media (max-width:700px) {{ .st-key-alpha-mascot-widget {{ right:12px; bottom:calc(62px + env(safe-area-inset-bottom)); width:84px; }} .st-key-alpha-mascot-widget button {{ width:84px; height:84px; }} .st-key-alpha-chat-panel {{ right:12px; bottom:calc(158px + env(safe-area-inset-bottom)); width:calc(100vw - 24px); max-height:calc(100dvh - 124px); }} }}
         </style>'''
     )
     with st.container(key="alpha-mascot-widget"):

@@ -692,5 +692,18 @@
   "v3.analog.matrix.caption": {"en": "Live metrics from data/raw/volumes_core.csv; debt from the J.P. Morgan bond matrix (printed totals); Blue Wave reaction from WSJ (Nov 5, 2026).", "ru": "Текущие метрики из data/raw/volumes_core.csv; долг из облигационной матрицы J.P. Morgan (напечатанные итоги); реакция на «Синюю волну» — WSJ (5 ноября 2026)."},
   "v3.analog.matrix.blue_wave": {"en": "'Blue Wave' state policies (Nov 3, 2026)", "ru": "Политика штатов после «Синей волны» (3 ноября 2026)"},
   "v3.analog.matrix.blue_wave_caption": {"en": "{source}; 42/45 local ballots passed or leading.", "ru": "{source}; 42 из 45 местных голосований приняты или лидируют."},
-  "v3.analog.matrix.literature": {"en": "Literature reference matrix", "ru": "Матрица литературы"}
+  "v3.analog.matrix.literature": {"en": "Literature reference matrix", "ru": "Матрица литературы"},
+
+  "mascot.monitor.title": {"en": "Alpha-chan // status", "ru": "Альфа-чан // статус"},
+  "mascot.monitor.alt": {"en": "Alpha-chan, status: {status}", "ru": "Альфа-чан, статус: {status}"},
+  "mascot.monitor.status.chill": {"en": "CALM", "ru": "СПОКОЙНО"},
+  "mascot.monitor.status.analyzing": {"en": "ANALYZING", "ru": "АНАЛИЗ"},
+  "mascot.monitor.status.worried": {"en": "ELEVATED", "ru": "ТРЕВОГА"},
+  "mascot.monitor.status.panic": {"en": "MELTDOWN", "ru": "ОБВАЛ"},
+  "mascot.monitor.line.chill": {"en": "A {shock}% hit to {company}? The web absorbs it: the worst modelled drawdown is only −{dd:.1f}%. Tea time.", "ru": "Удар {shock}% по {company}? Сеть его гасит: худшая модельная просадка всего −{dd:.1f}%. Можно пить чай."},
+  "mascot.monitor.line.analyzing": {"en": "Tracing the {shock}% shock from {company}… {top} takes the hardest hit at −{dd:.1f}%.", "ru": "Отслеживаю шок {shock}% от {company}… сильнее всех задета {top}: −{dd:.1f}%."},
+  "mascot.monitor.line.worried": {"en": "This is getting serious: {top} is down {dd:.1f}% after the {shock}% shock to {company}.", "ru": "Становится серьёзно: {top} теряет {dd:.1f}% после шока {shock}% по {company}."},
+  "mascot.monitor.line.panic": {"en": "Meltdown! A {shock}% collapse at {company} drags {top} down {dd:.1f}%. Hedges on!", "ru": "Обвал! Крах {company} на {shock}% тянет {top} вниз на {dd:.1f}%. Включаем хеджи!"},
+  "mascot.monitor.line.empty": {"en": "A {shock}% shock to {company} reaches no one in this network. Nothing to worry about yet.", "ru": "Шок {shock}% по {company} никого в этой сети не задевает. Пока волноваться не о чем."},
+  "mascot.monitor.line.bubble": {"en": "Bubble Radar: {reds} of 5 triggers red.", "ru": "Радар пузыря: {reds} из 5 триггеров красные."}
 }

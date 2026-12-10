@@ -25,8 +25,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.i18n import Translator
-from src.mascot import render_mascot
-from src.ui.charts import show_chart
+from src.mascot import mascot_mood, render_mascot, render_status_monitor
+from src.ui.charts import cached_figure, show_chart
 from src.ui.layout import (
     badge,
     callout,
@@ -132,6 +132,94 @@ def oos_cluster_portfolio_comparison(*args, **kwargs):
     return _oos_cluster_portfolio_comparison(*args, **kwargs)
 
 
+# Rerun speed: the same pure functions, memoised on their (hashable) inputs. Results are
+# returned unchanged; a slider move only recomputes what actually depends on it.
+_describe_cycle_amounts = describe_cycle_amounts
+_run_contagion_stress_test = run_contagion_stress_test
+_build_risk_features = build_risk_features
+_kmeans_multistart = kmeans_multistart
+_build_equal_weight_basket = build_equal_weight_basket
+_run_canary_lookahead_test = run_canary_lookahead_test
+_run_rule_backtest = run_rule_backtest
+_cost_sensitivity_and_breakeven = cost_sensitivity_and_breakeven
+_subperiod_and_startdate_check = subperiod_and_startdate_check
+_parameter_neighbors_check = parameter_neighbors_check
+
+
+@st.cache_data(show_spinner=False, max_entries=16)
+def describe_cycle_amounts(*args, **kwargs):
+    return _describe_cycle_amounts(*args, **kwargs)
+
+
+# The price table is large; instead of re-hashing it on every call, these wrappers key
+# on ``prices_token`` (source mode + snapshot version / live fetch time) and receive
+# the table itself as ``_prices``, which st.cache_data does not hash.
+@st.cache_data(show_spinner=False, max_entries=64)
+def run_contagion_stress_test(*, prices_token: str, _prices, **kwargs):
+    return _run_contagion_stress_test(prices=_prices, **kwargs)
+
+
+@st.cache_data(show_spinner=False, max_entries=16)
+def build_risk_features(prices_token: str, _prices, **kwargs):
+    return _build_risk_features(_prices, **kwargs)
+
+
+@st.cache_data(show_spinner=False, max_entries=32)
+def kmeans_multistart(*args, **kwargs):
+    return _kmeans_multistart(*args, **kwargs)
+
+
+@st.cache_data(show_spinner=False, max_entries=8)
+def build_equal_weight_basket(prices_token: str, _prices, tickers):
+    return _build_equal_weight_basket(_prices, tickers)
+
+
+@st.cache_data(show_spinner=False, max_entries=8)
+def run_canary_lookahead_test(*args, **kwargs):
+    return _run_canary_lookahead_test(*args, **kwargs)
+
+
+@st.cache_data(show_spinner=False, max_entries=64)
+def run_rule_backtest(*args, **kwargs):
+    return _run_rule_backtest(*args, **kwargs)
+
+
+@st.cache_data(show_spinner=False, max_entries=64)
+def cost_sensitivity_and_breakeven(*args, **kwargs):
+    return _cost_sensitivity_and_breakeven(*args, **kwargs)
+
+
+@st.cache_data(show_spinner=False, max_entries=64)
+def subperiod_and_startdate_check(*args, **kwargs):
+    return _subperiod_and_startdate_check(*args, **kwargs)
+
+
+@st.cache_data(show_spinner=False, max_entries=64)
+def parameter_neighbors_check(*args, **kwargs):
+    return _parameter_neighbors_check(*args, **kwargs)
+
+
+def _price_snapshot_version() -> float:
+    """Newest mtime of the offline CSV snapshot: a daily data refresh invalidates the cache."""
+    raw = BASE_DIR / "data" / "raw"
+    return max((p.stat().st_mtime for p in raw.glob("*.csv")), default=0.0)
+
+
+@st.cache_data(show_spinner=False, max_entries=4)
+def _offline_prices(snapshot_version: float):
+    return load_prices_with_live_option(live_mode=False)
+
+
+@st.cache_data(show_spinner=False, ttl=900, max_entries=1)
+def _live_prices():
+    return load_prices_with_live_option(live_mode=True)
+
+
+def load_prices(live_mode: bool):
+    """Cache key depends on the data-source mode: live (15-minute TTL) vs offline snapshot."""
+    return _live_prices() if live_mode else _offline_prices(_price_snapshot_version())
+
+
 _DATE_RANGE = re.compile(r"(\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2})")
 
 
@@ -160,6 +248,55 @@ def localize_subperiod(raw: str) -> str:
     return t.value("e4", raw)
 
 
+@cached_figure()
+def network_figure(net_df: pd.DataFrame, selected_name: str, hop_by_name: dict, lang_code: str):
+    """Contagion network (same layout and styling); memoised because it does not
+    depend on the shock size, only on the company, the link filter and the hop map."""
+    tt = Translator(lang_code)
+    graph = nx.DiGraph()
+    graph.add_edges_from((str(r.source_company), str(r.target_company)) for r in net_df.itertuples())
+    pos = nx.spring_layout(graph, seed=42, k=2.4, iterations=120)
+    fig_net, annotations, pair_cnt = go.Figure(), [], {}
+    for _, row in net_df.iterrows():
+        s, tgt = str(row.source_company), str(row.target_company)
+        if s not in pos or tgt not in pos:
+            continue
+        rep = pair_cnt.get((s, tgt), 0); pair_cnt[(s, tgt)] = rep + 1
+        points = curved_arc_points(*pos[s], *pos[tgt], rep)
+        connected = selected_name in (s, tgt) or hop_by_name.get(s, 99) <= 1 or hop_by_name.get(tgt, 99) <= 1
+        color = EDGE_COLORS.get(str(row.relationship_type).lower(), EDGE_FALLBACK)
+        dash = "solid" if str(row.evidence_status).lower() == "confirmed" else "dot"
+        fig_net.add_trace(go.Scatter(x=[p[0] for p in points], y=[p[1] for p in points], mode="lines", line=dict(color=color, width=2.8 if connected else 1.2, dash=dash), opacity=1.0 if connected else 0.18, hoverinfo="skip", showlegend=False))
+        mid = len(points) // 2; p0, p1 = points[max(0, mid - 1)], points[mid]
+        mx, my = arc_midpoint(*pos[s], *pos[tgt], rep)
+        amount = format_money(row.amount) if pd.notna(row.amount) else tt("common.not_disclosed")
+        hover = tt(
+            "contagion.network.hover_edge",
+            source=html.escape(s), target=html.escape(tgt),
+            relationship=html.escape(tt.value("rel", row.relationship_type)),
+            amount=html.escape(str(amount)),
+            evidence=html.escape(tt.value("evidence", row.evidence_status)),
+            source_title=html.escape(str(row.source_title)),
+        )
+        fig_net.add_trace(go.Scatter(x=[mx], y=[my], mode="markers", marker=dict(size=14, color="rgba(0,0,0,0.01)"), customdata=[hover], hovertemplate="%{customdata}<extra></extra>", showlegend=False))
+        annotations.append(dict(x=p1[0], y=p1[1], ax=p0[0], ay=p0[1], xref="x", yref="y", axref="x", ayref="y", showarrow=True, arrowhead=2, arrowsize=1.4, standoff=14, arrowcolor=color, opacity=1.0 if connected else 0.2))
+    names = list(graph.nodes())
+    colors, sizes = [], []
+    for name in names:
+        hop = hop_by_name.get(name, 99)
+        if name == selected_name: colors.append(NODE_COLORS["selected"]); sizes.append(36)
+        elif hop == 1: colors.append(NODE_COLORS["hop1"]); sizes.append(26)
+        elif hop == 2: colors.append(NODE_COLORS["hop2"]); sizes.append(20)
+        else: colors.append(NODE_COLORS["other"]); sizes.append(15)
+    node_hover = [
+        tt("contagion.network.hover_node", name=html.escape(n), hop=hop_by_name.get(n, tt("common.unconnected")))
+        for n in names
+    ]
+    fig_net.add_trace(go.Scatter(x=[pos[n][0] for n in names], y=[pos[n][1] for n in names], mode="markers+text", text=names, textposition="top center", textfont=dict(size=11, color=COLORS["ink"]), marker=dict(size=sizes, color=colors, line=dict(width=1.5, color=COLORS["rule-strong"])), hovertext=node_hover, hovertemplate="%{hovertext}<extra></extra>", showlegend=False))
+    fig_net.update_layout(height=620, xaxis=dict(visible=False), yaxis=dict(visible=False), margin=dict(l=35, r=35, t=20, b=20), annotations=annotations)
+    return fig_net
+
+
 def ticker_label(ticker: str) -> str:
     """Display label for rows without a ticker (the data values stay in English)."""
     if ticker == RECENT_IPO_LABEL:
@@ -179,6 +316,7 @@ with st.sidebar:
             help=t("side.live_help"),
         )
         callout("side-notice", t("side.notice"), kind="assume", label=t("badge.notice"))
+    monitor_slot = st.container()  # Alpha-chan Monitor, filled once the scenario is computed
     # Scenario-specific evidence and sentiment controls live in the hero tab.
     confirmed_only_global = False
     include_unverified_news = False
@@ -188,7 +326,8 @@ companies = load_companies()
 relationships = load_relationships()
 financials = load_financials()
 dictionary = load_dictionary()
-prices, price_status = load_prices_with_live_option(live_mode=live_mode)
+prices, price_status = load_prices(live_mode)
+prices_token = f"{'live' if live_mode else 'offline'}|{price_status}|{_price_snapshot_version()}"
 news_feed = load_news_feed()
 sentiment_map = get_company_sentiment_map(news_feed, include_unverified=include_unverified_news)
 validation = validate_data(companies, relationships)
@@ -257,7 +396,8 @@ with tab_contagion:
         relationships=relationships,
         financials=financials,
         failed_company_id=failed_cid,
-        prices=prices,
+        prices_token=prices_token,
+        _prices=prices,
         shock_severity=shock_pct / 100.0,
         damping=damping,
         confirmed_only=confirmed_only_scenario,
@@ -281,51 +421,10 @@ with tab_contagion:
             ("neutral dotted", t("legend.edge.provisional")),
         ], lines=True)
         if not net_df.empty:
-            graph = nx.DiGraph()
-            graph.add_edges_from((str(r.source_company), str(r.target_company)) for r in net_df.itertuples())
-            pos = nx.spring_layout(graph, seed=42, k=2.4, iterations=120)
             hop_by_name = {selected_name: 0}
             if not impact_df.empty:
-                hop_by_name.update(dict(zip(impact_df.company_name, impact_df.hops)))
-            fig_net, annotations, pair_cnt = go.Figure(), [], {}
-            for _, row in net_df.iterrows():
-                s, tgt = str(row.source_company), str(row.target_company)
-                if s not in pos or tgt not in pos:
-                    continue
-                rep = pair_cnt.get((s, tgt), 0); pair_cnt[(s, tgt)] = rep + 1
-                points = curved_arc_points(*pos[s], *pos[tgt], rep)
-                connected = selected_name in (s, tgt) or hop_by_name.get(s, 99) <= 1 or hop_by_name.get(tgt, 99) <= 1
-                color = EDGE_COLORS.get(str(row.relationship_type).lower(), EDGE_FALLBACK)
-                dash = "solid" if str(row.evidence_status).lower() == "confirmed" else "dot"
-                fig_net.add_trace(go.Scatter(x=[p[0] for p in points], y=[p[1] for p in points], mode="lines", line=dict(color=color, width=2.8 if connected else 1.2, dash=dash), opacity=1.0 if connected else 0.18, hoverinfo="skip", showlegend=False))
-                mid = len(points) // 2; p0, p1 = points[max(0, mid - 1)], points[mid]
-                mx, my = arc_midpoint(*pos[s], *pos[tgt], rep)
-                amount = format_money(row.amount) if pd.notna(row.amount) else t("common.not_disclosed")
-                hover = t(
-                    "contagion.network.hover_edge",
-                    source=html.escape(s), target=html.escape(tgt),
-                    relationship=html.escape(t.value("rel", row.relationship_type)),
-                    amount=html.escape(str(amount)),
-                    evidence=html.escape(t.value("evidence", row.evidence_status)),
-                    source_title=html.escape(str(row.source_title)),
-                )
-                fig_net.add_trace(go.Scatter(x=[mx], y=[my], mode="markers", marker=dict(size=14, color="rgba(0,0,0,0.01)"), customdata=[hover], hovertemplate="%{customdata}<extra></extra>", showlegend=False))
-                annotations.append(dict(x=p1[0], y=p1[1], ax=p0[0], ay=p0[1], xref="x", yref="y", axref="x", ayref="y", showarrow=True, arrowhead=2, arrowsize=1.4, standoff=14, arrowcolor=color, opacity=1.0 if connected else 0.2))
-            names = list(graph.nodes())
-            colors, sizes = [], []
-            for name in names:
-                hop = hop_by_name.get(name, 99)
-                if name == selected_name: colors.append(NODE_COLORS["selected"]); sizes.append(36)
-                elif hop == 1: colors.append(NODE_COLORS["hop1"]); sizes.append(26)
-                elif hop == 2: colors.append(NODE_COLORS["hop2"]); sizes.append(20)
-                else: colors.append(NODE_COLORS["other"]); sizes.append(15)
-            node_hover = [
-                t("contagion.network.hover_node", name=html.escape(n), hop=hop_by_name.get(n, t("common.unconnected")))
-                for n in names
-            ]
-            fig_net.add_trace(go.Scatter(x=[pos[n][0] for n in names], y=[pos[n][1] for n in names], mode="markers+text", text=names, textposition="top center", textfont=dict(size=11, color=COLORS["ink"]), marker=dict(size=sizes, color=colors, line=dict(width=1.5, color=COLORS["rule-strong"])), hovertext=node_hover, hovertemplate="%{hovertext}<extra></extra>", showlegend=False))
-            fig_net.update_layout(height=620, xaxis=dict(visible=False), yaxis=dict(visible=False), margin=dict(l=35, r=35, t=20, b=20), annotations=annotations)
-            show_chart(fig_net, key="chart_network")
+                hop_by_name.update({str(k): int(v) for k, v in zip(impact_df.company_name, impact_df.hops)})
+            show_chart(network_figure(net_df, selected_name, hop_by_name, lang), key="chart_network")
         callout("contagion-network-meaning", t("contagion.network.meaning"), kind="note", label=t("badge.plain"))
         if not apply_news:
             callout("contagion-quant-only", t("contagion.quant_only"), kind="assume", label=t("badge.mode"))
@@ -498,7 +597,7 @@ with tab_cluster:
         st.markdown(t("cluster.method"))
         cl_k = st.slider(t("cluster.k"), min_value=2, max_value=4, value=3, key="ctl_k")
 
-    feats = build_risk_features(prices, benchmark="SPY")
+    feats = build_risk_features(prices_token, prices, benchmark="SPY")
     z_feats, _, _ = standardize_features(feats)
     labels_k, _, wcss_k = kmeans_multistart(z_feats.to_numpy(), k=cl_k, nstart=100, seed=42)
     feats_plot = feats.copy()
@@ -563,8 +662,8 @@ with tab_cluster:
     hier = hierarchical_residual_clustering(prices, benchmark="SPY", k=cl_k)
 
     # Time stability ARI
-    f_early = build_risk_features(prices, start_date="2023-01-03", end_date="2024-12-31")
-    f_late = build_risk_features(prices, start_date="2025-01-01", end_date="2026-10-08")
+    f_early = build_risk_features(prices_token, prices, start_date="2023-01-03", end_date="2024-12-31")
+    f_late = build_risk_features(prices_token, prices, start_date="2025-01-01", end_date="2026-10-08")
     common_t = sorted(set(f_early.index) & set(f_late.index))
     z_e, _, _ = standardize_features(f_early.loc[common_t])
     z_l, _, _ = standardize_features(f_late.loc[common_t])
@@ -632,7 +731,7 @@ with tab_cluster:
 # TAB 3: RULE LAB & EVIDENCE PACK (GA2)
 # ===========================================================================
 with tab_rule:
-    basket_df = build_equal_weight_basket(prices, ["AMD", "MSFT", "NVDA"])
+    basket_df = build_equal_weight_basket(prices_token, prices, ["AMD", "MSFT", "NVDA"])
     price_series = basket_df["basket_price"]
     canary_ok = run_canary_lookahead_test(price_series, lookback=20, split_idx=120)
 
@@ -822,6 +921,23 @@ with tab_domino:
     _v3_context.update(render_domino_tab(t) or {})
 with tab_analog:
     _v3_context.update(render_analog_tab(t) or {})
+
+# Sidebar Alpha-chan Monitor: mood and line read from the scenario already computed above.
+_reds = _v3_context.get("bubble_radar", {}).get("red_triggers")
+_worst = float(impact_df["scenario_drawdown_quant_pct"].min()) if not impact_df.empty else None
+_mood = mascot_mood(shock_pct, _worst, _reds)
+if _worst is None:
+    _line = t("mascot.monitor.line.empty", company=selected_name, shock=shock_pct)
+else:
+    _top = impact_df.sort_values("scenario_drawdown_quant_pct").iloc[0]
+    _line = t(
+        f"mascot.monitor.line.{_mood}",
+        company=selected_name, shock=shock_pct, top=str(_top["company_name"]), dd=abs(_worst),
+    )
+if _reds:
+    _line += " " + t("mascot.monitor.line.bubble", reds=_reds)
+with monitor_slot:
+    render_status_monitor(t, _mood, _line)
 
 # Floating offline guide: values are assembled from the live Tab 1 scenario.
 _mascot_context = {"current_tab_insights": "Cluster Lens, Rule Lab, and News Agent are available in the tabs."}

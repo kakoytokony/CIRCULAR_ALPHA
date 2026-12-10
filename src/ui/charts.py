@@ -95,15 +95,9 @@ def register_plotly_theme() -> None:
     px.defaults.color_continuous_scale = SEQUENTIAL_SCALE
 
 
-def show_chart(fig, *, key: str | None = None, title_wrap: int | None = None) -> None:
-    """Render a Plotly figure with our template, not Streamlit's theme overlay.
-
-    title_wrap: break a long title onto lines of at most this many characters
-    (for charts sharing a row), so it never runs under the legend.
-    """
+def _finalize(fig, title_wrap: int | None):
+    """Explicit backgrounds + wrapped long title (shared by direct and cached charts)."""
     import textwrap
-
-    import streamlit as st
 
     # Explicit layout colours: Streamlit's front end otherwise paints the plot
     # area with the app's secondary background even when theme=None.
@@ -112,7 +106,42 @@ def show_chart(fig, *, key: str | None = None, title_wrap: int | None = None) ->
     if title_wrap and title and len(title) > title_wrap:
         lines = textwrap.wrap(title, title_wrap)
         fig.update_layout(title_text="<br>".join(lines), margin_t=96 + 20 * (len(lines) - 1))
-    st.plotly_chart(fig, theme=None, width="stretch", config=PLOTLY_CONFIG, key=key)
+    return fig
+
+
+def show_chart(fig, *, key: str | None = None, title_wrap: int | None = None) -> None:
+    """Render a Plotly figure with our template, not Streamlit's theme overlay.
+
+    ``fig`` is a ``go.Figure`` or a finished figure dict from ``cached_figure``.
+    title_wrap: break a long title onto lines of at most this many characters
+    (for charts sharing a row), so it never runs under the legend.
+    """
+    import streamlit as st
+
+    spec = fig if isinstance(fig, dict) else _finalize(fig, title_wrap)
+    st.plotly_chart(spec, theme=None, width="stretch", config=PLOTLY_CONFIG, key=key)
+
+
+def cached_figure(title_wrap: int | None = None, max_entries: int = 64):
+    """Memoise a figure builder on its (hashable) inputs and return the finished
+    figure as a dict, so reruns skip Plotly's per-property validation. The figure
+    itself is identical to building it directly; pass the dict to ``show_chart``."""
+    import functools
+
+    import streamlit as st
+
+    def decorate(builder):
+        def build(*args, **kwargs):
+            register_plotly_theme()
+            return _finalize(builder(*args, **kwargs), title_wrap).to_dict()
+
+        # A distinct identity per builder, so each gets its own cache.
+        build.__module__ = builder.__module__
+        build.__name__ = builder.__name__
+        build.__qualname__ = f"{builder.__qualname__}.figure"
+        return functools.wraps(builder)(st.cache_data(show_spinner=False, max_entries=max_entries)(build))
+
+    return decorate
 
 
 # --- Matplotlib (evidence PNGs) ------------------------------------------------

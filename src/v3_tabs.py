@@ -36,7 +36,7 @@ from src.extended_data import (
     wide,
 )
 from src.i18n import Translator
-from src.ui.charts import show_chart
+from src.ui.charts import cached_figure, show_chart
 from src.ui.layout import badge, callout, table, window
 from src.ui.palette import COLORS, SEQUENTIAL_SCALE
 
@@ -99,16 +99,57 @@ def _rolling_tci(tier_key: str, window: int, p: int, H: int):
     return mc.rolling_tci(R, p=p, H=H, window=window, step=5)
 
 
+@st.cache_data(show_spinner=False)
+def _wide_core() -> pd.DataFrame:
+    core, _, _, _, _ = _panels()
+    return wide(core)
+
+
+@st.cache_data(show_spinner=False)
+def _wide_all() -> pd.DataFrame:
+    _, spill, _, _, _ = _panels()
+    return pd.concat([_wide_core(), wide(spill)], axis=1)
+
+
+@st.cache_data(show_spinner=False)
 def _tier_returns(tier_key: str) -> pd.DataFrame:
-    core, spill, _, _, _ = _panels()
-    pw = pd.concat([wide(core), wide(spill)], axis=1)
     tiers = mc.TIERS_CORE if tier_key == "core" else mc.TIERS_EXTENDED
-    return mc.tier_returns(pw, tiers)
+    return mc.tier_returns(_wide_all(), tiers)
 
 
+@st.cache_data(show_spinner=False)
+def _log_returns() -> pd.DataFrame:
+    return np.log(_wide_all()).diff()
+
+
+@st.cache_data(show_spinner=False)
+def _index_weights(target: str):
+    lr = _log_returns()
+    w_est = mc.implied_effective_weights(lr, target, mc.AI_IN_SPX)
+    return w_est, mc.downside_spill_beta(lr, target, w_est)
+
+
+@st.cache_data(show_spinner=False)
+def _diebold_yilmaz(tier_key: str, p: int, H: int, window: int):
+    return mc.diebold_yilmaz(_tier_returns(tier_key), p=p, H=H, window=window)
+
+
+@st.cache_data(show_spinner=False)
+def _exuberance(which: str, n_sims: int):
+    """BSADF/GSADF test of the AI core, SPY or the 1998–2003 Nasdaq (^IXIC)."""
+    if which == "ixic":
+        _, _, dot, _, _ = _panels()
+        price = dot[dot["ticker"] == "^IXIC"].set_index("date")["adjusted_close"]
+    else:
+        pw, ai, _, _ = _ai_core()
+        price = ai if which == "ai" else pw["SPY"].dropna()
+    return bm.run_exuberance_test(price, cv=_cv(len(price), bm.psy_min_window(len(price)), n_sims))
+
+
+@st.cache_data(show_spinner=False)
 def _ai_core():
     core, _, _, fred, _ = _panels()
-    pw = wide(core)
+    pw = _wide_core()
     dv = wide(core.assign(dv=core["adjusted_close"] * core["volume"]), "dv")
     ai = equal_weight_index(pw, CORE_TICKERS)
     aidv = equal_weight_volume(dv, CORE_TICKERS).reindex(ai.index)
@@ -149,6 +190,112 @@ def _hbar_layout(fig, height: int, **extra) -> None:
 
 
 # ---------------------------------------------------------------------------
+# Figure builders: memoised on their inputs, so a rerun that changes nothing
+# here (e.g. the shock slider of tab 1) skips Plotly's figure construction.
+# ---------------------------------------------------------------------------
+@cached_figure()
+def _fig_crash(zdf: pd.DataFrame, attr_col: str, colors: dict, date_label: str, yaxis: str):
+    fig = px.line(zdf, x="date", y="z", color=attr_col, color_discrete_map=colors, labels={"date": date_label})
+    fig.update_traces(line_width=1.5)
+    fig.update_traces(selector={"name": "Sₜ"}, line_width=3)
+    fig.update_layout(height=380, hovermode="x unified", yaxis_title=yaxis, xaxis_title="", margin_t=56)
+    return fig
+
+
+@cached_figure()
+def _fig_bsadf(tb: pd.DataFrame, episodes: pd.DataFrame, name95: str, name90: str, yaxis: str):
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=tb["date"], y=tb["bsadf"], name="BSADFₜ", line=dict(color=C["accent"], width=2)))
+    fig.add_trace(go.Scatter(x=tb["date"], y=tb["cv95"], name=name95, line=dict(color=C["risk"], dash="dash")))
+    fig.add_trace(go.Scatter(x=tb["date"], y=tb["cv90"], name=name90, line=dict(color=C["rule"], dash="dot")))
+    for _, epi in episodes.iterrows():
+        fig.add_vrect(x0=epi["start"], x1=epi["end"], fillcolor=C["risk"], opacity=0.12, line_width=0)
+    fig.update_layout(height=380, hovermode="x unified", xaxis_title="", yaxis_title=yaxis, margin_t=56)
+    return fig
+
+
+@cached_figure(title_wrap=48)
+def _fig_tenor(tc: pd.DataFrame, juli: str, hyperscalers: str, yaxis: str, title: str):
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=tc["tenor"], y=tc["juli_bps"], name=juli, mode="lines+markers", line=dict(color=C["rule-strong"])))
+    fig.add_trace(go.Scatter(x=tc["tenor"], y=tc["hyperscaler_bps"], name=hyperscalers,
+                             mode="lines+markers+text", text=[f"+{p:.1f}" for p in tc["premium_bps"]],
+                             textposition="top center", textfont=dict(color=C["accent"]), line=dict(color=C["accent"])))
+    fig.update_layout(height=360, yaxis_title=yaxis, title=title, yaxis_range=[50, float(tc["hyperscaler_bps"].max()) + 25])
+    return fig
+
+
+@cached_figure(title_wrap=48)
+def _fig_bonds(b: pd.DataFrame, type_col: str, xaxis: str, title: str):
+    fig = px.bar(b, y="issuer", x="$bn", color=type_col, orientation="h",
+                 color_discrete_sequence=[C["accent"], C["rule"], C["risk"]],
+                 labels={"issuer": "", "$bn": xaxis}, title=title)
+    _hbar_layout(fig, 360)
+    return fig
+
+
+@cached_figure(title_wrap=48)
+def _fig_debtrank(top10: pd.DataFrame, buffer_col: str, title: str):
+    fig = px.bar(top10, x="debtrank", y="company", orientation="h", color=buffer_col,
+                 color_discrete_sequence=[C["accent"], C["rule"], C["risk"]],
+                 labels={"debtrank": "DebtRank", "company": ""}, title=title)
+    _hbar_layout(fig, 400, xaxis_tickformat=".0%")
+    return fig
+
+
+@cached_figure()
+def _fig_shock(sim: pd.DataFrame, title: str):
+    fig = px.bar(sim, x="h_final", y="company", orientation="h", color_discrete_sequence=[C["risk"]],
+                 labels={"h_final": "h(T)", "company": ""}, title=title)
+    _hbar_layout(fig, 320, xaxis_range=[0, 1])
+    return fig
+
+
+@cached_figure(title_wrap=48)
+def _fig_dy_matrix(matrix: pd.DataFrame, title: str):
+    fig = px.imshow(matrix.round(1), text_auto=True, aspect="auto", color_continuous_scale=SEQUENTIAL_SCALE, title=title)
+    fig.update_layout(height=440)
+    return fig
+
+
+@cached_figure(title_wrap=48)
+def _fig_dy_net(sm: pd.DataFrame, role_col: str, giver: str, taker: str, xaxis: str, title: str):
+    fig = px.bar(sm, x="net", y="tier", orientation="h", color=role_col,
+                 color_discrete_map={giver: C["risk"], taker: C["accent"]},
+                 labels={"net": xaxis, "tier": ""}, title=title)
+    fig.update_layout(height=440, yaxis_title="", legend_title="")
+    return fig
+
+
+@cached_figure()
+def _fig_tci(roll: pd.DataFrame, title: str):
+    fig = px.line(roll.reset_index(), x="index", y="TCI", color_discrete_sequence=[C["accent"]], title=title)
+    fig.update_layout(height=320, xaxis_title="", yaxis_title="TCI (%)")
+    return fig
+
+
+@cached_figure()
+def _fig_scenarios(rdf: pd.DataFrame, target: str, direct: str, spill: str, spx_label: str, yaxis: str):
+    fig = go.Figure()
+    fig.add_trace(go.Bar(x=rdf["scenario"], y=rdf["direct_pct"], name=direct, marker_color=C["accent"]))
+    fig.add_trace(go.Bar(x=rdf["scenario"], y=rdf["spill_pct"], name=spill, marker_color=C["rule"]))
+    fig.add_hline(y=ha.DOTCOM_BENCHMARKS["spx_dd_pct"].value, line_dash="dash", line_color=C["risk"],
+                  annotation_text=spx_label, annotation_font_color=C["risk"])
+    fig.update_layout(barmode="relative", height=380, yaxis_title=yaxis,
+                      title=f"{target}: S1 {rdf['total_pct'][0]:.1f}% · S2 {rdf['total_pct'][1]:.1f}% · S3 {rdf['total_pct'][2]:.1f}%")
+    return fig
+
+
+@cached_figure()
+def _fig_paths(paths: pd.DataFrame, series_col: str, labels: dict, title: str):
+    fig = px.line(paths, x="days_from_peak", y="index", color=series_col, color_discrete_sequence=[C["risk"], C["accent"]],
+                  hover_data=["date"], labels=labels, title=title)
+    fig.add_vline(x=0, line_dash="dot", line_color=C["muted"])
+    fig.update_layout(height=400)
+    return fig
+
+
+# ---------------------------------------------------------------------------
 # Tab A — Bubble Radar & Triggers
 # ---------------------------------------------------------------------------
 def render_bubble_tab(t: Translator) -> dict:
@@ -175,7 +322,7 @@ def render_bubble_tab(t: Translator) -> dict:
     price = ai if series_choice == "ai" else pw["SPY"].dropna()
     w0 = bm.psy_min_window(len(price))
     cv = _cv(len(price), w0, n_sims)
-    ex = bm.run_exuberance_test(price, cv=cv)
+    ex = _exuberance(series_choice, n_sims)
     last = ex.table.iloc[-1]
 
     # ---- crash score
@@ -205,12 +352,7 @@ def render_bubble_tab(t: Translator) -> dict:
             zdf[attr_col] = zdf[attr_col].map(names)
             colors = {names["z_vol"]: C["rule"], names["z_turn"]: C["warn"], names["z_acc"]: C["rule-strong"],
                       names["z_cred"]: C["risk"], "Sₜ": C["accent"]}
-            fig = px.line(zdf, x="date", y="z", color=attr_col, color_discrete_map=colors,
-                          labels={"date": t("common.date")})
-            fig.update_traces(line_width=1.5)
-            fig.update_traces(selector={"name": "Sₜ"}, line_width=3)
-            fig.update_layout(height=380, hovermode="x unified", yaxis_title=t("v3.bubble.crash.yaxis"), xaxis_title="", margin_t=56)
-            show_chart(fig, key="v3_chart_crash")
+            show_chart(_fig_crash(zdf, attr_col, colors, t("common.date"), t("v3.bubble.crash.yaxis")), key="v3_chart_crash")
             direction = t("v3.common.below") if rlast["runup_2y"] < bm.GSY_RUNUP else t("v3.common.above")
             callout("bubble-crash-meaning", t(
                 "v3.bubble.crash.meaning",
@@ -235,14 +377,8 @@ def render_bubble_tab(t: Translator) -> dict:
         e2.metric("GSADF", f"{ex.gsadf:.2f}", t("v3.bubble.bsadf.cv95", cv=ex.gsadf_cv95), delta_color="off")
         e3.metric(t("v3.bubble.bsadf.regime"), t("v3.bubble.bsadf.explosive") if last["explosive"] else t("v3.bubble.bsadf.calm"))
         tb = ex.table.dropna(subset=["bsadf"]).reset_index()
-        fig = go.Figure()
-        fig.add_trace(go.Scatter(x=tb["date"], y=tb["bsadf"], name="BSADFₜ", line=dict(color=C["accent"], width=2)))
-        fig.add_trace(go.Scatter(x=tb["date"], y=tb["cv95"], name=t("v3.bubble.bsadf.cv95_line"), line=dict(color=C["risk"], dash="dash")))
-        fig.add_trace(go.Scatter(x=tb["date"], y=tb["cv90"], name=t("v3.bubble.bsadf.cv90_line"), line=dict(color=C["rule"], dash="dot")))
-        for _, epi in ex.episodes.iterrows():
-            fig.add_vrect(x0=epi["start"], x1=epi["end"], fillcolor=C["risk"], opacity=0.12, line_width=0)
-        fig.update_layout(height=380, hovermode="x unified", xaxis_title="", yaxis_title=t("v3.bubble.bsadf.yaxis"), margin_t=56)
-        show_chart(fig, key="v3_chart_bsadf")
+        show_chart(_fig_bsadf(tb, ex.episodes, t("v3.bubble.bsadf.cv95_line"), t("v3.bubble.bsadf.cv90_line"),
+                              t("v3.bubble.bsadf.yaxis")), key="v3_chart_bsadf")
         above = bool(last["bsadf"] > last["cv95"])
         callout("bubble-bsadf-meaning", t(
             "v3.bubble.bsadf.meaning_above" if above else "v3.bubble.bsadf.meaning_below",
@@ -254,7 +390,7 @@ def render_bubble_tab(t: Translator) -> dict:
 
     # ---- trigger checklist
     credit = cs.current_credit_inputs(pack)
-    ai_ex = ex if series_choice == "ai" else bm.run_exuberance_test(ai, cv=_cv(len(ai), bm.psy_min_window(len(ai)), n_sims))
+    ai_ex = ex if series_choice == "ai" else _exuberance("ai", n_sims)
     ai_last = ai_ex.table.iloc[-1]
     trig = bm.trigger_checklist(credit, ai_last["bsadf"], ai_last["cv95"], cs.supply_friction_flags())
     reds = int((trig["status"] == "RED").sum())
@@ -296,27 +432,15 @@ def render_bubble_tab(t: Translator) -> dict:
         with window("bubble-credit", t("v3.bubble.credit.window")):
             cl, cr_ = st.columns(2)
             with cl:
-                tc = pack.tenor_curve
-                fig = go.Figure()
-                fig.add_trace(go.Scatter(x=tc["tenor"], y=tc["juli_bps"], name=t("v3.bubble.credit.juli"), mode="lines+markers",
-                                         line=dict(color=C["rule-strong"])))
-                fig.add_trace(go.Scatter(x=tc["tenor"], y=tc["hyperscaler_bps"], name=t("v3.bubble.credit.hyperscalers"),
-                                         mode="lines+markers+text", text=[f"+{p:.1f}" for p in tc["premium_bps"]],
-                                         textposition="top center", textfont=dict(color=C["accent"]), line=dict(color=C["accent"])))
-                fig.update_layout(height=360, yaxis_title=t("v3.bubble.credit.yaxis"), title=t("v3.bubble.credit.tenor_title"),
-                                  yaxis_range=[50, float(tc["hyperscaler_bps"].max()) + 25])
-                show_chart(fig, key="v3_chart_tenor", title_wrap=48)
+                show_chart(_fig_tenor(pack.tenor_curve, t("v3.bubble.credit.juli"), t("v3.bubble.credit.hyperscalers"),
+                                      t("v3.bubble.credit.yaxis"), t("v3.bubble.credit.tenor_title")), key="v3_chart_tenor")
             with cr_:
                 type_col = t("v3.bubble.credit.type")
                 b = pack.bond_matrix.melt(id_vars="issuer", value_vars=["direct_ig_bn", "dc_ig_bn", "dc_hy_bn"], var_name=type_col, value_name="$bn")
                 b[type_col] = b[type_col].map({"direct_ig_bn": t("v3.bubble.credit.direct_ig"), "dc_ig_bn": t("v3.bubble.credit.dc_ig"),
                                                "dc_hy_bn": t("v3.bubble.credit.dc_hy")})
-                fig = px.bar(b, y="issuer", x="$bn", color=type_col, orientation="h",
-                             color_discrete_sequence=[C["accent"], C["rule"], C["risk"]],
-                             labels={"issuer": "", "$bn": t("v3.bubble.credit.xaxis")},
-                             title=t("v3.bubble.credit.debt_title", total=pack.bond_matrix["total_bn"].sum()))
-                _hbar_layout(fig, 360)
-                show_chart(fig, key="v3_chart_bonds", title_wrap=48)
+                show_chart(_fig_bonds(b, type_col, t("v3.bubble.credit.xaxis"),
+                                      t("v3.bubble.credit.debt_title", total=pack.bond_matrix["total_bn"].sum())), key="v3_chart_bonds")
             st.caption(t("v3.bubble.credit.caption", source=cs.JPM_OCT29,
                          premium=cs.SNAPSHOT["hyperscaler_10y_basis_end2025_bps"].value))
 
@@ -374,12 +498,7 @@ def render_domino_tab(t: Translator) -> dict:
         with cl:
             buffer_col = t("v3.domino.dr.buffer")
             top10 = scores.head(10).assign(**{buffer_col: scores.head(10)["buffer_basis"].map(lambda v: t.value("buffer", v))})
-            fig = px.bar(top10, x="debtrank", y="company", orientation="h", color=buffer_col,
-                         color_discrete_sequence=[C["accent"], C["rule"], C["risk"]],
-                         labels={"debtrank": "DebtRank", "company": ""},
-                         title=t("v3.domino.dr.chart_title"))
-            _hbar_layout(fig, 400, xaxis_tickformat=".0%")
-            show_chart(fig, key="v3_chart_debtrank", title_wrap=48)
+            show_chart(_fig_debtrank(top10, buffer_col, t("v3.domino.dr.chart_title")), key="v3_chart_debtrank")
         with cr_:
             names = dict(zip(comp["company_name"], comp["company_id"]))
             default = [n for n in ["CoreWeave, Inc.", "Anthropic PBC"] if n in names]
@@ -387,10 +506,7 @@ def render_domino_tab(t: Translator) -> dict:
             sev = st.slider(t("v3.domino.dr.severity"), 0.1, 1.0, 1.0, 0.1, key="v3_sev")
             sim = mc.shock_simulation(net, {names[n]: sev for n in picked})
             sim = sim[sim["h_final"] > 0]
-            fig = px.bar(sim, x="h_final", y="company", orientation="h", color_discrete_sequence=[C["risk"]],
-                         labels={"h_final": "h(T)", "company": ""}, title=t("v3.domino.dr.sim_title"))
-            _hbar_layout(fig, 320, xaxis_range=[0, 1])
-            show_chart(fig, key="v3_chart_shock")
+            show_chart(_fig_shock(sim, t("v3.domino.dr.sim_title")), key="v3_chart_shock")
         st.caption(t("v3.domino.dr.caption", links=len(net.used_links), undisclosed=net.undisclosed_links,
                      lgd=lgd_rev, dr=CITES["dr"], aot=CITES["aot"]))
         callout("domino-anthropic", t("v3.domino.dr.anthropic"), kind="assume", label=t("badge.assumption"))
@@ -416,46 +532,34 @@ def render_domino_tab(t: Translator) -> dict:
         with d4:
             win = st.select_slider(t("v3.domino.dy.window_days"), [126, 252, 378], 252, key="v3_win")
         R = _tier_returns(tier_key)
-        dy = mc.diebold_yilmaz(R, p=p, H=H, window=win)
+        dy = _diebold_yilmaz(tier_key, p, H, win)
         h1, h2 = st.columns([1.15, 1])
         with h1:
-            fig = px.imshow(dy["matrix"].round(1), text_auto=True, aspect="auto", color_continuous_scale=SEQUENTIAL_SCALE,
-                            title=t("v3.domino.dy.matrix_title", tci=dy["tci"]))
-            fig.update_layout(height=440)
-            show_chart(fig, key="v3_chart_dy_matrix", title_wrap=48)
+            show_chart(_fig_dy_matrix(dy["matrix"], t("v3.domino.dy.matrix_title", tci=dy["tci"])), key="v3_chart_dy_matrix")
         with h2:
             sm = dy["summary"].sort_values("net")
             role_col = t("v3.domino.dy.role")
             giver, taker = t("v3.domino.dy.transmitter"), t("v3.domino.dy.receiver")
             sm = sm.assign(**{role_col: np.where(sm["net"] > 0, giver, taker)})
-            fig = px.bar(sm, x="net", y="tier", orientation="h", color=role_col,
-                         color_discrete_map={giver: C["risk"], taker: C["accent"]},
-                         labels={"net": t("v3.domino.dy.net_axis"), "tier": ""},
-                         title=t("v3.domino.dy.net_title"))
-            fig.update_layout(height=440, yaxis_title="", legend_title="")
-            show_chart(fig, key="v3_chart_dy_net", title_wrap=48)
+            show_chart(_fig_dy_net(sm, role_col, giver, taker, t("v3.domino.dy.net_axis"), t("v3.domino.dy.net_title")),
+                       key="v3_chart_dy_net")
         trans = dy["summary"].sort_values("net", ascending=False)
         givers = ", ".join(trans.loc[trans["net"] > 0, "tier"]) or "—"
         callout("domino-dy-meaning", t("v3.domino.dy.meaning", tci=dy["tci"], givers=givers), kind="note", label=t("badge.plain"))
         roll = _rolling_tci(tier_key, win, p, H)
-        fig = px.line(roll.reset_index(), x="index", y="TCI", color_discrete_sequence=[C["accent"]],
-                      title=t("v3.domino.dy.roll_title"))
-        fig.update_layout(height=320, xaxis_title="", yaxis_title="TCI (%)")
-        show_chart(fig, key="v3_chart_tci")
+        show_chart(_fig_tci(roll, t("v3.domino.dy.roll_title")), key="v3_chart_tci")
         st.caption(t("v3.domino.dy.caption", p=p, H=H, start=str(dy["start"].date()), end=str(dy["end"].date()),
                      n=dy["n_obs"], dy=CITES["dy"], bglp=CITES["bglp"]))
 
     # ---- Scenarios
-    pw = pd.concat([wide(core), wide(spill)], axis=1)
-    lr = np.log(pw).diff()
+    lr = _log_returns()
     results = []
     with window("domino-scenarios", t("v3.domino.sc.window")):
         g1, g2 = st.columns([1, 2])
         with g1:
             targets = [x for x in ["SPY", "QQQ", "SOXX"] if x in lr.columns]
             target = st.radio(t("v3.domino.sc.index"), targets, horizontal=True, key="v3_tgt")
-            w_est = mc.implied_effective_weights(lr, target, mc.AI_IN_SPX)
-            b_est = mc.downside_spill_beta(lr, target, w_est)
+            w_est, b_est = _index_weights(target)
             w_df = pd.DataFrame({"ticker": w_est.index, "weight": w_est.round(4).values})
             w_edit = st.data_editor(
                 w_df, hide_index=True, width="stretch", key=f"v3_w_{target}",
@@ -488,14 +592,10 @@ def render_domino_tab(t: Translator) -> dict:
                         shown["buffer_basis"] = shown["buffer_basis"].map(lambda v: t.value("buffer", v))
                     table(t.columns(shown, "v3fd"), max_height=360)
         rdf = pd.DataFrame(results)
-        fig = go.Figure()
-        fig.add_trace(go.Bar(x=rdf["scenario"], y=rdf["direct_pct"], name=t("v3.domino.sc.direct"), marker_color=C["accent"]))
-        fig.add_trace(go.Bar(x=rdf["scenario"], y=rdf["spill_pct"], name=t("v3.domino.sc.spill"), marker_color=C["rule"]))
-        fig.add_hline(y=ha.DOTCOM_BENCHMARKS["spx_dd_pct"].value, line_dash="dash", line_color=C["risk"],
-                      annotation_text=t("v3.domino.sc.spx_line"), annotation_font_color=C["risk"])
-        fig.update_layout(barmode="relative", height=380, yaxis_title=t("v3.domino.sc.yaxis", target=target),
-                          title=f"{target}: S1 {rdf['total_pct'][0]:.1f}% · S2 {rdf['total_pct'][1]:.1f}% · S3 {rdf['total_pct'][2]:.1f}%")
-        show_chart(fig, key="v3_chart_scenarios")
+        show_chart(_fig_scenarios(
+            rdf[["scenario", "direct_pct", "spill_pct", "total_pct"]], target, t("v3.domino.sc.direct"), t("v3.domino.sc.spill"),
+            t("v3.domino.sc.spx_line"), t("v3.domino.sc.yaxis", target=target),
+        ), key="v3_chart_scenarios")
         t1, t2, t3 = rdf["total_pct"].tolist()
         st.markdown(t("v3.domino.sc.real_world"))
         s1c, s2c, s3c = st.columns(3)
@@ -541,14 +641,10 @@ def render_analog_tab(t: Translator) -> dict:
             paths = ha.aligned_paths(ix, ai)
             series_col = t("v3.analog.dotcom.series")
             paths = paths.assign(**{series_col: paths["series"].map(lambda v: t.value("series", v))})
-            fig = px.line(paths, x="days_from_peak", y="index", color=series_col, color_discrete_sequence=[C["risk"], C["accent"]],
-                          hover_data=["date"], labels={"days_from_peak": t("v3.analog.dotcom.xaxis"), "index": t("v3.analog.dotcom.yaxis"),
-                                                       "date": t("common.date")},
-                          title=t("v3.analog.dotcom.chart_title"))
-            fig.add_vline(x=0, line_dash="dot", line_color=C["muted"])
-            fig.update_layout(height=400)
-            show_chart(fig, key="v3_chart_analog")
-            ex_d = bm.run_exuberance_test(ix, cv=_cv(len(ix), bm.psy_min_window(len(ix)), 200))
+            show_chart(_fig_paths(paths, series_col, {"days_from_peak": t("v3.analog.dotcom.xaxis"),
+                                                      "index": t("v3.analog.dotcom.yaxis"), "date": t("common.date")},
+                                  t("v3.analog.dotcom.chart_title")), key="v3_chart_analog")
+            ex_d = _exuberance("ixic", 200)
             epi = "; ".join(f"{e.start.date()} – {e.end.date()}" for e in ex_d.episodes.itertuples())
             st.caption(t("v3.analog.dotcom.caption",
                          ixic_peak=str(mi.loc["^IXIC", "peak_date"]), spx_peak=str(mi.loc["^GSPC", "peak_date"]),
@@ -575,9 +671,9 @@ def render_analog_tab(t: Translator) -> dict:
         trig = st.session_state.get("v3_triggers")
         if trig is None:
             pw0, ai0, _, _ = _ai_core()
-            ex0 = bm.run_exuberance_test(ai0, cv=_cv(len(ai0), bm.psy_min_window(len(ai0)), 200))
+            ex0 = _exuberance("ai", 200)
             trig = bm.trigger_checklist(cs.current_credit_inputs(pack), ex0.table["bsadf"].iloc[-1], ex0.table["cv95"].iloc[-1], cs.supply_friction_flags())
-        pm = ha.positioning_matrix(wide(core), pack.bond_matrix if pack else None, trig, costs)
+        pm = ha.positioning_matrix(_wide_core(), pack.bond_matrix if pack else None, trig, costs)
         sides = {k: pm.loc[pm["side"] == k, "ticker"].tolist() for k in ("short", "hedge", "long")}
         avoid_long = pm.loc[pm["bucket"].str.startswith("Avoid as long"), "ticker"].tolist()
         htb_cost = pm.loc[pm["side"] == "short", "cost_over_horizon_pct"]
