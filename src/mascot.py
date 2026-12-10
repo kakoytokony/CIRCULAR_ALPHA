@@ -11,6 +11,8 @@ from pathlib import Path
 import requests
 import streamlit as st
 
+from src.i18n import Translator
+
 
 _GEMINI_MODEL = "gemini-3.5-flash-lite"
 _REQUEST_TIMEOUT = (3.0, 8.0)
@@ -140,12 +142,13 @@ def _gemini_request(key: str, system: str, contents: list[dict], *, request_id: 
 def ask_alpha_chan(user_message: str, history: list[dict], lang: str, context_summary: dict) -> tuple[str, str]:
     """Return a short answer without exposing transport errors in the conversation."""
     key = _api_key()
+    reply_t = Translator("ru" if _is_russian(user_message) else lang)
     if not key:
         _LOGGER.warning(
             "Gemini request skipped: request_id=%s status=not_sent category=MISSING_API_KEY model=%s history=%s",
             uuid.uuid4().hex[:12], _GEMINI_MODEL, bool(history),
         )
-        return "Alpha-chan is temporarily unavailable because the app administrator has not configured Gemini.", "AI unavailable"
+        return reply_t("mascot.err.no_key"), "AI unavailable"
     language = "Russian" if _is_russian(user_message) else "English"
     system = (
         "You are Alpha-chan, a warm, sharp assistant inside Circular Alpha. "
@@ -164,7 +167,7 @@ def ask_alpha_chan(user_message: str, history: list[dict], lang: str, context_su
             "Alpha-chan request surfaced friendly fallback: exception_type=%s history=%s",
             type(error).__name__, bool(history),
         )
-        return _FRIENDLY_API_ERROR, "AI unavailable"
+        return reply_t("mascot.err.api"), "AI unavailable"
 
 
 def _chat_css() -> None:
@@ -180,28 +183,33 @@ def _chat_css() -> None:
 @st.fragment
 def render_mascot(lang: str, context_summary: dict) -> None:
     """Render one interactive mascot and its compact chat panel."""
+    t = Translator(lang)
     st.session_state.setdefault("mascot_messages", [])
     st.session_state.setdefault("alpha_chat_open", False)
     asset = _asset_data_uri()
     asset_background = (
-        f'background:#f7f3fc url("{asset}") center / contain no-repeat;'
+        f'background:var(--ca-bg-pattern) url("{asset}") center / contain no-repeat;'
         if asset
-        else "background:#fff4e5;"
+        else "background:var(--ca-assume);"
     )
-    mascot_label = "Chat with Alpha-chan" if asset else "Mascot image unavailable"
-    st.markdown(
+    mascot_label = t("mascot.toggle") if asset else t("mascot.image_missing")
+    # Colours and fonts come from the design-system tokens (src/ui/palette.py).
+    st.html(
         f'''<style>
         .st-key-alpha-mascot-widget {{ position:fixed; right:28px; bottom:28px; z-index:2147483647; width:96px; }}
-        .st-key-alpha-mascot-widget button {{ width:96px; height:96px; padding:0; border:2px solid #8d6ac5; border-radius:24px; {asset_background} image-rendering:pixelated; cursor:pointer; box-shadow:0 8px 24px #311c6030; transition:transform .2s ease,box-shadow .2s ease; }}
-        .st-key-alpha-mascot-widget button:hover {{ transform:scale(1.08); box-shadow:0 0 0 4px #cdb6f855,0 10px 28px #311c6040; }}
-        .st-key-alpha-mascot-widget button:focus-visible {{ outline:3px solid #9b6cff; outline-offset:3px; }}
-        .st-key-alpha-mascot-widget button p {{ display:{'none' if asset else 'block'}; color:#7a4b00; font-size:11px; line-height:1.2; }}
-        .st-key-alpha-chat-panel {{ box-sizing:border-box; position:fixed; right:28px; bottom:140px; z-index:2147483646; width:min(370px,calc(100vw - 32px)); max-height:calc(100dvh - 164px); overflow-y:auto; padding:14px; background:rgba(255,255,255,.98); border:1px solid #debeef; border-radius:18px; box-shadow:0 14px 40px #311c6030; }}
-        .st-key-alpha-chat-panel [data-testid="stChatMessage"] {{ padding:.25rem .45rem; margin:0 0 .2rem; }}
-        .st-key-alpha-chat-panel [data-testid="stChatMessageContent"] {{ padding:.35rem .55rem; border-radius:12px; }}
-        @media (max-width:700px) {{ .st-key-alpha-mascot-widget {{ right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); width:84px; }} .st-key-alpha-mascot-widget button {{ width:84px; height:84px; border-radius:18px; }} .st-key-alpha-chat-panel {{ right:12px; bottom:calc(108px + env(safe-area-inset-bottom)); width:calc(100vw - 24px); max-height:calc(100dvh - 124px); padding:10px; }} }}
-        </style>''',
-        unsafe_allow_html=True,
+        .st-key-alpha-mascot-widget button {{ width:96px; height:96px; padding:0; border:2px solid var(--ca-rule-strong); border-radius:4px; {asset_background} image-rendering:pixelated; cursor:pointer; box-shadow:3px 3px 0 var(--ca-bar-strong); transition:transform 120ms ease, box-shadow 120ms ease; }}
+        .st-key-alpha-mascot-widget button:hover {{ transform:translate(-2px,-2px); box-shadow:5px 5px 0 var(--ca-bar-strong); border-color:var(--ca-accent); }}
+        .st-key-alpha-mascot-widget button:active {{ transform:translate(2px,2px); box-shadow:none; }}
+        .st-key-alpha-mascot-widget button:focus-visible {{ outline:2px solid var(--ca-accent); outline-offset:3px; }}
+        .st-key-alpha-mascot-widget button p {{ display:{'none' if asset else 'block'}; color:var(--ca-ink); font-size:11px; line-height:1.2; }}
+        .st-key-alpha-chat-panel {{ box-sizing:border-box; position:fixed; right:28px; bottom:140px; z-index:2147483646; width:min(370px,calc(100vw - 32px)); max-height:calc(100dvh - 164px); overflow-y:auto; padding:0 0 12px; gap:10px; background:var(--ca-surface); border:2px solid var(--ca-rule-strong); border-radius:3px; box-shadow:3px 3px 0 var(--ca-bar-strong); }}
+        .st-key-alpha-chat-panel > :not(:first-child) {{ padding-left:12px; padding-right:12px; }}
+        .st-key-alpha-chat-head {{ background:var(--ca-bar); border-bottom:2px solid var(--ca-rule-strong); padding:4px 6px 4px 12px; justify-content:space-between; position:sticky; top:0; z-index:2; }}
+        .st-key-alpha-chat-head button {{ min-height:1.6rem; height:1.6rem; width:1.8rem; padding:0; border:1.5px solid var(--ca-rule-strong); border-radius:2px; background:var(--ca-surface); box-shadow:1px 1px 0 var(--ca-rule); font-family:var(--ca-font-mono); }}
+        .st-key-alpha-chat-panel [data-testid="stChatMessage"] {{ padding:.25rem .45rem; margin:0 0 .2rem; background:var(--ca-bg); border:1px solid var(--ca-bar); border-radius:2px; }}
+        .st-key-alpha-chat-panel [data-testid="stChatMessageContent"] {{ padding:.2rem .4rem; }}
+        @media (max-width:700px) {{ .st-key-alpha-mascot-widget {{ right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); width:84px; }} .st-key-alpha-mascot-widget button {{ width:84px; height:84px; }} .st-key-alpha-chat-panel {{ right:12px; bottom:calc(108px + env(safe-area-inset-bottom)); width:calc(100vw - 24px); max-height:calc(100dvh - 124px); }} }}
+        </style>'''
     )
     with st.container(key="alpha-mascot-widget"):
         if st.button(mascot_label, key="alpha_mascot_toggle", help=mascot_label, width="stretch"):
@@ -210,21 +218,21 @@ def render_mascot(lang: str, context_summary: dict) -> None:
     if not st.session_state["alpha_chat_open"]:
         return
     with st.container(key="alpha-chat-panel"):
-        header_cols = st.columns([1, 0.18])
-        header_cols[0].markdown("#### Alpha-chan")
-        if header_cols[1].button("x", key="alpha_chat_close", help="Close chat"):
-            st.session_state["alpha_chat_open"] = False
-            st.rerun(scope="fragment")
+        with st.container(key="alpha-chat-head", horizontal=True, vertical_alignment="center"):
+            st.html(f'<h2 class="ca-titlebar__title">{t("mascot.title")}</h2>')
+            if st.button("×", key="alpha_chat_close", help=t("mascot.close")):
+                st.session_state["alpha_chat_open"] = False
+                st.rerun(scope="fragment")
         with st.container(height=260, border=False):
             for item in st.session_state["mascot_messages"]:
                 with st.chat_message(item["role"]):
                     st.markdown(item["content"])
-        quick = ["What is circular financing?", "What happens if the selected company collapses?"]
+        quick = [t("mascot.quick.circular"), t("mascot.quick.collapse")]
         quick_cols = st.columns(2)
         for index, question in enumerate(quick):
             if quick_cols[index].button(question, key=f"alpha_quick_{index}", width="stretch"):
                 st.session_state["mascot_pending"] = question
-        prompt = st.chat_input("Ask Alpha-chan anything...", key="alpha_input_top")
+        prompt = st.chat_input(t("mascot.placeholder"), key="alpha_input_top")
         if not prompt:
             prompt = st.session_state.pop("mascot_pending", "")
         if prompt:
@@ -233,7 +241,7 @@ def render_mascot(lang: str, context_summary: dict) -> None:
             answer, _provider = ask_alpha_chan(prompt, history, lang, context_summary)
             st.session_state["mascot_messages"].append({"role": "assistant", "content": answer})
             st.rerun(scope="fragment")
-        if st.button("Clear chat", key="alpha_clear_top", width="stretch"):
+        if st.button(t("mascot.clear"), key="alpha_clear_top", width="stretch"):
             st.session_state["mascot_messages"] = []
             st.rerun(scope="fragment")
 

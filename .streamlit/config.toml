@@ -1,6 +1,13 @@
 [theme]
-primaryColor = "#4B279B"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F7F3FC"
-textColor = "#02273A"
-font = "sans serif"
+# Mirrors src/ui/palette.py (the single source of colour tokens).
+base = "light"
+primaryColor = "#51017C"
+backgroundColor = "#F8F3FB"
+secondaryBackgroundColor = "#F0E6F7"
+textColor = "#330C4B"
+linkColor = "#711E7B"
+borderColor = "#A28FCB"
+baseRadius = "small"
+font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+codeFont = "IBM Plex Mono:https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+headingFont = "IBM Plex Serif:https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600&display=swap"

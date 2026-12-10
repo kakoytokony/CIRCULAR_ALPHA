@@ -1,0 +1,516 @@
+/* Hallmark · built: Circular Alpha redesign · genre: editorial research desk (custom direction: Y2K retro web desktop, by request) · shape: app screen
+ * critique: a quant research desk that reads like a 2000-era portal window set: lavender title bars, hard 3px shadows, folder tabs, mono figures; ornament stops at frames, type and colour.
+ * waive 47a · the brief asks for retro OS window title bars with — □ × controls; the controls are aria-hidden ornament, never interactive.
+ * waive 11 · same reason as 47a (hand-drawn window chrome is the requested concept).
+ * Tokens: every colour and font arrives as var(--ca-*) from src/ui/palette.py (emitted as :root ahead of this file). */
+
+/* ---------- 0. Base ---------------------------------------------------- */
+html, body { overflow-x: clip; }
+
+html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
+  color: var(--ca-ink);
+  font-family: var(--ca-font-body);
+}
+
+[data-testid="stAppViewContainer"] {
+  background-color: var(--ca-bg);
+  background-image:
+    linear-gradient(var(--ca-bg-pattern) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ca-bg-pattern) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+[data-testid="stHeader"] { background: transparent; }
+
+[data-testid="stMainBlockContainer"] {
+  max-width: 1360px;
+  padding-top: 2.75rem;
+  padding-bottom: 6rem;
+}
+
+.stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea, .stApp button, .stApp select {
+  font-family: var(--ca-font-body);
+}
+
+.stApp p, .stApp li { color: var(--ca-ink); line-height: 1.55; }
+
+.stApp h1, .stApp h2, .stApp h3, .stApp h4 {
+  font-family: var(--ca-font-head);
+  color: var(--ca-ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.stApp h1 { font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.25rem); line-height: 1.15; padding: 0.25rem 0 0.35rem; }
+.stApp h3 { font-size: 1.15rem; line-height: 1.3; padding: 0.35rem 0 0.1rem; }
+
+.stApp a { color: var(--ca-accent-2); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.stApp a:hover { color: var(--ca-accent); }
+
+.stApp code {
+  font-family: var(--ca-font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ca-accent-2);
+  background: var(--ca-bg-pattern);
+  border-radius: 2px;
+  padding: 0.05em 0.3em;
+}
+
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {
+  color: var(--ca-muted);
+  font-size: 0.875rem;
+}
+
+.stApp strong { color: var(--ca-ink); font-weight: 600; }
+
+hr { border-color: var(--ca-rule); }
+
+/* Every focusable control: an instant, visible ring. */
+.stApp :focus-visible {
+  outline: 2px solid var(--ca-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 1. Status bar (top portal strip) ---------------------------- */
+.st-key-ca-statusbar {
+  background: var(--ca-bar);
+  border: 2px solid var(--ca-rule-strong);
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 var(--ca-bar-strong);
+  padding: 0.3rem 0.4rem 0.3rem 0.75rem;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.st-key-ca-statusbar > :first-child { flex: 1 1 0; min-width: 0; width: auto; }
+
+.ca-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--ca-ink);
+}
+.ca-status__brand {
+  font-family: var(--ca-font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--ca-accent);
+  margin-right: 0.35rem;
+  white-space: nowrap;
+}
+.ca-status__cell {
+  background: var(--ca-surface);
+  border: 1.5px solid var(--ca-rule);
+  box-shadow: inset 1px 1px 0 var(--ca-bar-strong);
+  border-radius: 2px;
+  padding: 0.12rem 0.5rem;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ca-status__key { color: var(--ca-muted); margin-right: 0.3rem; }
+.ca-status__val { font-family: var(--ca-font-mono); font-variant-numeric: tabular-nums; font-size: 0.78rem; }
+
+/* RU | EN switch */
+.st-key-ca-lang { margin-left: auto; width: auto !important; flex: 0 0 auto; }
+.st-key-ca-lang [data-testid="stButtonGroup"] { gap: 0; }
+.st-key-ca-lang button {
+  font-family: var(--ca-font-mono);
+  font-size: 0.8rem;
+  min-height: 1.9rem;
+  padding: 0.1rem 0.7rem;
+  border: 1.5px solid var(--ca-rule-strong);
+  border-radius: 0;
+  background: var(--ca-surface);
+  color: var(--ca-muted);
+  box-shadow: none;
+}
+.st-key-ca-lang button:first-of-type { border-radius: 2px 0 0 2px; }
+.st-key-ca-lang button:last-of-type { border-radius: 0 2px 2px 0; }
+.st-key-ca-lang button[kind="segmented_controlActive"],
+.st-key-ca-lang button[aria-checked="true"],
+.st-key-ca-lang button[aria-pressed="true"] {
+  background: var(--ca-accent);
+  border-color: var(--ca-accent);
+  color: var(--ca-on-accent);
+}
+.st-key-ca-lang button p { color: inherit; font-family: inherit; }
+
+/* ---------- 2. Retro windows -------------------------------------------- */
+[class*="st-key-ca-win-"] {
+  background: var(--ca-surface);
+  border: 2px solid var(--ca-rule-strong);
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 var(--ca-bar-strong);
+  padding: 0 0 1.1rem;
+  gap: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+/* Everything after the title bar gets the window's inner gutter. */
+[class*="st-key-ca-win-"] > :not(:first-child) {
+  padding-left: 1.15rem;
+  padding-right: 1.15rem;
+}
+
+.ca-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--ca-bar);
+  border-bottom: 2px solid var(--ca-rule-strong);
+  padding: 0.3rem 0.45rem 0.3rem 0.8rem;
+  min-height: 2.1rem;
+}
+.ca-titlebar--strong { background: var(--ca-bar-strong); }
+.ca-titlebar__title {
+  font-family: var(--ca-font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.25;
+  color: var(--ca-ink);
+  margin: 0;
+  padding: 0;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.ca-titlebar__ctrls { display: flex; gap: 3px; flex: 0 0 auto; }
+.ca-titlebar__ctrls span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.15rem;
+  background: var(--ca-surface);
+  border: 1.5px solid var(--ca-rule-strong);
+  border-radius: 2px;
+  box-shadow: 1px 1px 0 var(--ca-rule);
+  font-family: var(--ca-font-mono);
+  font-size: 0.7rem;
+  line-height: 1;
+  color: var(--ca-ink);
+  user-select: none;
+}
+
+/* ---------- 3. Folder tabs ---------------------------------------------- */
+/* Streamlit 1.65 tabs are react-aria: [role=tablist] > [data-testid=stTab], [role=tabpanel]. */
+.stTabs [role="tablist"] {
+  gap: 4px;
+  padding: 0 0.6rem;
+  border-bottom: 2px solid var(--ca-rule-strong);
+  box-shadow: none;
+  background: transparent;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.stTabs [data-testid="stTab"] {
+  height: auto;
+  background: var(--ca-bar);
+  border: 2px solid var(--ca-rule-strong);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  padding: 0.45rem 1rem 0.4rem;
+  margin: 0.35rem 0 0;
+  color: var(--ca-muted);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.stTabs [data-testid="stTab"] p {
+  font-family: var(--ca-font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: inherit;
+  white-space: nowrap;
+}
+.stTabs [data-testid="stTab"]:hover { background: var(--ca-bar-strong); color: var(--ca-ink); }
+.stTabs [data-testid="stTab"][aria-selected="true"] {
+  background: var(--ca-bg);
+  color: var(--ca-accent);
+  box-shadow: inset 0 3px 0 var(--ca-accent);
+  margin-top: 0;
+  padding-top: 0.6rem;
+  margin-bottom: -2px;
+  position: relative;
+  z-index: 1;
+}
+.stTabs [data-testid="stTab"][aria-selected="true"] p { font-weight: 600; }
+.stTabs .react-aria-SelectionIndicator { display: none; }
+.stTabs [role="tabpanel"] {
+  background: var(--ca-bg);
+  border: 2px solid var(--ca-rule-strong);
+  border-top: none;
+  border-radius: 0 0 3px 3px;
+  padding: 1.25rem 1.1rem 1.4rem;
+}
+
+/* ---------- 4. Callouts (plain-language notes, assumptions, risk) -------- */
+[class*="st-key-ca-call-"] {
+  border: 1.5px solid var(--ca-rule);
+  border-left-width: 5px;
+  border-radius: 2px;
+  padding: 0.65rem 0.9rem;
+  gap: 0.4rem;
+}
+[class*="st-key-ca-call-note-"] {
+  border-left-color: var(--ca-accent);
+  background: var(--ca-bg);
+}
+[class*="st-key-ca-call-assume-"] {
+  border-color: var(--ca-warn);
+  border-left-color: var(--ca-warn);
+  background: color-mix(in srgb, var(--ca-assume) 42%, var(--ca-surface));
+}
+[class*="st-key-ca-call-risk-"] {
+  border-color: var(--ca-risk);
+  border-left-color: var(--ca-risk);
+  background: color-mix(in srgb, var(--ca-risk) 7%, var(--ca-surface));
+}
+/* Streamlit pulls markdown up by -1rem; inside a framed note that clips the last line. */
+[class*="st-key-ca-call-"] [data-testid="stMarkdownContainer"] { margin-bottom: 0; }
+[class*="st-key-ca-call-"] p { margin-bottom: 0.35rem; }
+[class*="st-key-ca-call-"] p:last-child { margin-bottom: 0; }
+
+/* ---------- 5. Badges and legends --------------------------------------- */
+.ca-badge {
+  display: inline-block;
+  font-family: var(--ca-font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 0.05rem 0.45rem;
+  border: 1.5px solid var(--ca-rule-strong);
+  border-radius: 2px;
+  background: var(--ca-surface);
+  color: var(--ca-ink);
+  vertical-align: 0.08em;
+  margin-right: 0.35rem;
+  white-space: nowrap;
+}
+.ca-badge--assume { background: var(--ca-assume); border-color: var(--ca-warn); }
+.ca-badge--warn { background: var(--ca-warn); border-color: var(--ca-warn); }
+.ca-badge--risk { background: var(--ca-risk-strong); border-color: var(--ca-risk-strong); color: var(--ca-on-accent); }
+.ca-badge--ok { background: var(--ca-accent); border-color: var(--ca-accent); color: var(--ca-on-accent); }
+.ca-badge--info { background: var(--ca-bar); }
+
+.ca-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  font-size: 0.85rem;
+  color: var(--ca-muted);
+  margin: 0;
+}
+.ca-legend__title { color: var(--ca-ink); font-weight: 600; margin-right: 0.15rem; }
+.ca-legend__item { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.ca-sw {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1.5px solid var(--ca-ink);
+  border-radius: 50%;
+}
+.ca-sw--line { width: 1.6rem; height: 0; border: none; border-top: 3px solid var(--ca-ink); border-radius: 0; }
+.ca-sw--dotted { border-top-style: dotted; }
+.ca-sw--selected { background: var(--ca-risk-strong); }
+.ca-sw--hop1 { background: var(--ca-risk); }
+.ca-sw--hop2 { background: var(--ca-warn); }
+.ca-sw--other { background: var(--ca-bar); border-color: var(--ca-rule); }
+.ca-sw--equity { border-top-color: var(--ca-accent); }
+.ca-sw--contract { border-top-color: var(--ca-rule-strong); }
+.ca-sw--guarantee { border-top-color: var(--ca-risk); }
+.ca-sw--financing { border-top-color: var(--ca-warn); }
+.ca-sw--neutral { border-top-color: var(--ca-muted); }
+
+/* ---------- 6. Metrics (KPI tiles) --------------------------------------- */
+[data-testid="stMetric"] {
+  background: var(--ca-surface);
+  border: 1.5px solid var(--ca-rule);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 var(--ca-bar);
+  padding: 0.7rem 0.85rem 0.6rem;
+}
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] p {
+  color: var(--ca-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+/* Long Russian labels wrap instead of ending in an ellipsis. */
+[data-testid="stMetricLabel"] *, [data-testid="stMetricDelta"] * {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+[data-testid="stMetricValue"] {
+  font-family: var(--ca-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 1.55rem;
+  color: var(--ca-ink);
+}
+[data-testid="stMetricDelta"] {
+  font-family: var(--ca-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  color: var(--ca-muted);
+  background: transparent;
+}
+[data-testid="stMetricDelta"] svg { fill: currentColor; color: currentColor; }
+[data-testid="stMetricDelta"]:has([data-testid="stMetricDeltaIcon-Down"]) { color: var(--ca-risk-strong); }
+
+/* ---------- 7. Tables ------------------------------------------------------ */
+.ca-table-wrap {
+  overflow: auto;
+  max-height: 460px;
+  border: 1.5px solid var(--ca-rule);
+  border-radius: 2px;
+  background: var(--ca-surface);
+}
+table.ca-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  color: var(--ca-ink);
+}
+table.ca-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--ca-bar);
+  color: var(--ca-ink);
+  font-family: var(--ca-font-body);
+  font-weight: 600;
+  text-align: left;
+  vertical-align: bottom;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 2px solid var(--ca-rule-strong);
+  white-space: normal;
+  min-width: 5.5rem;
+  line-height: 1.25;
+}
+table.ca-table td {
+  padding: 0.38rem 0.6rem;
+  border-bottom: 1px solid var(--ca-bar);
+  vertical-align: top;
+}
+table.ca-table tbody tr:nth-child(even) td { background: var(--ca-bg); }
+table.ca-table tbody tr:hover td { background: var(--ca-bg-pattern); }
+table.ca-table td.ca-num, table.ca-table th.ca-num {
+  font-family: var(--ca-font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+table.ca-table td.ca-txt { min-width: 7rem; }
+table.ca-table td.ca-long { min-width: 30rem; }
+
+/* ---------- 8. Impact cards (inside a window) ------------------------------ */
+.ca-card {
+  height: 100%;
+  border: 1.5px solid var(--ca-rule);
+  border-radius: 2px;
+  background: var(--ca-bg);
+  padding: 0.7rem 0.8rem;
+  font-size: 0.84rem;
+}
+.ca-card__head { font-weight: 600; color: var(--ca-ink); margin: 0 0 0.1rem; overflow-wrap: break-word; }
+.ca-card__meta { color: var(--ca-muted); margin: 0 0 0.5rem; font-size: 0.8rem; }
+.ca-card dl { margin: 0; padding: 0; }
+.ca-card dt { color: var(--ca-muted); font-size: 0.78rem; line-height: 1.3; margin: 0; padding: 0; }
+.ca-card dd { margin: 0 0 0.35rem; padding: 0; font-family: var(--ca-font-mono); font-variant-numeric: tabular-nums; color: var(--ca-ink); font-weight: 500; }
+.ca-card__seg { color: var(--ca-muted); font-size: 0.78rem; margin: 0.5rem 0 0.45rem; }
+.ca-card__dd {
+  border-top: 1.5px solid var(--ca-rule);
+  padding-top: 0.45rem;
+  color: var(--ca-muted);
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+.ca-card__dd b { display: block; font-family: var(--ca-font-mono); font-variant-numeric: tabular-nums; font-size: 1.25rem; color: var(--ca-risk-strong); margin-top: 0.15rem; }
+.ca-card__dd small { font-family: var(--ca-font-mono); color: var(--ca-muted); }
+
+/* ---------- 9. News feed ----------------------------------------------------- */
+.ca-news { border-bottom: 1px solid var(--ca-bar); padding: 0.6rem 0 0.7rem; }
+.ca-news:last-child { border-bottom: none; }
+.ca-news__title { font-weight: 600; margin: 0.25rem 0 0.2rem; color: var(--ca-ink); }
+.ca-news__meta { font-size: 0.8rem; color: var(--ca-muted); margin: 0 0 0.25rem; }
+.ca-news__meta span + span { margin-left: 0.9rem; }
+.ca-news__score { font-family: var(--ca-font-mono); font-variant-numeric: tabular-nums; }
+.ca-news__body { margin: 0; font-size: 0.9rem; }
+.ca-news--rumor {
+  background: color-mix(in srgb, var(--ca-assume) 35%, var(--ca-surface));
+  border: 1.5px solid var(--ca-warn);
+  border-radius: 2px;
+  padding: 0.6rem 0.75rem;
+  margin: 0.4rem 0;
+}
+
+/* ---------- 10. Controls ----------------------------------------------------- */
+.stButton > button, [data-testid="stBaseButton-secondary"] {
+  font-family: var(--ca-font-body);
+  font-weight: 500;
+  color: var(--ca-ink);
+  background: var(--ca-surface);
+  border: 2px solid var(--ca-rule-strong);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--ca-bar-strong);
+  transition: background-color 120ms ease, transform 80ms ease, box-shadow 80ms ease;
+}
+.stButton > button p { white-space: normal; line-height: 1.25; }
+.stButton > button:hover { background: var(--ca-bar); color: var(--ca-accent); border-color: var(--ca-accent); }
+.stButton > button:active { transform: translate(2px, 2px); box-shadow: none; }
+.stButton > button:disabled { color: var(--ca-muted); background: var(--ca-bg); box-shadow: none; }
+
+[data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] label {
+  color: var(--ca-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+[data-baseweb="select"] > div, [data-testid="stNumberInputContainer"], .stTextInput input {
+  background: var(--ca-surface);
+  border-color: var(--ca-rule);
+  border-radius: 2px;
+}
+[data-testid="stSliderThumbValue"], [data-testid="stSliderTickBarMin"], [data-testid="stSliderTickBarMax"] {
+  font-family: var(--ca-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-testid="stExpander"] details {
+  border: 1.5px solid var(--ca-rule);
+  border-radius: 2px;
+  background: var(--ca-surface);
+}
+[data-testid="stExpander"] summary { background: var(--ca-bg); }
+[data-testid="stExpander"] summary:hover { background: var(--ca-bar); }
+[data-testid="stExpander"] summary p { font-weight: 500; color: var(--ca-ink); }
+
+/* ---------- 11. Sidebar ------------------------------------------------------- */
+[data-testid="stSidebar"] {
+  background: var(--ca-bg-pattern);
+  border-right: 2px solid var(--ca-rule-strong);
+}
+[data-testid="stSidebar"] [class*="st-key-ca-win-"] { box-shadow: 2px 2px 0 var(--ca-bar-strong); }
+
+/* ---------- 12. Charts ---------------------------------------------------------- */
+[data-testid="stPlotlyChart"] { border: 1px solid var(--ca-bar); border-radius: 2px; background: var(--ca-surface); }
+
+/* ---------- 13. Motion -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .stApp *, .stApp *::before, .stApp *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ---------- 14. Narrow screens ------------------------------------------------ */
+@media (max-width: 700px) {
+  [data-testid="stMainBlockContainer"] { padding-left: 0.75rem; padding-right: 0.75rem; }
+  [class*="st-key-ca-win-"] > :not(:first-child) { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .stTabs [data-baseweb="tab-panel"] { padding: 0.9rem 0.5rem 1rem; }
+  .ca-status__cell { white-space: normal; }
+}
