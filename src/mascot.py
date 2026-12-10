@@ -236,9 +236,10 @@ def render_mascot(lang: str, context_summary: dict) -> None:
     t = Translator(lang)
     st.session_state.setdefault("mascot_messages", [])
     st.session_state.setdefault("alpha_chat_open", False)
-    asset = _asset_data_uri()
+    # The tightly cropped sprite fills ~80% of the button; mascot.png has wide empty margins.
+    asset = _sprite_uri("chill") or _asset_data_uri()
     asset_background = (
-        f'background:var(--ca-bg-pattern) url("{asset}") center / contain no-repeat;'
+        f'background:var(--ca-bg-pattern) url("{asset}") center / auto 80% no-repeat;'
         if asset
         else "background:var(--ca-assume);"
     )

@@ -24,7 +24,9 @@ html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
 
 [data-testid="stMainBlockContainer"] {
   max-width: 1360px;
-  padding-top: 2.75rem;
+  /* Clears Streamlit's top toolbar (Share / menu), which floats over the page:
+     the first window's title bar and its — □ × controls start below it. */
+  padding-top: 4.75rem;
   padding-bottom: 6rem;
 }
 
@@ -198,21 +200,25 @@ hr { border-color: var(--ca-rule); }
 /* ---------- 3. Folder tabs ---------------------------------------------- */
 /* Streamlit 1.65 tabs are react-aria: [role=tablist] > [data-testid=stTab], [role=tabpanel]. */
 .stTabs [role="tablist"] {
-  gap: 4px;
-  padding: 0 0.6rem;
+  /* All seven folders stay visible: they wrap onto a second row instead of scrolling. */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 4px;
+  padding: 0 0.5rem;
   border-bottom: 2px solid var(--ca-rule-strong);
   box-shadow: none;
   background: transparent;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: visible;
 }
 .stTabs [data-testid="stTab"] {
   height: auto;
+  flex: 0 1 auto;
   background: var(--ca-bar);
   border: 2px solid var(--ca-rule-strong);
   border-bottom: none;
   border-radius: 6px 6px 0 0;
-  padding: 0.45rem 1rem 0.4rem;
+  padding: 0.4rem 0.75rem 0.35rem;
   margin: 0.35rem 0 0;
   color: var(--ca-muted);
   cursor: pointer;
@@ -220,7 +226,7 @@ hr { border-color: var(--ca-rule); }
 }
 .stTabs [data-testid="stTab"] p {
   font-family: var(--ca-font-body);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 500;
   color: inherit;
   white-space: nowrap;
@@ -460,7 +466,15 @@ table.ca-table td.ca-long { min-width: 30rem; }
 }
 .stButton > button p { white-space: normal; line-height: 1.25; }
 .stButton > button:hover { background: var(--ca-bar); color: var(--ca-accent); border-color: var(--ca-accent); }
-.stButton > button:active { transform: translate(2px, 2px); box-shadow: none; }
+/* Tactile Y2K press: the button sinks 2px into its own hard shadow. */
+.stButton > button:active,
+.stDownloadButton > button:active,
+.stFormSubmitButton > button:active,
+[data-testid^="stBaseButton-"]:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+[data-testid="stBaseButton-primary"] { box-shadow: 2px 2px 0 var(--ca-bar-strong); }
 .stButton > button:disabled { color: var(--ca-muted); background: var(--ca-bg); box-shadow: none; }
 
 [data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] label {
@@ -497,6 +511,39 @@ table.ca-table td.ca-long { min-width: 30rem; }
 
 /* ---------- 12. Charts ---------------------------------------------------------- */
 [data-testid="stPlotlyChart"] { border: 1px solid var(--ca-bar); border-radius: 2px; background: var(--ca-surface); }
+
+/* ---------- 12a. "Who is this for" cards (banner window) -------------------------- */
+.ca-audience { margin: 0.25rem 0 0.5rem; }
+.ca-audience__title {
+  margin: 0 0 0.45rem;
+  font-family: var(--ca-font-head);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ca-ink);
+}
+.ca-audience__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.ca-audience__card {
+  margin: 0;
+  padding: 0.6rem 0.75rem 0.65rem;
+  background: var(--ca-surface);
+  border: 1.5px solid var(--ca-rule-strong);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--ca-bar-strong);
+}
+.ca-audience__who {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--ca-font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ca-accent);
+}
+.ca-audience__pain { margin: 0; font-size: 0.9rem; line-height: 1.45; color: var(--ca-ink); }
+@media (max-width: 900px) { .ca-audience__grid { grid-template-columns: 1fr; } }
 
 /* ---------- 12b. Alpha-chan Monitor (sidebar) ------------------------------------ */
 .ca-monitor {

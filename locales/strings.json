@@ -6,10 +6,10 @@
 
   "app.page_title": {"en": "Circular Alpha | AI Contagion, Clustering & Rule Desk", "ru": "Circular Alpha | Заражение в ИИ, кластеры и тест правил"},
   "app.window_title": {"en": "circular_alpha — research desk", "ru": "circular_alpha — исследовательский стол"},
-  "app.title": {"en": "Circular Alpha — AI Ecosystem Contagion, Cluster Lens & Rule Desk", "ru": "Circular Alpha — эффект домино в ИИ-индустрии, кластеры риска и тест правил"},
+  "app.title": {"en": "Circular Alpha — Bubble or Boom? AI Market Check", "ru": "Circular Alpha — Пузырь или рост? Проверка рынка ИИ"},
   "app.story": {
-    "en": "Big AI companies invest in each other, buy chips and cloud from each other, and guarantee each other’s debt — this is **circular financing**. If one major hub stumbles, losses can ripple across balance sheets, cloud backlogs, and stock prices.\n\nUse the folders below to simulate a collapse, see how many independent bets AI stocks really represent (**Cluster Lens**), test a systematic risk-filter rule (**Rule Lab**), and track verified daily AI news.",
-    "ru": "Крупные компании ИИ инвестируют друг в друга, покупают друг у друга чипы и облачные услуги и гарантируют чужие долги — так работает **круговое финансирование**. Если один крупный узел даст сбой, потери могут быстро пройти по балансам, облачным заказам и котировкам акций.\n\nВо вкладках ниже можно смоделировать обвал, оценить реальное число независимых ставок (**Кластеры риска**), проверить правило управления риском (**Тест правила**) и следить за проверенными новостями ИИ."
+    "en": "AI giants fund each other. Chipmakers invest in their own customers, the clouds buy their chips, and somebody guarantees somebody else's debt. It's a closed loop — **circular financing** — and it works until one link snaps. Then the loss doesn't stay put: it travels through balance sheets, cloud contracts and share prices.\n\nThis desk lets you snap a link on purpose and watch where it lands. **Crash Simulator**: knock a company over and see who gets hurt, and how badly. **Hidden Stock Overlap**: are your AI stocks ten bets or really two? **Safety Rule Test**: does a simple exit rule still save money once costs are counted? **Daily AI News**: what changed today, with the rumours filtered out. **Bubble Radar**: is this a bubble, and what are bond markets saying? **Domino Effect**: how a neocloud default reaches the S&P 500. **2000 Dot-Com Analog**: how the last vendor-financed boom broke, and what to do about it now.",
+    "ru": "ИИ-гиганты финансируют друг друга. Чипмейкеры вкладываются в собственных клиентов, облака покупают их чипы, а кто-то гарантирует чужие долги. Получается замкнутый круг — **круговое финансирование**. Он работает, пока не порвётся одно звено. Тогда убыток не остаётся на месте: он идёт дальше по балансам, облачным контрактам и котировкам.\n\nЗдесь можно порвать звено нарочно и посмотреть, куда ударит. **Симулятор обвала**: уроните компанию и увидите, кого и насколько заденет. **Скрытые связи акций**: у вас десять ставок на ИИ или на деле две? **Защитная стратегия**: спасает ли простое правило выхода деньги, если честно учесть издержки? **Новости ИИ-рынка**: что изменилось сегодня, без слухов. **Радар пузыря**: пузырь ли это и что говорит рынок облигаций? **Эффект домино**: как дефолт неооблака доходит до S&P 500. **Сравнение с 2000 годом**: как ломался прошлый бум на вендорном финансировании и что с этим делать сейчас."
   },
 
   "badge.notice": {"en": "Honest-result notice", "ru": "Честное предупреждение"},
@@ -53,10 +53,10 @@
   "kpi.loops": {"en": "Directed loops found", "ru": "Найденные циклы"},
   "kpi.verified_news": {"en": "Verified news signals", "ru": "Проверенные сигналы новостей"},
 
-  "tab.contagion": {"en": "Collapse contagion simulator", "ru": "Симулятор обвала"},
-  "tab.cluster": {"en": "Cluster Lens (QIM)", "ru": "Кластеры риска"},
-  "tab.rule": {"en": "Rule Lab & evidence (GA2)", "ru": "Тест правила (GA2)"},
-  "tab.news": {"en": "Daily AI news agent (10:00 Almaty)", "ru": "ИИ-агент новостей (10:00 Алматы)"},
+  "tab.contagion": {"en": "Crash Simulator", "ru": "Симулятор обвала"},
+  "tab.cluster": {"en": "Hidden Stock Overlap", "ru": "Скрытые связи акций"},
+  "tab.rule": {"en": "Safety Rule Test", "ru": "Защитная стратегия"},
+  "tab.news": {"en": "Daily AI News", "ru": "Новости ИИ-рынка"},
 
   "common.not_disclosed": {"en": "Not disclosed", "ru": "Не раскрыто"},
   "common.not_disclosed_short": {"en": "not disclosed", "ru": "данных нет"},
@@ -67,8 +67,8 @@
 
   "contagion.title": {"en": "Multi-channel collapse contagion simulator", "ru": "Симулятор эффекта домино: что будет при обвале компании"},
   "contagion.intro": {
-    "en": "Select any company in the AI ecosystem to model how a collapse or severe distress propagates across **equity write-downs**, **contracted cloud/chip revenue backlog**, **off-balance-sheet SPV/debt guarantees**, and **multi-hop DebtRank spillovers** — comparing the **Quantitative-Only** scenario against the **Quantitative + Daily News Sentiment** adjusted scenario.",
-    "ru": "Выберите компанию и посмотрите, как её обвал или тяжёлый стресс может пройти по **списаниям инвестиций**, **потере облачных и чиповых контрактов**, **долговым гарантиям и SPV** и **многошаговым эффектам DebtRank** — в сравнении **только количественной модели** и модели, **скорректированной по ежедневным новостям**."
+    "en": "Pick a company and knock it over. The damage shows up in three channels — written-down stakes, lost cloud and chip contracts, and debt guarantees that suddenly come due — and you can watch it spread two or three hops further (**DebtRank**). Every result comes twice: from the balance sheets alone, and with today's verified news mood added.",
+    "ru": "Выберите компанию и уроните её. Ущерб виден по трём каналам — списанные доли, потерянные контракты на облака и чипы, долговые гарантии, которые вдруг приходится платить, — и видно, как он расходится ещё на два-три шага (**DebtRank**). Каждый результат показан дважды: только по балансам и с поправкой на проверенный новостной фон дня."
   },
   "contagion.assumptions": {
     "en": "Shock severity and the multi-hop pass-through δ are scenario inputs you choose, not values estimated from data. The output describes a stress scenario, not a forecast.",
@@ -169,12 +169,12 @@
 
   "cluster.title": {"en": "Cluster Lens: letting the AI market sort itself", "ru": "Кластеры риска: как устроен AI-рынок"},
   "cluster.warning": {
-    "en": "Cluster analysis does **not** predict tomorrow’s stock price. It is a hidden-risk radar: are 9 AI stocks really 9 separate bets, or a few crowded groups?",
-    "ru": "Кластерный анализ **не предсказывает** цену акции завтра. Это радар скрытого риска: 9 AI-акций — это действительно 9 отдельных ставок или несколько перегруженных групп?"
+    "en": "This won't tell you tomorrow's price. It answers a different question: are these 9 AI stocks really 9 bets, or a few crowded trades wearing different tickers?",
+    "ru": "Завтрашнюю цену это не предскажет. Вопрос другой: эти 9 ИИ-акций — правда 9 ставок или несколько переполненных сделок под разными тикерами?"
   },
   "cluster.why": {
-    "en": "Why this matters: this folder shows whether a basket of AI stocks is really many independent bets or a few risks wearing different ticker symbols.",
-    "ru": "Зачем это нужно: вкладка показывает, действительно ли корзина AI-акций состоит из независимых ставок или скрывает несколько одинаковых рисков под разными тикерами."
+    "en": "If they all drop together, the diversification was an illusion. The clusters show who moves with whom once the market's own swing is taken out.",
+    "ru": "Если они падают вместе, диверсификация была иллюзией. Кластеры показывают, кто с кем движется, когда общий ход рынка убран."
   },
   "cluster.method": {
     "en": "Implements the KBTU QIM Cluster Analysis methodology: z-score standardization, multi-start K-Means (`nstart=100`), silhouette verification against **200 column-shuffled null copies**, Ward hierarchical clustering on **SPY market-removed residual correlations** ($d = \\sqrt{{2(1 - \\rho)}}$), Adjusted Rand Index (ARI) time-stability check, and out-of-sample portfolio testing.",
@@ -227,12 +227,12 @@
     "ru": "Переходить в безопасные денежные средства, когда корзина AI опускается ниже своей 100-дневной средней."
   },
   "rule.why": {
-    "en": "Why this matters: this folder tests whether a simple, pre-defined rule can reduce downside without relying on hindsight.",
-    "ru": "Зачем это нужно: вкладка проверяет, снижает ли простое заранее заданное правило потери без подглядывания в будущее."
+    "en": "The question every holder of AI stocks asks sooner or later: could a dead-simple rule have kept me out of the worst drops? Here the rule is fixed in advance, it never peeks at the future, and trading costs are counted.",
+    "ru": "Вопрос, который рано или поздно задаёт себе каждый держатель ИИ-акций: могло ли совсем простое правило уберечь от худших падений? Здесь правило задано заранее, в будущее не подглядывает, а комиссии учтены."
   },
   "rule.desc": {
-    "en": "Tests whether applying an end-of-day Simple Moving Average trend filter (switching to cash at the risk-free rate when below SMA) improves risk-adjusted performance or reduces drawdowns on the Equal-Weight AI Cycle Basket (**AMD, MSFT, NVDA**). Position is strictly lagged (`position[t] = signal[t-1]`).",
-    "ru": "Проверяет, помогает ли фильтр тренда на основе простой скользящей средней (если корзина ниже SMA, стратегия переходит в деньги по безрисковой ставке) улучшить доходность с учётом риска или снизить просадки равновзвешенной корзины AI-цикла (**AMD, MSFT, NVDA**). Позиция всегда запаздывает на один день (`position[t] = signal[t-1]`)."
+    "en": "Basket: **AMD, MSFT, NVDA** in equal weights. Below its SMA, the strategy sits in cash at the risk-free rate. The position always trails the signal by one day (`position[t] = signal[t-1]`).",
+    "ru": "Корзина: **AMD, MSFT, NVDA** в равных долях. Ниже SMA стратегия сидит в деньгах под безрисковую ставку. Позиция всегда отстаёт от сигнала на один день (`position[t] = signal[t-1]`)."
   },
   "rule.assumptions": {
     "en": "SMA lookback, transaction cost and the cash rate are inputs you set. The frozen evidence pack (E6–E7) uses L = 100 days, 10 bps per switch and 4% per year.",
@@ -289,12 +289,12 @@
     "ru": "В текущей ленте {verified} проверенных материалов и {flagged} отмеченных как слух. Последний запуск по расписанию: {run}; проверенное настроение передаётся в сценарий заражения."
   },
   "news.why": {
-    "en": "Why this matters: the agent separates verified AI news from rumors and shows how credible signals can change the stress test.",
-    "ru": "Зачем это нужно: агент отделяет проверенные новости ИИ от слухов и показывает, как надёжные сигналы меняют стресс-тест."
+    "en": "Markets move on headlines, and plenty of AI headlines are rumours. The agent keeps the verified ones, flags the rest, and shows how credible news shifts the stress test.",
+    "ru": "Рынок двигают заголовки, а многие заголовки про ИИ — слухи. Агент оставляет проверенное, помечает остальное и показывает, как надёжные новости сдвигают стресс-тест."
   },
   "news.desc": {
-    "en": "Runs automatically every day at **10:00 AM Asia/Almaty (05:00 UTC)** via GitHub Actions (`.github/workflows/daily_news_agent.yml`), scanning AI infrastructure, circular financing, and data-center credit headlines.",
-    "ru": "Запускается автоматически каждый день в **10:00 по Алматы (05:00 UTC)** через GitHub Actions (`.github/workflows/daily_news_agent.yml`) и сканирует заголовки об ИИ-инфраструктуре, круговом финансировании и кредитах дата-центров."
+    "en": "Every day at **10:00 Almaty time (05:00 UTC)** GitHub Actions (`.github/workflows/daily_news_agent.yml`) runs the scan: AI infrastructure, circular financing, data-center credit.",
+    "ru": "Каждый день в **10:00 по Алматы (05:00 UTC)** GitHub Actions (`.github/workflows/daily_news_agent.yml`) запускает просмотр заголовков: ИИ-инфраструктура, круговое финансирование, кредиты дата-центров."
   },
   "news.tiers": {
     "en": "Every item is graded into **Tier 1 (verified primary / institutional)**, **Tier 2 (trade press)** or **Tier 3 (unverified / rumor — excluded from the base contagion model)**. Tier-3 items are quarantined with a warning badge; verified sentiment feeds the contagion simulator.",
@@ -454,9 +454,9 @@
     "ru": "Сейчас не получается связаться с Alpha-chan. Попробуйте ещё раз чуть позже."
   },
 
-  "tab.bubble": {"en": "Bubble Radar & triggers", "ru": "Радар пузыря и триггеры"},
-  "tab.domino": {"en": "Domino & S&P 500 forecast", "ru": "Домино и прогноз S&P 500"},
-  "tab.analog": {"en": "2000–2002 analog & playbook", "ru": "Аналог 2000–2002 и план действий"},
+  "tab.bubble": {"en": "Bubble Radar", "ru": "Радар пузыря"},
+  "tab.domino": {"en": "Domino Effect", "ru": "Эффект домино"},
+  "tab.analog": {"en": "2000 Dot-Com Analog", "ru": "Сравнение с 2000 годом"},
   "badge.question": {"en": "The question", "ru": "Вопрос"},
   "badge.data": {"en": "Data", "ru": "Данные"},
   "contagion.ticker.recent_ipo": {"en": "Recent IPO (no quarterly history)", "ru": "Недавнее IPO (нет кварт. истории)"},
@@ -477,7 +477,7 @@
   "v3.common.bps": {"en": "{v:.0f} bps", "ru": "{v:.0f} б.п."},
   "v3.common.bps_delta": {"en": "{v:+.0f} bps", "ru": "{v:+.0f} б.п."},
   "v3.bubble.setup.window": {"en": "Bubble Radar & triggers · settings", "ru": "Радар пузыря и триггеры · настройки"},
-  "v3.bubble.question": {"en": "Is AI-stock pricing behaving like a bubble, how likely is a crash, and which objective credit signals would tell us it is starting? Three lenses: a statistical *explosiveness* test on prices, a crash-risk score built from the four warning signs found in a century of industry booms, and a five-light credit & supply checklist.", "ru": "Ведут ли себя цены ИИ-акций как пузырь, насколько вероятен обвал и какие объективные кредитные сигналы покажут, что он начался? Три линзы: статистический тест на *взрывной* рост цен, индекс риска обвала по четырём признакам из столетней истории отраслевых бумов и светофор из пяти кредитных сигналов и сигналов предложения."},
+  "v3.bubble.question": {"en": "Three things worth knowing before you buy more AI stock: are prices going parabolic, how likely is a crash by the standards of a century of industry booms, and are bond markets already flinching? One tool per question: an *explosiveness* test on prices, a crash-risk score built from four classic warning signs, and five credit and supply lights.", "ru": "Три вещи, которые стоит знать, прежде чем докупать ИИ-акции: не ушли ли цены в параболу, насколько вероятен обвал по меркам столетней истории отраслевых бумов и не дрогнул ли уже рынок облигаций. На каждый вопрос свой инструмент: тест на *взрывной* рост цен, индекс риска обвала по четырём классическим тревожным признакам и пять сигналов кредита и предложения."},
   "v3.bubble.setup.series": {"en": "Price series tested", "ru": "Тестируемый ряд"},
   "v3.bubble.setup.series.ai": {"en": "AI Core (equal-weight 12)", "ru": "Ядро ИИ (12 акций, равные веса)"},
   "v3.bubble.setup.series.spy": {"en": "SPY (S&P 500)", "ru": "SPY (индекс S&P 500)"},
@@ -562,7 +562,7 @@
   "v3.bubble.verdict.why": {"en": "**Why this matters:** bond investors usually panic before stock investors. When neocloud bonds like CoreWeave's blow out past {crwv:,.0f} bps and banks pull back from underwriting GPU loans, cracks are forming beneath the surface even while share prices look calm.", "ru": "**Почему это важно:** держатели облигаций обычно паникуют раньше акционеров. Когда облигации неооблаков вроде CoreWeave улетают за {crwv:,.0f} б.п., а банки отказываются гарантировать GPU-кредиты, под поверхностью появляются трещины, даже если котировки акций выглядят спокойно."},
   "v3.bubble.verdict.roadmap": {"en": "**Roadmap:** **Step 1** — check the alarm (this tab) → **Step 2** — see how the domino hits the S&P 500 (next tab) → **Step 3** — compare with 2000 and see who to short / avoid (last tab).", "ru": "**Маршрут:** **Шаг 1** — проверьте сигнал тревоги (эта вкладка) → **Шаг 2** — посмотрите, как домино бьёт по S&P 500 (следующая вкладка) → **Шаг 3** — сравните с 2000 годом и узнайте, кого шортить / избегать (последняя вкладка)."},
   "v3.domino.window": {"en": "Domino & S&P 500 forecast", "ru": "Эффект домино и прогноз S&P 500"},
-  "v3.domino.intro": {"en": "**Why doesn't a neocloud problem stay inside AI?** Because the same few companies lend to, guarantee, and buy from each other — so a default at the edge lands on the balance sheets of the giants that back it. Small shocks get absorbed by this web; large ones travel through it (Acemoglu, Ozdaglar & Tahbaz-Salehi, 2015).\n\n**The four contagion rings:**\n\n1. **Neoclouds** (CoreWeave, Applied Digital, Galaxy) — heavily indebted GPU landlords; the first to crack.\n2. **Chipmakers who guaranteed their debt** (Broadcom's $63B Anthropic SPV, Nvidia's $105B Ohio backstop) — a default turns into their bill.\n3. **Hyperscalers & bond markets** — Big Tech loses customers and investments; credit spreads widen for everyone.\n4. **S&P 500 & power/utilities** — AI names are a large slice of the index, and data-center power buyers lose demand.", "ru": "**Почему проблема неооблака не остаётся внутри ИИ?** Потому что несколько одних и тех же компаний кредитуют друг друга, дают друг другу гарантии и покупают друг у друга — дефолт на периферии ложится на балансы гигантов, которые его поддерживают. Малые шоки эта сеть гасит, большие — передаёт дальше (Acemoglu, Ozdaglar & Tahbaz-Salehi, 2015).\n\n**Четыре кольца заражения:**\n\n1. **Неооблака** (CoreWeave, Applied Digital, Galaxy) — закредитованные арендодатели GPU; трескаются первыми.\n2. **Чипмейкеры, гарантировавшие их долг** (SPV Broadcom для Anthropic на $63 млрд, гарантия Nvidia в Огайо на $105 млрд) — дефолт превращается в их счёт.\n3. **Гиперскейлеры и рынки облигаций** — крупнейшие техкомпании теряют клиентов и инвестиции, кредитные спреды расширяются для всех.\n4. **S&P 500 и энергетика/коммунальные компании** — ИИ-акции составляют большую часть индекса, а покупатели электроэнергии для ЦОД теряют спрос."},
+  "v3.domino.intro": {"en": "**Why can't a neocloud's trouble stay a neocloud's trouble?** The same handful of companies lend to each other, guarantee each other and buy from each other. A default at the edge lands on the balance sheet of whoever backed it. Small shocks get absorbed by the web; big ones travel through it (Acemoglu, Ozdaglar & Tahbaz-Salehi, 2015).\n\n**The four contagion rings:**\n\n1. **Neoclouds** (CoreWeave, Applied Digital, Galaxy) — heavily indebted GPU landlords; the first to crack.\n2. **Chipmakers who guaranteed their debt** (Broadcom's $63B Anthropic SPV, Nvidia's $105B Ohio backstop) — a default turns into their bill.\n3. **Hyperscalers & bond markets** — Big Tech loses customers and investments; credit spreads widen for everyone.\n4. **S&P 500 & power/utilities** — AI names are a large slice of the index, and data-center power buyers lose demand.", "ru": "**Почему беда неооблака не остаётся его бедой?** Горстка одних и тех же компаний кредитует друг друга, гарантирует друг другу долги и покупает друг у друга. Дефолт на краю сети падает на баланс того, кто за него поручился. Малые шоки сеть гасит, большие пропускает дальше (Acemoglu, Ozdaglar & Tahbaz-Salehi, 2015).\n\n**Четыре кольца заражения:**\n\n1. **Неооблака** (CoreWeave, Applied Digital, Galaxy) — закредитованные арендодатели GPU; трескаются первыми.\n2. **Чипмейкеры, гарантировавшие их долг** (SPV Broadcom для Anthropic на $63 млрд, гарантия Nvidia в Огайо на $105 млрд) — дефолт превращается в их счёт.\n3. **Гиперскейлеры и рынки облигаций** — крупнейшие техкомпании теряют клиентов и инвестиции, кредитные спреды расширяются для всех.\n4. **S&P 500 и энергетика/коммунальные компании** — ИИ-акции составляют большую часть индекса, а покупатели электроэнергии для ЦОД теряют спрос."},
   "v3.domino.dr.window": {"en": "1 · DebtRank: who is too central to fail?", "ru": "1 · DebtRank: кто слишком централен, чтобы упасть?"},
   "v3.domino.dr.confirmed": {"en": "Confirmed links only", "ru": "Только подтверждённые связи"},
   "v3.domino.dr.lgd": {"en": "Revenue/backlog loss-given-default", "ru": "Потеря по выручке/контрактам (LGD)"},
@@ -635,7 +635,7 @@
   "v3.domino.method.read": {"en": "**How to read it:** ΔIndex = Σ wᵢ·ΔPᵢ + β_spill·(1 − Σwᵢ)·ΔP_AI,avg. Firm drawdowns compound each tier's scenario shock with DebtRank distress: 1+ΔPᵢ = (1+tier shock)·(1 − k·Δhᵢ). All tier shocks and k are editable scenario assumptions anchored to the spec (S1) and to 2000–02 drawdowns (S3) — this is a stress test, not a point forecast.", "ru": "**Как читать:** ΔИндекса = Σ wᵢ·ΔPᵢ + β_spill·(1 − Σwᵢ)·ΔP_ИИ,ср. Просадки компаний объединяют шок уровня со стрессом DebtRank: 1+ΔPᵢ = (1+шок уровня)·(1 − k·Δhᵢ). Все шоки уровней и k — редактируемые сценарные допущения, привязанные к спецификации (S1) и просадкам 2000–02 (S3). Это стресс-тест, а не точечный прогноз."},
   "v3.domino.method.cites": {"en": "DebtRank: {dr}. Spillovers: {dy}; {bglp}. Network phase transition: {aot}.", "ru": "DebtRank: {dr}. Переливы: {dy}; {bglp}. Фазовый переход в сетях: {aot}."},
   "v3.analog.window": {"en": "2000–2002 analog & playbook", "ru": "Аналог 2000–2002 и план действий"},
-  "v3.analog.question": {"en": "What did the last vendor-financed tech boom look like when it broke, how is today similar or different, and what should a disciplined investor short, avoid or hold?", "ru": "Как выглядел крах прошлого технологического бума на вендорном финансировании, чем сегодня похоже и чем отличается, и что дисциплинированному инвестору шортить, избегать или держать?"},
+  "v3.analog.question": {"en": "We've had a vendor-financed tech boom before, and it ended badly. How did it break, what's the same this time, what's different — and what would a disciplined investor short, avoid or keep?", "ru": "Технологический бум на вендорном финансировании уже был, и закончился он плохо. Как он сломался, что сейчас похоже, что иначе — и что дисциплинированный инвестор стал бы шортить, обходить стороной или держать?"},
   "v3.analog.movie.title": {"en": "We've seen this movie before", "ru": "Мы уже видели это кино"},
   "v3.analog.movie.body": {"en": "In 1999–2000, equipment makers such as **Lucent** and **Nortel** lent money to young telecom carriers (CLECs) so those carriers could buy their equipment. Sales looked spectacular — until the carriers could not pay. **47 CLECs went bankrupt (2000–2003)**, Lucent booked **$2.2B** of bad-debt provisions, and the SEC later found **$1.148B** of improperly recognised revenue.\n\nIn 2026 the script rhymes: **chipmakers guarantee the debt of their own customers** — Broadcom backs a $63B Anthropic SPV, Nvidia backstops a $105B Ohio data center for OpenAI and promises to rent CoreWeave's unused capacity. The big difference: today's largest buyers (Microsoft, Amazon, Alphabet) earn far more cash than 2000's carriers — but GPUs wear out in 3–6 years, not decades like fiber.", "ru": "В 1999–2000 годах производители оборудования, такие как **Lucent** и **Nortel**, кредитовали молодых телеком-операторов (CLEC), чтобы те покупали их оборудование. Продажи выглядели блестяще — пока операторы не перестали платить. **47 CLEC обанкротились (2000–2003)**, Lucent создала резервы на **$2,2 млрд** безнадёжных долгов, а SEC позже обнаружила **$1,148 млрд** неправомерно признанной выручки.\n\nВ 2026 году сюжет рифмуется: **чипмейкеры гарантируют долги собственных клиентов** — Broadcom стоит за SPV Anthropic на $63 млрд, Nvidia гарантирует ЦОД OpenAI в Огайо на $105 млрд и обещает арендовать простаивающие мощности CoreWeave. Главное отличие: крупнейшие покупатели сегодня (Microsoft, Amazon, Alphabet) зарабатывают намного больше денег, чем операторы 2000 года, — но GPU изнашиваются за 3–6 лет, а не за десятилетия, как оптоволокно."},
   "v3.analog.dotcom.window": {"en": "The 2000–2002 bust, measured", "ru": "Крах 2000–2002 в цифрах"},
@@ -705,5 +705,13 @@
   "mascot.monitor.line.worried": {"en": "This is getting serious: {top} is down {dd:.1f}% after the {shock}% shock to {company}.", "ru": "Становится серьёзно: {top} теряет {dd:.1f}% после шока {shock}% по {company}."},
   "mascot.monitor.line.panic": {"en": "Meltdown! A {shock}% collapse at {company} drags {top} down {dd:.1f}%. Hedges on!", "ru": "Обвал! Крах {company} на {shock}% тянет {top} вниз на {dd:.1f}%. Включаем хеджи!"},
   "mascot.monitor.line.empty": {"en": "A {shock}% shock to {company} reaches no one in this network. Nothing to worry about yet.", "ru": "Шок {shock}% по {company} никого в этой сети не задевает. Пока волноваться не о чем."},
-  "mascot.monitor.line.bubble": {"en": "Bubble Radar: {reds} of 5 triggers red.", "ru": "Радар пузыря: {reds} из 5 триггеров красные."}
+  "mascot.monitor.line.bubble": {"en": "Bubble Radar: {reds} of 5 triggers red.", "ru": "Радар пузыря: {reds} из 5 триггеров красные."},
+
+  "app.audience.title": {"en": "Who this is for", "ru": "Кому это пригодится"},
+  "app.audience.investor.who": {"en": "Tech portfolio investor", "ru": "Инвестору в техсектор"},
+  "app.audience.investor.pain": {"en": "You hold NVDA, MSFT and a couple of neoclouds and suspect it's all one bet. See what you lose if one counterparty falls, and when the hedge rule says to step aside.", "ru": "У вас NVDA, MSFT и пара неооблаков, и есть подозрение, что это одна и та же ставка. Здесь видно, что вы потеряете, если упадёт один контрагент, и когда правило хеджа советует отойти в сторону."},
+  "app.audience.risk.who": {"en": "Risk analyst", "ru": "Риск-аналитику"},
+  "app.audience.risk.pain": {"en": "Concentration hides in guarantees and backlog, not just in positions. Trace exposure hop by hop, check the credit triggers, and have a stress number ready before the committee asks.", "ru": "Концентрация прячется в гарантиях и контрактах, а не только в позициях. Проследите экспозицию по цепочке, сверьтесь с кредитными триггерами и держите цифру стресса наготове до вопроса комитета."},
+  "app.audience.research.who": {"en": "AI-market researcher", "ru": "Исследователю ИИ-рынка"},
+  "app.audience.research.pain": {"en": "Every claim has a source, and the models are checked for look-ahead. Compare today with 2000–2002 on measured data rather than headlines, and reuse the evidence pack in your own work.", "ru": "У каждого утверждения есть источник, а модели проверены на заглядывание в будущее. Сравнивайте сегодня с 2000–2002 по измеренным данным, а не по заголовкам, и берите пакет доказательств в свою работу."}
 }

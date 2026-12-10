@@ -341,6 +341,17 @@ cycle_table_top, cycle_summary_top = calculate_cycle_metrics(
 with window("banner", t("app.window_title"), strong=True):
     st.title(t("app.title"), anchor=False)
     callout("story", t("app.story"), kind="note", label=t("badge.story"))
+    st.html(
+        '<section class="ca-audience">'
+        f'<h3 class="ca-audience__title">{html.escape(t("app.audience.title"))}</h3>'
+        '<div class="ca-audience__grid">'
+        + "".join(
+            f'<p class="ca-audience__card"><span class="ca-audience__who">{html.escape(t(f"app.audience.{who}.who"))}</span>'
+            f'<span class="ca-audience__pain">{html.escape(t(f"app.audience.{who}.pain"))}</span></p>'
+            for who in ("investor", "risk", "research")
+        )
+        + "</div></section>"
+    )
     k1, k2, k3, k4 = st.columns(4)
     k1.metric(t("kpi.entities"), f"{validation['company_rows']}")
     k2.metric(t("kpi.links"), f"{validation['relationship_rows']}")
