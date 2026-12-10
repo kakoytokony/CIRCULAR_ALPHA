@@ -739,14 +739,119 @@ with tab_cluster:
         ), kind="note", label=t("badge.result"))
 
 # ===========================================================================
-# TAB 3: RULE LAB & EVIDENCE PACK (GA2)
+# TAB 3: DATA & TRUST (sources, formulas, checks) + Rule Lab live example (GA2)
 # ===========================================================================
 with tab_rule:
     basket_df = build_equal_weight_basket(prices_token, prices, ["AMD", "MSFT", "NVDA"])
     price_series = basket_df["basket_price"]
     canary_ok = run_canary_lookahead_test(price_series, lookback=20, split_idx=120)
 
-    with window("rule-setup", t("rule.title")):
+    # --- Data & Trust: counts read from the loaded data, formulas from src/ -----------
+    _tickers = [str(x) for x in companies["public_ticker"].dropna() if str(x).strip()]
+    _evidence = relationships["evidence_status"].astype(str).str.lower()
+    _dates = pd.to_datetime(prices["date"])
+    _trials_df = pd.read_csv(BASE_DIR / "trials.csv") if (BASE_DIR / "trials.csv").exists() else pd.DataFrame(columns=["sample"])
+    trust_counts = {
+        "n_nodes": len(companies),
+        "n_edges": len(relationships),
+        "n_noamt": int(pd.to_numeric(relationships["amount"], errors="coerce").isna().sum()),
+    }
+    if not live_mode:
+        trust_mode = t("trust.mode.offline")
+    elif "fallback" in str(price_status).lower():
+        trust_mode = t("trust.mode.fallback")
+    else:
+        trust_mode = t("trust.mode.live")
+
+    with window("trust-sources", t("trust.s1.title")):
+        callout("trust-intro", t("trust.intro"), kind="note", label=t("badge.plain"))
+        st.markdown(t(
+            "trust.s1.network", **trust_counts,
+            n_public=len(_tickers), tickers=", ".join(_tickers),
+            n_conf=int((_evidence == "confirmed").sum()), n_prov=int((_evidence == "provisional").sum()),
+            n_sec=int(relationships["source_url"].astype(str).str.contains("sec.gov", regex=False).sum()),
+        ))
+        st.markdown(t("trust.s1.fin"))
+        st.markdown(t("trust.s1.private"))
+        st.markdown(t(
+            "trust.s1.prices", n_tickers=prices["ticker"].nunique(),
+            d0=str(_dates.min().date()), d1=str(_dates.max().date()), n_dates=_dates.nunique(), mode=trust_mode,
+        ))
+        st.markdown(t("trust.s1.extra"))
+        st.markdown(t("trust.s1.spx"))
+        st.markdown(t("trust.s1.news"))
+
+    # LaTeX of what the code computes (language-neutral math; constants as in src/).
+    TRUST_LATEX = {
+        "crash": [
+            r"h^{(1)}_i=\min\Big(0.95,\;\max\big(\min(0.85,\;0.45\,\tfrac{D_i}{\max(E_i,\,10^{9})}),\;\min(0.35,\;0.12\,c_i+0.06\,u_i)\,s\big)\Big)",
+            r"h^{(k)}_i=\min\Big(0.60,\;\frac{\delta\sum_{n\in N_{k-1}(i)}h_n}{\sqrt{|N_{k-1}(i)|}}\Big),\qquad k=2,3",
+            r"\mathrm{DD}_i=-\min\big(65,\;|\bar r^{\,5\%}_i|\,(1.2+2.5\,h_i)\big)",
+            r"\mathrm{DD}^{\mathrm{news}}_i=-\min\big(75,\;|\mathrm{DD}_i|\,(1-0.25\,(0.6\,\sigma_i+0.4\,\sigma_f))\big)",
+        ],
+        "cluster": [
+            r"\mathrm{CAGR}_i=W_{i,T}^{\,1/Y}-1,\quad \sigma_i=\mathrm{sd}(r_i)\sqrt{252},\quad \beta_i=\frac{\mathrm{Cov}(r_i,r_{\mathrm{SPY}})}{\mathrm{Var}(r_{\mathrm{SPY}})},\quad \mathrm{MDD}_i=\min_t\Big(\frac{W_{i,t}}{\max_{s\le t}W_{i,s}}-1\Big)",
+            r"\min_{C_1,\dots,C_k}\sum_{j=1}^{k}\sum_{i\in C_j}\lVert z_i-\mu_j\rVert^2,\qquad \mathrm{keep}\iff \mathrm{Sil}(k)>Q_{95\%}\big(\mathrm{Sil}^{\mathrm{shuffled}}_{1..200}(k)\big)",
+            r"d_{ij}=\sqrt{2\,(1-\rho^{\mathrm{res}}_{ij})},\qquad N_{\mathrm{eff}}=\exp\Big(-\sum_k p_k\ln p_k\Big),\quad p_k=\frac{\lambda_k}{\sum_m\lambda_m}",
+        ],
+        "bubble": [
+            r"y_t=\ln P_t,\qquad \Delta y_t=\alpha+\beta\,y_{t-1}+\varepsilon_t,\qquad \mathrm{BSADF}_{r_2}(r_0)=\sup_{r_1\in[0,\,r_2-r_0]}\mathrm{ADF}_{r_1}^{\,r_2},\quad r_0=0.01+\frac{1.8}{\sqrt{T}}",
+            r"S_t=0.25\,Z^{\mathrm{vol}}_t+0.25\,Z^{\mathrm{turn}}_t+0.25\,Z^{\mathrm{acc}}_t+0.25\,Z^{\mathrm{cred}}_t,\qquad P(\mathrm{crash}\mid S_t)=\frac{1}{1+e^{-(1.936+0.840\,S_t)}}",
+            r"\mathrm{OFF}\iff \mathrm{HY\,HPC}<350\ \mathrm{bps}\;\wedge\;\mathrm{BSADF}_t<\mathrm{CV}^{90}_t",
+        ],
+        "domino": [
+            r"y_t=c+\sum_{l=1}^{p}\Phi_l\,y_{t-l}+u_t,\qquad \theta^{g}_{ij}(H)=\frac{\sigma_{jj}^{-1}\sum_{h=0}^{H-1}(e_i'A_h\Sigma e_j)^2}{\sum_{h=0}^{H-1}e_i'A_h\Sigma A_h'e_i},\qquad \tilde\theta_{ij}=\frac{\theta^{g}_{ij}}{\sum_{j}\theta^{g}_{ij}}",
+            r"\mathrm{TCI}=\frac{100}{N}\sum_{i\ne j}\tilde\theta_{ij},\quad \mathrm{From}_i=100\sum_{j\ne i}\tilde\theta_{ij},\quad \mathrm{To}_j=100\sum_{i\ne j}\tilde\theta_{ij},\quad \mathrm{Net}_i=\mathrm{To}_i-\mathrm{From}_i",
+            r"W_{ij}=\min\Big(1,\frac{\mathrm{LGD}\cdot A_{ij}}{E_j}\Big),\quad h_j(t+1)=\min\Big(1,\;h_j(t)+\sum_{i\in D(t)}W_{ij}\,h_i(t)\Big),\quad \mathrm{DR}_i=\sum_{j\ne i}\big(h_j(T)-h_j(0)\big)\,v_j",
+            r"1+\Delta P_i=(1+\mathrm{shock}_{\mathrm{tier}(i)})\,(1-k\,\Delta h_i),\qquad \Delta\mathrm{SPX}=\sum_{i\in\mathrm{AI}}w_i\,\Delta P_i+\beta_{\mathrm{spill}}\Big(1-\sum_i w_i\Big)\overline{\Delta P}_{\mathrm{AI}}",
+            r"w=\arg\min_{w\ge 0}\lVert r_{\mathrm{SPY}}-R_{\mathrm{AI}}\,w\rVert^2\ (252\ \mathrm{days}),\qquad \beta_{\mathrm{spill}}=\mathrm{clip}\Big(\frac{\mathrm{Cov}(x,\epsilon)}{\mathrm{Var}(x)},\,0,\,0.63\Big)\ \mathrm{on}\ x\le Q_{10\%}",
+        ],
+        "analog": [
+            r"I_t=100\cdot\frac{P_t}{P_{t^\ast-504}},\qquad x=t-t^\ast,\quad t^\ast=\arg\max_{s\le\mathrm{today}}P_s",
+            r"\mathrm{DD}=\frac{P_{\mathrm{trough}}}{P_{\mathrm{peak}}}-1,\qquad \varepsilon_{\mathrm{SPX/IXIC}}=\frac{\mathrm{DD}_{\mathrm{GSPC}}}{\mathrm{DD}_{\mathrm{IXIC}}}",
+        ],
+        "rule": [
+            r"\mathrm{SMA}_L(t)=\frac{1}{L}\sum_{k=0}^{L-1}P_{t-k},\qquad \mathrm{signal}_t=\mathbb{1}\big[P_t>\mathrm{SMA}_L(t)\big],\qquad \mathrm{position}_t=\mathrm{signal}_{t-1}",
+            r"r^{\mathrm{net}}_t=\mathrm{pos}_t\,r_t+(1-\mathrm{pos}_t)\,\frac{r_f}{252}-c\,|\mathrm{pos}_t-\mathrm{pos}_{t-1}|",
+            r"\mathrm{CAGR}=W_T^{\,1/\mathrm{years}}-1,\quad \mathrm{MaxDD}=\min_t\Big(\frac{W_t}{\max_{s\le t}W_s}-1\Big),\quad \mathrm{Sharpe}=\frac{\overline{r-r_f}}{\mathrm{sd}(r-r_f)}\sqrt{252},\quad \mathrm{SE}_{\mathrm{Lo}}=\sqrt{\frac{1+\tfrac12\mathrm{SR}_d^2}{n}}\sqrt{252}",
+            r"\Delta\mathrm{SR}^{*b}=\mathrm{SR}(r^{\mathrm{rule}}_{I_b})-\mathrm{SR}(r^{\mathrm{bench}}_{I_b}),\ b=1..2000,\qquad \mathrm{CI}_{95\%}=\big[Q_{2.5\%}(\Delta\mathrm{SR}^{*}),\,Q_{97.5\%}(\Delta\mathrm{SR}^{*})\big]",
+        ],
+    }
+    with window("trust-math", t("trust.s2.title")):
+        for _key in ("crash", "cluster", "bubble", "domino", "analog", "rule"):
+            st.subheader(t(f"trust.m.{_key}.title"), anchor=False)
+            st.markdown(t(f"trust.m.{_key}.text"))
+            for _expr in TRUST_LATEX[_key]:
+                st.latex(_expr)
+            st.caption(t(f"trust.m.{_key}.params"))
+            if _key == "bubble":
+                st.markdown(f"**{t('trust.trig.title')}**")
+                table(pd.DataFrame([
+                    {
+                        t("trust.trig.col.n"): _i,
+                        t("trust.trig.col.name"): t(f"trust.trig.{_trig}.name"),
+                        t("trust.trig.col.metric"): t(f"trust.trig.{_trig}.metric"),
+                        t("trust.trig.col.amber"): t(f"trust.trig.{_trig}.amber"),
+                        t("trust.trig.col.red"): t(f"trust.trig.{_trig}.red"),
+                    }
+                    for _i, _trig in enumerate(("hy", "basis", "crwv", "bsadf", "supply"), start=1)
+                ]))
+
+    with window("trust-checks", t("trust.s3.title")):
+        callout("trust-canary", t(
+            "trust.s3.canary", status=t("rule.canary.pass") if canary_ok else t("rule.canary.fail"),
+            split=120, lookback=20, n_trials=len(_trials_df), n_train=int((_trials_df["sample"] == "train").sum()),
+        ), kind="note", label=t("rule.canary"))
+        trust_ci_slot = st.container()  # filled once the interactive backtest below has run
+        st.markdown(t("trust.s3.repro"))
+        callout("trust-stress", t("trust.s3.stress"), kind="assume", label=t("badge.assumption"))
+
+    with window("trust-limits", t("trust.s4.title")):
+        st.markdown(t("trust.s4.list", **trust_counts))
+
+    rule_example = st.expander(t("rule.live_example"))
+
+    with rule_example, window("rule-setup", t("rule.title")):
         callout("rule-one-line", t("rule.one_line"), kind="note", label=t("badge.rule"))
         st.caption(t("rule.why"))
         st.markdown(t("rule.desc"))
@@ -783,7 +888,14 @@ with tab_rule:
     var_col = next(column for name, column in e8_columns.items() if "var" in name)
     e8_row = e8.iloc[0]
 
-    with window("rule-verdict", t("rule.verdict.window")):
+    with trust_ci_slot:
+        callout("trust-ci", t(
+            "trust.s3.ci", L=rule_L, cost=rule_cost, rf=rule_rf,
+            diff=e2["sharpe_diff"], lo=e2["ci_low"], hi=e2["ci_high"],
+            zero=t("common.yes") if bool(e2["zero_inside"]) else t("common.no"),
+        ), kind="note", label=t("badge.verdict"))
+
+    with rule_example, window("rule-verdict", t("rule.verdict.window")):
         callout("rule-summary", t(
             "rule.summary",
             L=rule_L, cost=rule_cost, rf=rule_rf,
@@ -802,7 +914,7 @@ with tab_rule:
         )
         callout("rule-verdict", f"**{t('rule.verdict.label')}:** {verdict}", kind="note", label=t("badge.verdict"))
 
-    with window("rule-e1", t("rule.e1.title")):
+    with rule_example, window("rule-e1", t("rule.e1.title")):
         localized_table(e1, "e1", value_domains={"Strategy": "strategy"})
         callout("rule-e1-note", t("rule.e1.note"), kind="note", label=t("badge.plain"))
         rule_label, bench_label = t("rule.curve.rule", L=rule_L, cost=rule_cost), t("rule.curve.bench")
@@ -818,7 +930,7 @@ with tab_rule:
         fig_eq.update_layout(height=400, hovermode="x unified")
         show_chart(fig_eq, key="chart_equity_curve")
 
-    with window("rule-e3e8", t("rule.e3e8.window")):
+    with rule_example, window("rule-e3e8", t("rule.e3e8.window")):
         c_e3, c_e8 = st.columns(2)
         with c_e3:
             st.subheader(t("rule.e3.title", bps=breakeven_bps), anchor=False)
@@ -828,7 +940,7 @@ with tab_rule:
             localized_table(e8, "e8", value_domains={"Strategy": "strategy"})
         callout("rule-e3e8-note", t("rule.e3e8.note"), kind="note", label=t("badge.plain"))
 
-    with window("rule-e4e5", t("rule.e4e5.window")):
+    with rule_example, window("rule-e4e5", t("rule.e4e5.window")):
         c_e4, c_e5 = st.columns(2)
         with c_e4:
             st.subheader(t("rule.e4.title"), anchor=False)
@@ -843,12 +955,12 @@ with tab_rule:
     e6_path = BASE_DIR / "evidence" / "e6_splits.csv"
     trials_path = BASE_DIR / "trials.csv"
     if e6_path.exists() or trials_path.exists():
-        with window("rule-e6e7", t("rule.e6e7.window")):
+        with rule_example, window("rule-e6e7", t("rule.e6e7.window")):
             if e6_path.exists():
                 st.subheader(t("rule.e6.title"), anchor=False)
                 localized_table(pd.read_csv(e6_path), "e6", value_domains={"Split": "split"})
             if trials_path.exists():
-                with st.expander(t("rule.e7.title")):
+                if st.toggle(t("rule.e7.title"), key="ctl_trials"):  # expanders cannot nest
                     localized_table(pd.read_csv(trials_path), "trials", value_domains={"sample": "split"})
 
 # ===========================================================================
