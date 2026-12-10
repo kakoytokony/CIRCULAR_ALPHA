@@ -358,14 +358,14 @@ with window("banner", t("app.window_title"), strong=True):
     k3.metric(t("kpi.loops"), f"{cycle_summary_top['cycle_count']}")
     k4.metric(t("kpi.verified_news"), f"{sum(1 for x in news_feed.get('items', []) if x.get('include_in_base_forecast'))}")
 
-tab_contagion, tab_cluster, tab_rule, tab_news, tab_bubble, tab_domino, tab_analog = st.tabs([
+tab_contagion, tab_cluster, tab_news, tab_bubble, tab_domino, tab_analog, tab_rule = st.tabs([
     t("tab.contagion"),
     t("tab.cluster"),
-    t("tab.rule"),
     t("tab.news"),
     t("tab.bubble"),
     t("tab.domino"),
     t("tab.analog"),
+    t("tab.rule"),
 ])
 
 # ===========================================================================
