@@ -805,7 +805,8 @@
 
   "mascot.monitor.title": {"en": "Alpha-chan // status", "ru": "Альфа-чан // статус"},
   "mascot.monitor.alt": {"en": "Alpha-chan, status: {status}", "ru": "Альфа-чан, статус: {status}"},
-  "mascot.monitor.status.chill": {"en": "CALM", "ru": "СПОКОЙНО"},
+  "mascot.monitor.status.chill": {"en": "CALM", "ru": "СПОКОЙНА"},
+  "mascot.monitor.line.welcome": {"en": "Hi! I'm Alpha-chan. Welcome to Circular Alpha — make yourself at home while the market is calm.", "ru": "Привет! Я Альфа-чан. Добро пожаловать в Circular Alpha — располагайся, пока на рынке тихо."},
   "mascot.monitor.status.analyzing": {"en": "ANALYZING", "ru": "АНАЛИЗ"},
   "mascot.monitor.status.worried": {"en": "ELEVATED", "ru": "ТРЕВОГА"},
   "mascot.monitor.status.panic": {"en": "MELTDOWN", "ru": "ОБВАЛ"},

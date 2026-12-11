@@ -665,13 +665,19 @@ with tab_contagion:
     with window("contagion-setup", t("contagion.title")):
         st.markdown(t("contagion.intro"))
         callout("contagion-inputs", t("contagion.assumptions"), kind="assume", label=t("badge.assumption"))
+        st.session_state.setdefault("sim_interacted", False)
+
+        def _mark_sim_interacted() -> None:
+            # Until the visitor touches the simulator, the sidebar mascot just greets them.
+            st.session_state["sim_interacted"] = True
+
         c_sel, c_sev, c_damp = st.columns([2, 1, 1])
         with c_sel:
-            selected_name = st.selectbox(t("contagion.company"), comp_names, index=default_idx, key="ctl_company")
+            selected_name = st.selectbox(t("contagion.company"), comp_names, index=default_idx, key="ctl_company", on_change=_mark_sim_interacted)
         with c_sev:
-            shock_pct = st.slider(t("contagion.shock"), min_value=25, max_value=100, value=100, step=5, key="ctl_shock")
+            shock_pct = st.slider(t("contagion.shock"), min_value=25, max_value=100, value=100, step=5, key="ctl_shock", on_change=_mark_sim_interacted)
         with c_damp:
-            damping = st.slider(t("contagion.damping"), min_value=0.15, max_value=0.60, value=0.35, step=0.05, key="ctl_damping")
+            damping = st.slider(t("contagion.damping"), min_value=0.15, max_value=0.60, value=0.35, step=0.05, key="ctl_damping", on_change=_mark_sim_interacted)
 
         c_filter, c_sent = st.columns([2.3, 1.5])
         with c_filter:
@@ -681,9 +687,10 @@ with tab_contagion:
                 index=1,
                 format_func=lambda option: t(f"contagion.filter.{option}"),
                 key="ctl_evidence",
+                on_change=_mark_sim_interacted,
             )
         with c_sent:
-            apply_news = st.toggle(t("contagion.apply_news"), value=True, key="ctl_news")
+            apply_news = st.toggle(t("contagion.apply_news"), value=True, key="ctl_news", on_change=_mark_sim_interacted)
     confirmed_only_scenario = evidence_filter == "primary"
     sentiment_for_run = sentiment_map if apply_news else {}
     cid_map = dict(zip(companies["company_name"].astype(str), companies["company_id"].astype(str)))
@@ -1376,6 +1383,9 @@ else:
     )
 if _reds:
     _line += " " + t("mascot.monitor.line.bubble", reds=_reds)
+if not st.session_state.get("sim_interacted", False):
+    # First visit: calm sprite + plain greeting; the reactive mood starts after any simulator change.
+    _mood, _line = "chill", t("mascot.monitor.line.welcome")
 with monitor_slot:
     render_status_monitor(t, _mood, _line)
 
