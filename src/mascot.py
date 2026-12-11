@@ -228,6 +228,20 @@ def _latest_headlines(limit: int = 6) -> str:
         return "(unavailable)"
 
 
+# Word-start stems: a company/ticker or a "fresh news" word triggers the RSS search.
+_SEARCH_TRIGGER = re.compile(
+    r"\b(nvidia|nvda|anthropic|openai|coreweave|crwv|microsoft|msft|amd|broadcom|avgo|oracle|orcl|meta|"
+    r"amazon|amzn|google|googl|alphabet|deepseek|tsmc|tsm|intel|softbank|fluidstack|xai|"
+    r"антропик|нвиди|опенаи|майкрософт|оракл|амазон|гугл|бродком|дипсик|корвив|"
+    r"новост|news|сегодня|today|сейчас|now|последн|latest|ipo|ипо|курс|цен|price|акци|stock|share)",
+    re.IGNORECASE,
+)
+
+
+def _needs_web_search(user_query: str) -> bool:
+    return bool(_SEARCH_TRIGGER.search(user_query or ""))
+
+
 def _live_web_search(user_query: str, max_items: int = 5) -> list[dict]:
     """Newest Google News RSS items for the question (4 s timeout). Returns [] on greetings or any error."""
     words = [w for w in re.findall(r"\w+", user_query or "") if not w.isdigit()]
@@ -299,7 +313,7 @@ def ask_alpha_chan(user_message: str, history: list[dict], lang: str, context_su
     )
     contents = _gemini_contents(history, user_message)
     # Free live web data: Google News RSS on our side (the built-in google_search tool is off on free keys).
-    web = _live_web_search(user_message)
+    web = _live_web_search(user_message) if _needs_web_search(user_message) else []
     if web:
         contents[-1]["parts"][0]["text"] += (
             "\n\n[LIVE WEB RESULTS, newest first — use them if relevant to the question, cite facts and dates:]\n"
@@ -307,10 +321,6 @@ def ask_alpha_chan(user_message: str, history: list[dict], lang: str, context_su
         )
     try:
         answer, _ = _gemini_request(key, system, contents, request_id=uuid.uuid4().hex[:12])
-        if web:
-            answer += "\n\n" + " · ".join(
-                f"[{r['source'] or r['title'][:40]}]({r['link']})" for r in web[:3] if r["link"]
-            )
         return answer, "Gemini"
     except (RuntimeError, requests.RequestException, ValueError, KeyError, IndexError, TypeError) as error:
         _LOGGER.warning(
