@@ -131,51 +131,20 @@ def _usd_short(value: float) -> str:
 from src.v3_tabs import render_analog_tab, render_bubble_tab, render_domino_tab
 from src.live_data import load_prices_with_live_option
 from src.news_agent import (
-    DEFAULT_FEED_PATH,
-    STALE_AFTER_HOURS,
-    feed_age_hours,
     get_company_sentiment_map,
-    load_news_feed,
+    refresh_if_stale,
     run_daily_update,
+    sort_news_items,
 )
-import threading
 
 
-@st.cache_data(show_spinner=False)
-def _load_news_cached(mtime: float) -> dict:
-    """Local file only — never touches the network. Keyed by mtime so a background refresh shows up on next rerun."""
-    return load_news_feed()
-
-
-@st.cache_resource
-def _news_refresh_guard() -> dict:
-    """One per server process: lock + flag so at most one background refresh thread exists."""
-    return {"lock": threading.Lock(), "running": False}
-
-
-def _start_background_news_refresh() -> None:
-    guard = _news_refresh_guard()
-    with guard["lock"]:
-        if guard["running"] or feed_age_hours() < STALE_AFTER_HOURS:
-            return
-        guard["running"] = True
-
-    def _worker():
-        try:
-            run_daily_update()
-        except Exception:
-            pass
-        finally:
-            guard["running"] = False
-
-    threading.Thread(target=_worker, name="news-refresh", daemon=True).start()
-
-
-def _news_mtime() -> float:
-    try:
-        return DEFAULT_FEED_PATH.stat().st_mtime
-    except OSError:
-        return 0.0
+@st.cache_data(ttl=21600, show_spinner=False)
+def _load_news_cached() -> dict:
+    """Cached for 6 h. On a cache miss: read data/news_feed.json and, only if it is older than 6 h,
+    refresh it once (parallel RSS, hard 8 s budget; on failure the local file is returned).
+    Every other visit in those 6 h is served from memory with no network calls."""
+    feed = refresh_if_stale()
+    return {**feed, "items": sort_news_items(feed.get("items", []))}
 
 
 # These four analyses are deterministic and expensive; keep their results across
@@ -402,8 +371,7 @@ financials = load_financials()
 dictionary = load_dictionary()
 prices, price_status = load_prices(live_mode)
 prices_token = f"{'live' if live_mode else 'offline'}|{price_status}|{_price_snapshot_version()}"
-news_feed = _load_news_cached(_news_mtime())  # instant: local file, no HTTP
-_start_background_news_refresh()  # non-blocking; only if file is older than 6 h
+news_feed = _load_news_cached()  # 6 h cache; auto-refreshes a stale file once on a cache miss
 sentiment_map = get_company_sentiment_map(news_feed, include_unverified=include_unverified_news)
 validation = validate_data(companies, relationships)
 
@@ -461,7 +429,11 @@ _RUNNER_EVENTS = {
 _RUNNER_JS_KEYS += tuple(
     f"ev_{ev_id}_{part}"
     for events in _RUNNER_EVENTS.values() for ev_id, _, fixed in events
-    for part in (("name", "info") if fixed else ("label", "name", "info"))
+    for part in (("name", "info", "story") if fixed else ("label", "name", "info", "story"))
+) + (
+    "diary_title", "diary_hint", "sec_dotcom", "sec_ai", "sec_crwv", "new_badge", "ach_title", "flag",
+) + tuple(
+    f"ach_{a}_{part}" for a in ("first", "burned", "win_dotcom", "win_ai", "win_crwv", "historian") for part in ("name", "desc")
 )
 # Alpha-chan sprite sheet: 6 frames of 49x64 (0-3 run, 4 jump, 5 hit), background removed, PNG-8.
 _RUNNER_SPRITE_B64 = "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"
@@ -527,6 +499,24 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image
 .quote{font-style:italic;color:var(--cyan)}.dim{opacity:.75;font-size:12px!important}
 .frame:fullscreen{max-width:none;border-radius:0;display:flex;flex-direction:column;background:#120b24}
 .frame:fullscreen .stage{flex:1;aspect-ratio:auto}
+.panel{max-width:960px;margin:12px auto 0;display:grid;grid-template-columns:2fr 1fr;gap:12px;max-height:420px;overflow:auto;padding:2px 4px 6px}
+.panel .col{border:3px solid var(--ink);border-radius:10px;background:var(--paper);box-shadow:4px 4px 0 var(--ink);padding:8px 10px}
+.panel h3{margin:0 0 4px;font-size:14px;color:#5b3fa0}.panel h3 span{float:right;color:var(--ink)}
+.panel h4{margin:8px 0 4px;font-size:12px;border-bottom:2px dashed var(--lav2);padding-bottom:2px}
+.panel .hint{margin:0;font-size:11px;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.card{border:2px solid var(--ink);border-radius:6px;padding:5px 7px;font-size:11px;background:#fff;line-height:1.35}
+.card summary{cursor:pointer;font-weight:bold}.card p{margin:5px 0 0}
+.card.lock{background:repeating-linear-gradient(45deg,#e4dcf5 0 6px,#d7cbef 6px 12px);color:#6d6387;text-align:center}
+.card.lock b{display:block;font-size:14px;letter-spacing:2px}.card.lock small{font-size:10px}
+.fresh{box-shadow:0 0 0 2px var(--pink);animation:pulse 1s ease-in-out 3}
+@keyframes pulse{50%{box-shadow:0 0 0 4px var(--cyan)}}
+.panel em{font-style:normal;font-size:10px;background:var(--pink);color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:0 4px;margin-left:4px}
+.agrid{display:grid;grid-template-columns:1fr;gap:6px}
+.badge{border:2px solid var(--ink);border-radius:6px;padding:5px 7px;font-size:11px;background:#e9e4f2;color:#7a7290;display:grid;grid-template-columns:22px 1fr;column-gap:4px}
+.badge i{font-style:normal;font-size:18px;grid-row:span 2}.badge b{font-size:12px}.badge small{grid-column:2}
+.badge.on{background:#fff6d8;color:var(--ink)}.badge.on i{color:#e0a800}
+@media (max-width:640px){.panel{grid-template-columns:1fr}}
 </style></head><body>
 <div class="frame" id="fr">
 <div class="bar"><span class="t" id="ttl"></span><button id="snd"></button><button id="fs"></button><button id="rst"></button></div>
@@ -535,6 +525,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image
 <div class="ov hide" id="over"><h2 id="oTitle"></h2><p id="oSum"></p><p id="oCause"></p><p class="dim" id="oInfo"></p><p class="dim" id="oPhase"></p><p id="oBest" style="color:#ffd36f;font-weight:bold"></p><p class="quote" id="oCom"></p>
 <div class="row"><button id="retry"></button><button id="change"></button></div></div>
 </div></div>
+<div class="panel" id="panel"></div>
 <script>
 const D=__DATA__,L=__I18N__,LOC="__LOCALE__",SPR="data:image/png;base64,__SPRITE__";
 const $=i=>document.getElementById(i);
@@ -570,7 +561,7 @@ function phaseKey(i){if(T.endless)return T.phk[i];if(T.stress>=0&&i>=T.stress)re
 const dd=T.v[i]/T.pk[i]-1,tr20=T.v[i]/T.v[Math.max(0,i-20)]-1;if(dd>-.03)return'ph_high';if(dd>-.12)return tr20>=0?'ph_pump':'ph_corr';if(dd>-.35)return'ph_corr';return'ph_crash'}
 function trend(i){return T.v[Math.min(T.n-1,i+12)]/T.v[Math.max(0,i-12)]-1}
 function show(id,on){$(id).classList.toggle('hide',!on)}
-function start(k){trackKey=k;T=k==='endless'?prepEndless():prep(k);S={day:0,y:gy(0),vy:0,cap:START,lev:0,shield:0,anim:0,cause:null,phase:phaseKey(0),dead:0,next:26,coyote:0,jb:0,ground:true,flash:0};ents=[];toast=null;state='run';show('start',0);show('over',0);beep(660,.08);beep(990,.1);try{window.focus()}catch(e){}}
+function start(k){trackKey=k;T=k==='endless'?prepEndless():prep(k);S={bestStart:k==='endless'?BEST:0,nbDone:0,nbFlash:0,day:0,y:gy(0),vy:0,cap:START,lev:0,shield:0,anim:0,cause:null,phase:phaseKey(0),dead:0,next:26,coyote:0,jb:0,ground:true,flash:0};ents=[];toast=null;state='run';show('start',0);show('over',0);beep(660,.08);beep(990,.1);try{window.focus()}catch(e){}}
 function menu(){state='menu';T=null;show('over',0);show('start',1)}
 function say(s,c){toast={s,c:c||'#fff',t:1.4}}
 function spawn(){const d=S.next;if(d>=T.n-4){S.next=1e9;return}
@@ -589,7 +580,7 @@ function box(e){const x=e.day*PX-(S.day*PX-PLX),g=gy(e.day);if(e.k==='b'){const 
 const w=e.w||(cx.font='bold 9px monospace',e.w=cx.measureText(labelOf(e.type)).width+10);return{x:x-w/2,y:g-38,w,h:38}}
 function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
 function die(c){S.cause=c;state='dying';S.vy=-520;S.dead=0;beep(140,.35,'sawtooth');beep(70,.5,'square')}
-function gameOver(win){state='over';const days=Math.floor(S.day),pct=(S.cap/START-1)*100,p=(pct>=0?'+':'')+pct.toFixed(1)+'%';
+function gameOver(win){state='over';if(win&&!T.endless)award('win_'+T.k);const days=Math.floor(S.day),pct=(S.cap/START-1)*100,p=(pct>=0?'+':'')+pct.toFixed(1)+'%';
 $('oTitle').textContent=tx(win?'win_title':'over_title');$('oSum').textContent=tx('summary',{days,dword:dayWord(days),capital:fmt(S.cap),pct:p});
 const ck=S.cause==='bankrupt'?'cause_bankrupt':'ev_'+S.cause;
 $('oCause').textContent=win?tx('win_line'):tx('cause_line',{cause:tx(ck+'_name')});$('oInfo').textContent=win?'':tx(ck+'_info');
@@ -604,17 +595,19 @@ if(T.endless)extend(S.day+150);
 const spd=(T.endless?30*Math.min(2,1+.06*Math.floor(S.day/60)):30+8*S.day/T.n)*(S.lev>0?1.35:1),prev=S.day;S.day=Math.min(T.n-1,S.day+spd*dt);
 for(let i=Math.floor(prev)+1;i<=Math.floor(S.day);i++)S.cap*=1+(T.v[i]/T.v[i-1]-1)*(S.lev>0?2:1);
 if(S.lev>0)S.lev=Math.max(0,S.lev-dt);if(S.flash>0)S.flash-=dt;S.phase=phaseKey(Math.floor(S.day));
+if(S.nbFlash>0)S.nbFlash-=dt;if(S.bestStart>0&&!S.nbDone&&S.day>S.bestStart){S.nbDone=1;S.nbFlash=1.8;beep(988,.1);setTimeout(()=>beep(1319,.18),90)}
 const g=gy(S.day);S.vy+=2100*dt;S.y+=S.vy*dt;if(S.y>=g){S.y=g;S.vy=0;S.coyote=.1;S.ground=true}else{S.ground=false;S.coyote-=dt}
 if(S.jb>0){S.jb-=dt;if(S.coyote>0){S.vy=-770;S.coyote=0;S.jb=0;S.ground=false;beep(520,.09);setTimeout(()=>beep(780,.07),50)}}
 S.anim+=dt*spd/2.6;while(S.next<S.day+92)spawn();
 const pb={x:PLX-13,y:S.y-50,w:26,h:47};
 for(const e of ents){if(e.dead)continue;const b=box(e);if(b.x+b.w<-60){e.dead=1;continue}if(!hit(pb,b))continue;e.dead=1;
-if(e.k==='o'){if(S.shield){S.shield=0;S.flash=.5;say(tx('t_block'),'#6fe3ff');beep(300,.15,'triangle')}else{die(e.type);return}}
+if(e.k==='o'){if(!T.endless){unlockEv(e.type);award('first');if(DIARY.size>=10)award('historian')}if(S.shield){S.shield=0;S.flash=.5;say(tx('t_block'),'#6fe3ff');beep(300,.15,'triangle')}else{die(e.type);return}}
 else{const m=S.lev>0?2:1;if(e.type==='div'){S.cap+=1000*m;say(tx('t_div',{v:fmt(1000*m)}),'#5dff9c');beep(1046,.07)}
 else if(e.type==='gpu'){S.cap+=2500*m;say(tx('t_gpu',{v:fmt(2500*m)}),'#5dff9c');beep(1318,.08)}
 else if(e.type==='lev'){S.lev=8;say(tx('t_lev'),'#ff8fc7');beep(440,.1,'sawtooth');beep(880,.12,'sawtooth')}
 else{S.shield=1;say(tx('t_shield'),'#6fe3ff');beep(784,.12,'triangle')}}}
 ents=ents.filter(e=>!e.dead);
+if(S.cap<START*.1&&!T.endless&&S.lev>0)award('burned');
 if(S.cap<START*.1){die('bankrupt');return}
 if(S.day>=T.n-1)gameOver(true)}
 function bg(off){const gr=cx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#160c33');gr.addColorStop(.62,'#3b2370');gr.addColorStop(1,'#ff8fc7');cx.fillStyle=gr;cx.fillRect(0,0,W,H);
@@ -644,11 +637,18 @@ const d0=Math.max(0,Math.floor(camX/PX)-1),d1=Math.min(T.n-1,Math.ceil((camX+W)/
 cx.beginPath();cx.moveTo(d0*PX-camX,H);for(let i=d0;i<=d1;i++)cx.lineTo(i*PX-camX,gy(i));cx.lineTo(d1*PX-camX,H);cx.closePath();cx.fillStyle='rgba(18,11,36,.88)';cx.fill();
 cx.lineWidth=4;cx.lineCap='round';for(let i=d0;i<d1;i++){cx.strokeStyle=T.v[i+1]>=T.v[i]?'#5dff9c':'#ff4d6d';cx.beginPath();cx.moveTo(i*PX-camX,gy(i));cx.lineTo((i+1)*PX-camX,gy(i+1));cx.stroke()}
 for(const e of ents)drawEnt(e);
+if(T.endless&&S.bestStart>0){const fx=S.bestStart*PX-camX;if(fx>-60&&fx<W+60){const fy=gy(S.bestStart),lab=tx('flag',{n:S.bestStart});
+cx.strokeStyle='rgba(255,211,111,.85)';cx.lineWidth=2;cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(fx,48);cx.lineTo(fx,fy);cx.stroke();cx.setLineDash([]);
+cx.fillStyle='#1d1530';cx.fillRect(fx-1,fy-48,4,48);cx.font='bold 10px monospace';const lw=Math.ceil(cx.measureText(lab).width)+10;
+cx.fillStyle='#ffd36f';cx.fillRect(fx+3,fy-48,lw,16);cx.strokeStyle='#1d1530';cx.lineWidth=2;cx.strokeRect(fx+3,fy-48,lw,16);
+cx.fillStyle='#1d1530';cx.textAlign='left';cx.textBaseline='middle';cx.fillText(lab,fx+8,fy-40)}}
 const f=state==='dying'||state==='over'?5:!S.ground?4:Math.floor(S.anim)%4;
 if(S.lev>0){cx.fillStyle='rgba(255,143,199,.25)';cx.beginPath();cx.arc(PLX,S.y-32,40,0,7);cx.fill()}
 if(S.shield){cx.strokeStyle='rgba(111,227,255,.9)';cx.lineWidth=2;cx.beginPath();cx.arc(PLX,S.y-32,36,0,7);cx.stroke()}
 if(!(S.flash>0&&Math.floor(S.flash*20)%2))sprite(f,PLX,S.y,1);
-hud();if(toast){cx.globalAlpha=Math.min(1,toast.t*2);cx.textAlign='center';cx.font='bold 16px monospace';cx.fillStyle='#1d1530';cx.fillText(toast.s,PLX+2,S.y-92);cx.fillStyle=toast.c;cx.fillText(toast.s,PLX,S.y-94);cx.globalAlpha=1}}
+hud();
+if(S.nbFlash>0&&Math.floor(S.nbFlash*8)%2===0){const s=tx('new_best').toUpperCase();cx.textAlign='center';cx.textBaseline='middle';cx.font='bold 32px monospace';cx.fillStyle='#1d1530';cx.fillText(s,W/2+3,H/2-37);cx.fillStyle='#ffd36f';cx.fillText(s,W/2,H/2-40)}
+if(toast){cx.globalAlpha=Math.min(1,toast.t*2);cx.textAlign='center';cx.font='bold 16px monospace';cx.fillStyle='#1d1530';cx.fillText(toast.s,PLX+2,S.y-92);cx.fillStyle=toast.c;cx.fillText(toast.s,PLX,S.y-94);cx.globalAlpha=1}}
 function loop(ts){const dt=Math.min(.05,((ts-last)/1000)||0);last=ts;update(dt);draw();requestAnimationFrame(loop)}
 function jump(){if(state==='run')S.jb=.13}
 addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();jump()}});
@@ -656,6 +656,27 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
 $('snd').onclick=()=>{sound=!sound;labels()};
 $('fs').onclick=()=>{const el=$('fr');if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen().catch(()=>{})};
 $('rst').onclick=menu;$('retry').onclick=()=>start(trackKey);$('change').onclick=menu;
+// Crash Diary + achievements: localStorage only, re-rendered in place right after a collision.
+const DK='alphaRunnerDiary',AK='alphaRunnerAch',SECS=['dotcom','ai','crwv'],ACHS=['first','burned','win_dotcom','win_ai','win_crwv','historian'];
+const loadSet=k=>{try{return new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch(e){return new Set()}};
+const saveSet=(k,s)=>{try{localStorage.setItem(k,JSON.stringify([...s]))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STORY_IDS=new Set(SECS.flatMap(k=>(D[k].ev||[]).map(e=>e[0])));
+let DIARY=new Set([...loadSet(DK)].filter(id=>STORY_IDS.has(id))),ACH=loadSet(AK);const FRESH=new Set(),OPEN=new Set();
+function unlockEv(id){if(!STORY_IDS.has(id)||DIARY.has(id))return;DIARY.add(id);FRESH.add(id);saveSet(DK,DIARY);renderPanel()}
+function award(a){if(ACH.has(a))return;ACH.add(a);FRESH.add('a:'+a);saveSet(AK,ACH);say('★ '+tx('ach_'+a+'_name'),'#ffd36f');renderPanel()}
+function renderPanel(){const nb=' <em>'+esc(tx('new_badge'))+'</em>';
+let h='<div class="col"><h3>'+esc(tx('diary_title'))+' <span>'+DIARY.size+'/'+STORY_IDS.size+'</span></h3><p class="hint">'+esc(tx('diary_hint'))+'</p>';
+for(const k of SECS){h+='<h4>'+esc(tx('sec_'+k))+'</h4><div class="grid">';
+for(const e of D[k].ev||[]){const id=e[0];
+h+=DIARY.has(id)?'<details class="card'+(FRESH.has(id)?' fresh':'')+'" data-id="'+id+'"'+(OPEN.has(id)?' open':'')+'><summary>'+esc(tx('ev_'+id+'_name'))+(FRESH.has(id)?nb:'')+'</summary><p>'+esc(tx('ev_'+id+'_story'))+'</p></details>'
+:'<div class="card lock"><b>???</b><small>'+esc(tx('sec_'+k))+'</small></div>'}
+h+='</div>'}
+h+='</div><div class="col"><h3>'+esc(tx('ach_title'))+' <span>'+ACH.size+'/'+ACHS.length+'</span></h3><div class="agrid">';
+for(const a of ACHS){const on=ACH.has(a),f=FRESH.has('a:'+a);h+='<div class="badge'+(on?' on':'')+(f?' fresh':'')+'"><i>'+(on?'★':'☆')+'</i><b>'+esc(tx('ach_'+a+'_name'))+(f?nb:'')+'</b><small>'+esc(tx('ach_'+a+'_desc'))+'</small></div>'}
+const p=$('panel');p.innerHTML=h+'</div></div>';
+p.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{d.open?OPEN.add(d.dataset.id):OPEN.delete(d.dataset.id)}))}
+renderPanel();
 labels();requestAnimationFrame(loop);
 </script></body></html>"""
 
@@ -674,7 +695,7 @@ def _render_runner_tab() -> None:
     )
     with window("ai-runner", t("runner.title")):
         st.caption(t("runner.caption"))
-        components.html(page, height=560, scrolling=False)
+        components.html(page, height=1000, scrolling=False)  # game ~550 px + diary panel (own scroll, max 420 px)
 
 
 tab_contagion, tab_cluster, tab_news, tab_bubble, tab_domino, tab_analog, tab_runner, tab_rule = st.tabs([
@@ -1331,6 +1352,7 @@ with tab_news:
         col_btn, col_info = st.columns([1.3, 3], vertical_alignment="center")
         with col_btn:
             if st.button(t("news.scan"), key="btn_news_scan"):
+                _load_news_cached.clear()
                 with st.spinner(t("news.scanning")):
                     result = run_daily_update()
                 if result.get("feeds_ok", 0) == 0:

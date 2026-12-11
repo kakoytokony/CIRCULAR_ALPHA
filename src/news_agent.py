@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import threading
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -249,6 +250,58 @@ def get_company_sentiment_map(feed: dict, include_unverified: bool = False) -> d
     return {cid: round(sum(vals) / len(vals), 3) for cid, vals in buckets.items() if vals}
 
 
+def _tier_rank(item: dict) -> int:
+    tier = str(item.get("credibility_tier", ""))
+    return 0 if tier.startswith("Tier 1") else 1 if tier.startswith("Tier 2") else 2
+
+
+def sort_news_items(items: list[dict]) -> list[dict]:
+    """Newest first (RFC-2822 or ISO dates); same/unknown date -> Tier 1, Tier 2, then Tier 3."""
+    def key(it: dict):
+        iso = _iso_date(str(it.get("published_date") or it.get("published") or it.get("date") or ""))
+        try:
+            ordinal = datetime.strptime(iso, "%Y-%m-%d").toordinal()
+        except ValueError:
+            ordinal = 0  # unparseable dates sink to the bottom
+        return (-ordinal, _tier_rank(it))
+    return sorted(items, key=key)
+
+
+def feed_age_hours_from_run(feed: dict, path: Path = DEFAULT_FEED_PATH) -> float:
+    """Age by ``last_run_almaty`` ('YYYY-MM-DD HH:MM +05 ...'); falls back to the file mtime."""
+    try:
+        run = datetime.strptime(str(feed.get("last_run_almaty", ""))[:16], "%Y-%m-%d %H:%M").replace(tzinfo=ALMATY_TZ)
+        return (datetime.now(ALMATY_TZ) - run).total_seconds() / 3600.0
+    except ValueError:
+        return feed_age_hours(path)
+
+
+def refresh_if_stale(max_age_hours: float = STALE_AFTER_HOURS, budget_s: float = 8.0, path: Path = DEFAULT_FEED_PATH) -> dict:
+    """Return the local feed; if older than ``max_age_hours``, refresh it once first.
+
+    The refresh runs in a daemon thread joined with a hard ``budget_s`` timeout, so a slow or dead network
+    can never hang the page: on timeout or error the local file is returned unchanged.
+    """
+    feed = load_news_feed(path)
+    if feed_age_hours_from_run(feed, path) < max_age_hours:
+        return feed
+    box: dict = {}
+
+    def _work():
+        try:
+            box["result"] = run_daily_update(path)
+        except Exception:
+            pass
+
+    worker = threading.Thread(target=_work, name="news-refresh", daemon=True)
+    worker.start()
+    worker.join(budget_s)
+    result = box.get("result")
+    if result and result.get("feeds_ok", 0) > 0:
+        return {k: v for k, v in result.items() if k not in ("feeds_ok", "new_items")}
+    return feed
+
+
 def feed_age_hours(path: Path = DEFAULT_FEED_PATH) -> float:
     """Hours since the local feed file was written (inf if missing). Pure stat call, no I/O on content."""
     try:
@@ -272,7 +325,7 @@ def run_daily_update(path: Path = DEFAULT_FEED_PATH) -> dict:
         it["published_date"] = _iso_date(str(it.get("published_date", ""))) or str(it.get("published_date", ""))
     existing_titles = {it["title"] for it in old_items}
     new_items = [it for it in fetched if it["title"] not in existing_titles]
-    merged = sorted(new_items + old_items, key=lambda it: str(it.get("published_date", "")), reverse=True)
+    merged = sort_news_items(new_items + old_items)
     payload = {
         "last_run_almaty": datetime.now(ALMATY_TZ).strftime("%Y-%m-%d %H:%M +05 (Asia/Almaty)"),
         "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
