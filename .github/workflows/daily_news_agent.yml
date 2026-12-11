@@ -30,6 +30,8 @@ jobs:
         run: python -m src.news_agent
 
       - name: Refresh Yahoo Finance adjusted close prices
+        # a Yahoo hiccup must not block the news snapshot commit
+        continue-on-error: true
         run: python -m src.live_data --refresh
 
       - name: Commit updated news feed and price snapshots
@@ -38,4 +40,5 @@ jobs:
           git config user.email "bot@circular-alpha.local"
           git add data/news_feed.json data/raw/*.csv
           git diff --staged --quiet || git commit -m "chore: daily 10:00 Almaty news & Yahoo Finance refresh"
-          git push
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

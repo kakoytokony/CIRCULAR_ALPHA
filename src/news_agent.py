@@ -16,9 +16,12 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 import urllib.parse
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 import requests
@@ -140,27 +143,57 @@ def is_topic_relevant(text: str) -> bool:
     return has_topic and has_entity
 
 
-def fetch_daily_rss_news(queries: list[str] | None = None, max_per_query: int = 8) -> list[dict]:
-    """Fetch fresh headlines from Google News RSS (runs live in GitHub Actions at 10:00 Almaty)."""
+FEED_TIMEOUT_S = 4
+STALE_AFTER_HOURS = 6
+
+
+def _iso_date(raw: str) -> str:
+    """Normalize an RSS pubDate ('Wed, 26 Nov 2026 ...') or ISO string to 'YYYY-MM-DD'; '' if unknown."""
+    raw = (raw or "").strip()
+    if re.match(r"^\d{4}-\d{2}-\d{2}", raw):
+        return raw[:10]
+    try:
+        return parsedate_to_datetime(raw).strftime("%Y-%m-%d")
+    except (TypeError, ValueError, IndexError):
+        pass
+    try:
+        return datetime.strptime(raw[:16], "%a, %d %b %Y").strftime("%Y-%m-%d")
+    except ValueError:
+        return ""
+
+
+def _fetch_one(query: str) -> ET.Element | None:
+    # `when:7d` makes Google return recent items; without it results are relevance-ranked
+    # and the same weeks-old headlines come back every run.
+    url = f"https://news.google.com/rss/search?q={urllib.parse.quote(query + ' when:7d')}&hl=en-US&gl=US&ceid=US:en"
+    try:
+        resp = requests.get(url, timeout=FEED_TIMEOUT_S, headers={"User-Agent": "CircularAlphaNewsAgent/2.0"})
+        resp.raise_for_status()
+        return ET.fromstring(resp.content)
+    except Exception:
+        return None
+
+
+def fetch_daily_rss_news(queries: list[str] | None = None, max_per_query: int = 30) -> tuple[list[dict], int]:
+    """Fetch fresh headlines from Google News RSS in parallel. Returns (items, feeds_reached)."""
     if queries is None:
         queries = [
             "AI circular financing NVIDIA OpenAI Anthropic Broadcom",
             "data center credit spread CoreWeave hyperscaler debt",
             "data center moratorium Texas Ohio Georgia AI capex",
+            "NVIDIA OpenAI Microsoft Oracle AI data center deal",
         ]
     items = []
     seen_titles = set()
     now_almaty = datetime.now(ALMATY_TZ).isoformat()
 
-    for q in queries:
-        url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&hl=en-US&gl=US&ceid=US:en"
-        try:
-            resp = requests.get(url, timeout=12, headers={"User-Agent": "CircularAlphaNewsAgent/2.0"})
-            resp.raise_for_status()
-            root = ET.fromstring(resp.content)
-        except Exception:
-            continue
+    with ThreadPoolExecutor(max_workers=len(queries)) as pool:
+        roots = list(pool.map(_fetch_one, queries))
+    feeds_ok = sum(r is not None for r in roots)
 
+    for root in roots:
+        if root is None:
+            continue
         for entry in root.findall(".//item")[:max_per_query]:
             title = (entry.findtext("title") or "").strip()
             link = (entry.findtext("link") or "").strip()
@@ -180,7 +213,7 @@ def fetch_daily_rss_news(queries: list[str] | None = None, max_per_query: int = 
             sentiment = score_financial_sentiment(title)
             entities = detect_entities(title)
             items.append({
-                "published_date": pub_date[:16] if pub_date else now_almaty[:10],
+                "published_date": _iso_date(pub_date) or now_almaty[:10],
                 "fetched_at_almaty": now_almaty,
                 "title": title,
                 "source_name": source_name,
@@ -195,7 +228,7 @@ def fetch_daily_rss_news(queries: list[str] | None = None, max_per_query: int = 
                     + ("Excluded from base shock model due to unverified/rumor source." if not include_base else "Included in news-adjusted contagion stress layer.")
                 ),
             })
-    return items
+    return items, feeds_ok
 
 
 def load_news_feed(path: Path = DEFAULT_FEED_PATH) -> dict:
@@ -216,22 +249,44 @@ def get_company_sentiment_map(feed: dict, include_unverified: bool = False) -> d
     return {cid: round(sum(vals) / len(vals), 3) for cid, vals in buckets.items() if vals}
 
 
+def feed_age_hours(path: Path = DEFAULT_FEED_PATH) -> float:
+    """Hours since the local feed file was written (inf if missing). Pure stat call, no I/O on content."""
+    try:
+        return (time.time() - path.stat().st_mtime) / 3600.0
+    except OSError:
+        return float("inf")
+
+
 def run_daily_update(path: Path = DEFAULT_FEED_PATH) -> dict:
-    """Run the 10:00 Almaty daily news scan and merge new verified items into data/news_feed.json."""
+    """Fetch RSS in parallel and merge new items into data/news_feed.json, newest first.
+
+    Returns the payload plus ``feeds_ok`` (feeds reached). When no feed answers, the file is
+    left untouched and the existing feed is returned with ``feeds_ok == 0``.
+    """
     existing = load_news_feed(path)
-    fetched = fetch_daily_rss_news()
-    existing_titles = {it["title"] for it in existing.get("items", [])}
-    merged = [it for it in fetched if it["title"] not in existing_titles] + existing.get("items", [])
+    fetched, feeds_ok = fetch_daily_rss_news()
+    if feeds_ok == 0:
+        return {**existing, "feeds_ok": 0, "new_items": 0}
+    old_items = existing.get("items", [])
+    for it in old_items:  # migrate legacy 'Wed, 26 Nov 2026' dates so sorting works
+        it["published_date"] = _iso_date(str(it.get("published_date", ""))) or str(it.get("published_date", ""))
+    existing_titles = {it["title"] for it in old_items}
+    new_items = [it for it in fetched if it["title"] not in existing_titles]
+    merged = sorted(new_items + old_items, key=lambda it: str(it.get("published_date", "")), reverse=True)
     payload = {
         "last_run_almaty": datetime.now(ALMATY_TZ).strftime("%Y-%m-%d %H:%M +05 (Asia/Almaty)"),
         "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
         "items": merged[:60],
     }
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    return payload
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, path)  # atomic: readers never see a half-written file
+    return {**payload, "feeds_ok": feeds_ok, "new_items": len(new_items)}
 
 
 if __name__ == "__main__":
     result = run_daily_update()
-    print(f"News Agent updated at {result['last_run_almaty']}; total items={len(result['items'])}")
+    print(f"News Agent: feeds_ok={result['feeds_ok']} new={result['new_items']} total={len(result['items'])} at {result.get('last_run_almaty')}")
+    if result["feeds_ok"] == 0:
+        raise SystemExit("No RSS feed reachable")
