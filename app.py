@@ -94,7 +94,40 @@ from src.clustering import (
     oos_cluster_portfolio_comparison,
     standardize_features,
 )
-from src.contagion import RECENT_IPO_LABEL, run_contagion_stress_test
+from src.contagion import BUSINESS_LINE_MAP, DEFAULT_BUSINESS_LINE, RECENT_IPO_LABEL, run_contagion_stress_test
+
+# Display-only: the engine writes English business-line labels joined by "; ". Map each label back to
+# its (company, channel) and show one short plain-language sentence per card instead (RU/EN).
+_SEG_CHANNEL = {**{v: ch for ch, v in DEFAULT_BUSINESS_LINE.items()}, **{v: ch for (_, ch), v in BUSINESS_LINE_MAP.items()}}
+
+
+def _segment_text(row) -> str:
+    raw = str(row.get("affected_business_segments", "") or "")
+    hop = int(row.get("hops", 1) or 1)
+    if hop >= 2:
+        return t("contagion.seg.indirect", hop=hop)
+    cid = str(row.get("company_id", ""))
+    phrases = []
+    for part in raw.split("; "):
+        ch = _SEG_CHANNEL.get(part.strip())
+        if ch is None:
+            continue
+        key = f"contagion.seg.{cid}.{ch}" if (cid, ch) in BUSINESS_LINE_MAP else f"contagion.seg.default.{ch}"
+        if (phrase := t(key)) not in phrases:
+            phrases.append(phrase)
+    if not phrases:
+        return t("contagion.seg.fallback")
+    text = phrases[0] if len(phrases) == 1 else ", ".join(phrases[:-1]) + t("contagion.seg.and") + phrases[-1]
+    return text[0].upper() + text[1:] + "."
+
+
+def _usd_short(value: float) -> str:
+    """Compact card amount: $23.98B / $640.5M."""
+    v = float(value)
+    for div, unit in ((1e12, "T"), (1e9, "B"), (1e6, "M")):
+        if abs(v) >= div:
+            return f"${v / div:,.2f}{unit}"
+    return f"${v:,.0f}"
 from src.v3_tabs import render_analog_tab, render_bubble_tab, render_domino_tab
 from src.live_data import load_prices_with_live_option
 from src.news_agent import (
@@ -821,11 +854,12 @@ with tab_contagion:
                 cash_v, ebitda_v = row.get("cash_usd", np.nan), row.get("ebitda_usd", np.nan)
                 source_line = ""
                 if pd.notna(cash_v) or pd.notna(ebitda_v):
+                    as_of = str(row.get("fiscal_date_ending", "") or "").strip()[:10]
                     source_line = t(
-                        "contagion.card.source",
-                        cash=format_money(cash_v) if pd.notna(cash_v) else "—",
-                        ebitda=format_money(ebitda_v) if pd.notna(ebitda_v) else "—",
-                        source=f"{row.get('data_source', '')} {row.get('fiscal_date_ending', '')}".strip(),
+                        "contagion.card.cushion" if as_of else "contagion.card.cushion_nodate",
+                        cash=_usd_short(cash_v) if pd.notna(cash_v) else "—",
+                        ebitda=_usd_short(ebitda_v) if pd.notna(ebitda_v) else "—",
+                        date=as_of,
                     )
                 with card:
                     st.html(
@@ -843,7 +877,7 @@ with tab_contagion:
                         "</dl>"
                         + (f'<p class="ca-card__meta">{html.escape(source_line)}</p>' if source_line else "")
                         +
-                        f'<p class="ca-card__seg">{html.escape(str(row["affected_business_segments"]))}</p>'
+                        f'<p class="ca-card__seg">{html.escape(_segment_text(row))}</p>'
                         + dd_html
                         + "</div>"
                     )
@@ -904,6 +938,7 @@ with tab_contagion:
             ]
             disp = impact_df[display_cols].copy()
             disp["ticker"] = disp["ticker"].map(ticker_label)
+            disp["affected_business_segments"] = impact_df.apply(_segment_text, axis=1)
             for money_col in ["equity_writedown_usd", "revenue_backlog_at_risk_usd", "guarantee_spv_call_usd"]:
                 disp[money_col] = disp[money_col].apply(lambda v: format_money(v) if v > 0 else "—")
             localized_table(disp, "impact", max_height=520)
