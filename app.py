@@ -797,7 +797,7 @@ with tab_contagion:
                 if no_stock:
                     dd_html = (
                         f'<div class="ca-card__dd"><span>{html.escape(t("contagion.card.drawdown"))}</span>'
-                        f'<b>{html.escape(t("contagion.card.private_stock"))}</b></div>'
+                        f'<b>{html.escape(t("contagion.card.recent_ipo_stock") if ticker_raw == RECENT_IPO_LABEL else t("contagion.card.private_stock"))}</b></div>'
                     )
                 else:
                     dd_html = (
