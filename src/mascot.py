@@ -6,7 +6,12 @@ import html
 import json
 import logging
 import time
+import re
+import urllib.parse
 import uuid
+import xml.etree.ElementTree as ET
+from datetime import datetime
+from email.utils import parsedate_to_datetime
 from functools import lru_cache
 from pathlib import Path
 
@@ -137,17 +142,38 @@ def _parse_gemini_answer(response: requests.Response) -> str:
     return answer
 
 
-def _gemini_request(key: str, system: str, contents: list[dict], *, request_id: str) -> str:
+def _grounding_sources(response: requests.Response, limit: int = 3) -> list[tuple[str, str]]:
+    """(title, uri) pairs from Google Search grounding metadata; [] when search was not used."""
+    try:
+        chunks = response.json()["candidates"][0].get("groundingMetadata", {}).get("groundingChunks", []) or []
+    except (KeyError, IndexError, TypeError, ValueError, AttributeError):
+        return []
+    sources: list[tuple[str, str]] = []
+    for chunk in chunks:
+        web = chunk.get("web") or {}
+        uri, title = str(web.get("uri", "")), str(web.get("title", "") or web.get("uri", ""))
+        if uri.startswith(("http://", "https://")) and uri not in {u for _, u in sources}:
+            sources.append((title.replace("[", "(").replace("]", ")")[:60], uri))
+        if len(sources) >= limit:
+            break
+    return sources
+
+
+def _gemini_request(
+    key: str, system: str, contents: list[dict], *, request_id: str, use_search: bool = False
+) -> tuple[str, list[tuple[str, str]]]:
     endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{_GEMINI_MODEL}:generateContent"
     generation_config = {
-        "maxOutputTokens": 220,
-        "temperature": 0.4,
+        "maxOutputTokens": 600,
+        "temperature": 0.7,
     }
     payload = {
         "system_instruction": {"parts": [{"text": system}]},
         "contents": contents,
         "generationConfig": generation_config,
     }
+    if use_search:
+        payload["tools"] = [{"google_search": {}}]  # Gemini REST: Google Search grounding
     started = time.perf_counter()
     has_history = len(contents) > 1
     try:
@@ -174,7 +200,7 @@ def _gemini_request(key: str, system: str, contents: list[dict], *, request_id: 
         request_id, response.status_code, _GEMINI_MODEL, round((time.perf_counter() - started) * 1000), has_history,
     )
     try:
-        return _parse_gemini_answer(response)
+        return _parse_gemini_answer(response), (_grounding_sources(response) if use_search else [])
     except (KeyError, IndexError, TypeError, ValueError) as error:
         _LOGGER.warning(
             "Gemini response parsing failed: request_id=%s status=%d category=INVALID_RESPONSE model=%s duration_ms=%d history=%s exception_type=%s message=%s",
@@ -189,6 +215,57 @@ def _gemini_request(key: str, system: str, contents: list[dict], *, request_id: 
         raise RuntimeError("Gemini returned an invalid response") from error
 
 
+def _latest_headlines(limit: int = 6) -> str:
+    """'YYYY-MM-DD — title' for the newest verified (Tier 1/2) items; local file only, no network."""
+    try:
+        from src.news_agent import load_news_feed, sort_news_items
+
+        items = [it for it in load_news_feed().get("items", []) if it.get("include_in_base_forecast")]
+        return "\n".join(
+            f"{it.get('published_date', '')} — {str(it.get('title', ''))[:160]}" for it in sort_news_items(items)[:limit]
+        ) or "(none)"
+    except Exception:
+        return "(unavailable)"
+
+
+def _live_web_search(user_query: str, max_items: int = 5) -> list[dict]:
+    """Newest Google News RSS items for the question (4 s timeout). Returns [] on greetings or any error."""
+    words = [w for w in re.findall(r"\w+", user_query or "") if not w.isdigit()]
+    if sum(len(w) >= 4 for w in words) < 2:  # "hi", greetings, "how are you" -> no search
+        return []
+    query = " ".join(w for w in words if len(w) >= 3)[:120]
+    locale = "hl=ru&gl=RU&ceid=RU:ru" if _is_russian(user_query) else "hl=en-US&gl=US&ceid=US:en"
+    url = f"https://news.google.com/rss/search?q={urllib.parse.quote(query)}&{locale}"
+    try:
+        response = requests.get(url, timeout=4, headers={"User-Agent": "Mozilla/5.0 (compatible; CircularAlpha/1.0)"})
+        response.raise_for_status()
+        root = ET.fromstring(response.content)
+    except Exception:
+        return []
+    keys = {w.lower() for w in words if len(w) >= 4}
+    results = []
+    for item in root.findall(".//item"):
+        title = (item.findtext("title") or "").strip()
+        if not title or not any(k in title.lower() for k in keys):  # keep only results relevant to the question
+            continue
+        try:
+            when = parsedate_to_datetime(item.findtext("pubDate") or "")
+        except (TypeError, ValueError, IndexError):
+            when = None
+        source = item.find("source")
+        results.append({
+            "title": title[:200],
+            "link": (item.findtext("link") or "").strip(),
+            "source": (source.text or "").strip() if source is not None and source.text else "",
+            "date": when.strftime("%Y-%m-%d") if when else "",
+            "_ts": when.timestamp() if when else 0.0,
+        })
+    results.sort(key=lambda r: r["_ts"], reverse=True)
+    for r in results:
+        r.pop("_ts", None)
+    return results[:max_items]
+
+
 def ask_alpha_chan(user_message: str, history: list[dict], lang: str, context_summary: dict) -> tuple[str, str]:
     """Return a short answer without exposing transport errors in the conversation."""
     key = _api_key()
@@ -201,17 +278,40 @@ def ask_alpha_chan(user_message: str, history: list[dict], lang: str, context_su
         return reply_t("mascot.err.no_key"), "AI unavailable"
     language = "Russian" if _is_russian(user_message) else "English"
     system = (
-        "You are Alpha-chan, a warm, sharp assistant inside Circular Alpha. "
-        f"Always reply in the exact language the user wrote in ({language}; Russian if Russian, English if English). "
-        "Be warm, concise (2–4 sentences), and never output internal reasoning or meta bullets. "
-        "Use only the live dashboard context for numbers, distinguish stress tests from forecasts, "
-        "and do not give personalised investment advice.\n\n"
+        "You are Alpha-chan, the analyst living inside Circular Alpha: a smart, lively, slightly ironic "
+        "financial-analyst friend, not a corporate bot.\n"
+        f"- Reply in the language of the question ({language}).\n"
+        "- Get straight to the point. No opening clichés such as 'Great question!', 'As an AI assistant...', "
+        "'It is important to note...' or their Russian equivalents.\n"
+        "- Do not add an 'this is not investment advice' disclaimer; the site already shows one. Still never tell "
+        "a specific person to buy or sell.\n"
+        "- For fresh events, companies (Anthropic, NVIDIA, OpenAI, etc.) or the market: use the live web results and the "
+        "headlines below, and answer concretely with facts, dates and numbers.\n"
+        "- If the message carries LIVE WEB RESULTS, they are fresh Google News hits for this question: rely on them "
+        "when relevant and do not invent sources or links.\n"
+        "- For numbers from this dashboard, use the dashboard context; say when something is a stress test, not a forecast.\n"
+        "- Usually 3-6 sentences unless a detailed breakdown is asked for. No internal reasoning, no meta bullets.\n\n"
+        f"TODAY: {datetime.now().strftime('%Y-%m-%d')}\n"
+        "COMPANY STATUS IN CIRCULAR ALPHA: Anthropic is a recent IPO (no full quarterly history yet); "
+        "OpenAI, SB Energy and Fluidstack are private companies.\n"
+        "LATEST VERIFIED HEADLINES (news_feed.json):\n" + _latest_headlines() + "\n\n"
         "LIVE DASHBOARD CONTEXT:\n" + _trim_context(context_summary)
     )
+    contents = _gemini_contents(history, user_message)
+    # Free live web data: Google News RSS on our side (the built-in google_search tool is off on free keys).
+    web = _live_web_search(user_message)
+    if web:
+        contents[-1]["parts"][0]["text"] += (
+            "\n\n[LIVE WEB RESULTS, newest first — use them if relevant to the question, cite facts and dates:]\n"
+            + "\n".join(f"- {r['date']} | {r['title']} | {r['source']}" for r in web)
+        )
     try:
-        return _gemini_request(
-            key, system, _gemini_contents(history, user_message), request_id=uuid.uuid4().hex[:12]
-        ), "Gemini"
+        answer, _ = _gemini_request(key, system, contents, request_id=uuid.uuid4().hex[:12])
+        if web:
+            answer += "\n\n" + " · ".join(
+                f"[{r['source'] or r['title'][:40]}]({r['link']})" for r in web[:3] if r["link"]
+            )
+        return answer, "Gemini"
     except (RuntimeError, requests.RequestException, ValueError, KeyError, IndexError, TypeError) as error:
         _LOGGER.warning(
             "Alpha-chan request surfaced friendly fallback: exception_type=%s history=%s",
