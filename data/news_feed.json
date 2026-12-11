@@ -1,180 +1,40 @@
 {
-  "last_run_almaty": "2026-12-11 07:53 +05 (Asia/Almaty)",
+  "last_run_almaty": "2026-12-11 01:34 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
     {
-      "published_date": "2026-12-10",
-      "fetched_at_almaty": "2026-12-11T07:53:30.651985+05:00",
-      "title": "Nvidia’s 10-Q Shows Up to $9.5 Billion of Guarantees for Its AI Cloud Partners - 24/7 Wall St.",
+      "published_date": "Mon, 09 Nov 2026",
+      "fetched_at_almaty": "2026-11-29T18:57:04.411564+05:00",
+      "title": "From CoreWeave's 16% bonds to SpaceX's $40 billion chip lease, lenders are pulling back from AI debt - MLQ.ai",
+      "source_name": "MLQ.ai",
+      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOdk0xRzh5Tm0wdVdXQUNPa1VKOVpGZFFKbWhqOEtxRU1TUDlXR2xXeXF0aUx6YjR1X0gxUThnb2d0bmlVNkxMZHlaQVpOSGliMVRwU3hUeWZNbnlPZVVJdndoWGltQlJkV2ZBTjRNX3JqRm9DZlNrUm1zLXRDZk5JNU9mdm44T1dvNU1ZMUEtZkNwRWZQb0NMWFRUTTZQbEJhcEhDSjVtTTZhTElVdnBaMVJxQzliek0?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C005"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "Wed, 11 Nov 2026",
+      "fetched_at_almaty": "2026-11-27T19:40:14.795824+05:00",
+      "title": "Applied Digital Rallies 8% as CoreWeave's Results Revive the AI Data Center Trade; Cipher Digital Jumps 10%, IREN Surges 9% - 24/7 Wall St.",
       "source_name": "24/7 Wall St.",
-      "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPdm1JaEVEZVRaXzgzT0djVjhhZUd5WVBOZnpmaTBKd2ZrZWQyWV8yamFHbU5pTVBBU2ZoVEtCVEstNURMREs5T3BZR1lSNlhiZTg4ZmxLcE5OSU9FUzBQNElvS05fX090a3FlNEFhU24tendzYi1WSWxrQ1MwaHNVeUJIa1hNbU5kWk1ZZ2VWU3JQc0lxRllFZmhVNDBRalowSFJXbUNiQ2R0VjVIdm9iUGg5UHNVSkpkM2o5dQ?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPR2RiS2FlNERtWDZyalN0YW1Fa0phY3YxbFpBcURrZUdTQ2RuTVExNHJNZ2ZQWW1aakVRUTlRaFNLY3ZFTW92bEd1aTNESUlNaHVEX0c1b0NFZnQ5QUQ3d1JEd29rSWR4NzJmOVh6c2pQSGxWYlBlWGtISHEydHNqVEtrQ2N5R1gwcjR6aGdiMHctbl9COWlnQ3B6MFY5N2hGYXJSRXg5Ylhrb1V6dHFTeFBFZ0hqemJVWkRNdnBBYVpHd193ZkNkVzlYelNYQlFoVGxHUTlkc2Vtb2hMTjlLWWRKSVdrSGxIZ2FQZ0hvTnBaTHM?oc=5",
       "credibility_tier": "Tier 3 — Unverified / Rumor",
       "credibility_badge": "⚠️ UNVERIFIED SOURCE",
       "include_in_base_forecast": false,
       "sentiment_score": 0.0,
       "affected_company_ids": [
-        "C001"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-10",
-      "fetched_at_almaty": "2026-12-11T07:53:30.651985+05:00",
-      "title": "What is Nscale? The London AI cloud company behind Anthropic's paused West Virginia data center - Nacionale",
-      "source_name": "Nacionale",
-      "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQNEpTemhWQmxHMzV0bDRlVXFkcU9VX0x5UmZiZ1dIT1pwYWlMVDY3REFLSE1hYmw5RzFoZ1pJb21XUGRFSE43UVJ4TGo2R0tpSzliWnJURDBTTWlpdzdrUFRzaGNYSDcwRW5XZFRLUHFtd2xfaUpRSWdBM09BQUtVQ2RpaGlKbmIzUEZDaUl1S1JVbmdjNnVlSzln?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": -0.45,
-      "affected_company_ids": [
-        "C010"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.45. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-09",
-      "fetched_at_almaty": "2026-12-11T07:53:30.651985+05:00",
-      "title": "Broadcom AI Chip Revenue Jumps 245%, Offers Upbeat Outlook Despite Nvidia Turmoil - Seoul Economic Daily",
-      "source_name": "Seoul Economic Daily",
-      "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSzFiRjBBODZwenA5M0JMSTI4X2ljYm9mN1BFbmJCS1Z5Ni1zUVlBWlFYcUlEakIxWVNDU0RITWstSGxycnNGYlg3VHVqeWFJYXNKQ01BTnMyOHBMMkRxRkQwOFZmWGo3WVVKSGhoc1ZGdG9PVnNfcHJETWlGTWRrVXNURzR5SlE1aFJ3SkpIM3AtalRRUndLMEN2U04?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C001",
-        "C011"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-09",
-      "fetched_at_almaty": "2026-12-11T07:53:30.651985+05:00",
-      "title": "‘Look Before You Leap’ in AI. Labs, Microsoft & Neoclouds. ARD #224 - AI: Reset to Zero",
-      "source_name": "AI: Reset to Zero",
-      "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPTHRIcjNGQzR5WFA4T0tZRDVWYWh1a1pXV1phMTUyQTJPSFZNR1p4UFFlZmRSSHhxenQyMExJRUpwcUU5OEFwcWtZMjJ3V0d4MkItUmdyTTQ4TkdxTHpjek15b2s2QkhEQTVWMmdTbmRESk1MblVHZGQ3RWhGSF9rTXRIUkU?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C002"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-07",
-      "fetched_at_almaty": "2026-12-11T07:53:30.651985+05:00",
-      "title": "What Is AI Circular Financing? Why Does Nvidia Also Bear Risk When Compute Goes Unrented? - TradingKey",
-      "source_name": "TradingKey",
-      "source_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPWGFOR2toRExTbDdBX2F6YW4yNlpCLTVJTHFDQ2lCd1l6V01yemExUmxqYnBZT2ZQemx1LUNLV3licE1YS0NFM1MyZVZwUUJXbC1RUTNrR0o1SWsyVEZ2WUtzaXg4Z0RLLWRjbmJ2Sk4tMVg0ZjV2YThXY1RTWkMyaXV0UVMxU1IxUWUxZW9IcUJlUzRmWmFUZS1VMk4wVkxoUDJGbW9US25YRmt1czZkTC13T0tnUktJb2k0RmdyZ1pFQQ?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": -0.25,
-      "affected_company_ids": [
-        "C001"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.25. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-07",
-      "fetched_at_almaty": "2026-12-11T07:53:30.651985+05:00",
-      "title": "Applied Digital (NASDAQ: APLD) Faces $10 Billion Financing Test As Debt Already Exceeds $6 Billion - Foreign Policy Journal",
-      "source_name": "Foreign Policy Journal",
-      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPSlpGaXVOR3dFMG1ZbFNpcXpQbjFxTWxWeXp2Y2FGYWk4QTFJT00taUZCUjFZQ1lhRmdiZkZVejNSM0NQeUowZHBlOEZ2NzBERWtIaHh5X2ZnTzliZGx5STNKOVJzdHBKTUZ2X0lBX21yU0x3YmlmMVU3R3RLcmhEdlpmU0FSLVctWlAyNkVQZFZCRE10RGlYd25WdDVuUnBFZFE2eDRCcnFMTms0VUxYdHF6N1VxVm8zcTVvU1pvRi1TQlI4YUFuNVlvZ1Vhdmw4RmF3cUcweXZRQQ?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
+        "C005",
         "C014"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
     {
-      "published_date": "2026-12-07",
-      "fetched_at_almaty": "2026-12-11T07:53:30.651985+05:00",
-      "title": "Democratic Congressman Steps In: Demands Musk and Blackstone's QTS Disclose Data Center Nondisclosure Agreements - BigGo Finance",
-      "source_name": "BigGo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE91S0hEX0w0RlprSkxyR1FLUFVjcFBRQXhaTzh0X1hHMVVJb1FTWTFjVUp4MUIzYlpLNXZPeVBmbkVHWHFXSlZXRkNCSnJhMk1iaWRIeXIwWkNWUV9mNERyVW5wWHVGbkxMUUNnRDU4eW11VFh1UlE?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C016"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-06",
-      "fetched_at_almaty": "2026-12-11T07:53:30.651985+05:00",
-      "title": "Guy Adami Bets Jensen Huang Is Out at Nvidia Within Six Months as AI Capex Doubts Build - BigGo Finance",
-      "source_name": "BigGo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5wdkIyMEVnZk5oNE9pV2EyY2ItdHA5dDk3N3I0dEM2SG5lU1k3TktPT1E3eHpIc0Z1OHV6RHRpbEJWc2o5b2EzcGVTUFdlNEpwZTJRcWp2Z1doSG8?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C001"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-04",
-      "fetched_at_almaty": "2026-12-11T07:53:30.651985+05:00",
-      "title": "Google guarantees Anthropic rent as its data center partner raises $5B: report (ANT:NASDAQ) - Seeking Alpha",
-      "source_name": "Seeking Alpha",
-      "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPU2RIcGMwTWp0SjFNNzY5ZDlwajFadmJFY284SlBraG5qejZ6REtrYm1OSk9ZVFN2eVZLOHBKb0oza0VfakxmVjZ3QkxxdXI1ZjlTTC1yUVNXNEllV0xyT0JiaGF3VG1Rd0RXRUIyS3gxakFZemF0Wkp1QXcxU01QV1NBZTN2ZXB2QnIzMk5pVFF2SGlIRTAtS3pFbjFIbDJqczU4MUhMMEQzUTF1a2RDdHZVY3M?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C008",
-        "C010"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-04",
-      "fetched_at_almaty": "2026-12-11T07:53:30.651985+05:00",
-      "title": "Oracle, Chip Stocks Fall After OpenAI Revenue Report - The Defiant",
-      "source_name": "The Defiant",
-      "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNYVNsMVVsQWZpb0tqVVpOak9KVWxRVnYzdmZ1ZVJnTmZFV3AtNGJSZ2JJYlBfLTc1U1ZwVlAwcGtFb2tQck10ZmJGWVRCa1U2N2R5TFhHZ2Y2dnRkRnpnaGU4UjZzckR3cWI0WFFjYVRNVGhobkZ1LTVjeU1zVHNKWWF0Vzd1b3daYUxLbDZKaFZCb09q?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C003",
-        "C006"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-04",
-      "fetched_at_almaty": "2026-12-11T07:53:30.651985+05:00",
-      "title": "Which stocks are tied to OpenAI? Microsoft, Oracle, CoreWeave and the chipmakers - Nacionale",
-      "source_name": "Nacionale",
-      "source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxONGgzcGRiOHNQenZLMGo1R3JZWVZRWGdYczl3WTl0NndaWkxCT2piN3p2NkFyUE51MkdRR1FBdFZSUktTamtkMFFabThmWk5NTVNCc0hFZ0pEUHRtNXdxN1JwaTZ5S0dqOTV6US1ZRnpjdmRLQlI1SWdmb3RUR2MzdERNclVqSG1GX1VPa0dCLVFIUjVfakdKemx3bHZhMV9NZURZNW9jMDBEY0pBTWZ4ODN5X016S0lwa3c?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C002",
-        "C003",
-        "C005",
-        "C006"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-11-26",
+      "published_date": "Thu, 26 Nov 2026",
       "fetched_at_almaty": "2026-11-26T19:42:47.499514+05:00",
       "title": "Nvidia's AI Ecosystem Monopoly Shows Cracks as OpenAI, Anthropic Shift to AMD and In-House Chips - BigGo Finance",
       "source_name": "BigGo Finance",
@@ -192,7 +52,7 @@
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
     {
-      "published_date": "2026-11-23",
+      "published_date": "Mon, 23 Nov 2026",
       "fetched_at_almaty": "2026-11-25T20:17:23.310015+05:00",
       "title": "Amazon AECJ Fights AI Data Center Growth (Nov 2026) - explainx.ai",
       "source_name": "explainx.ai",
@@ -207,69 +67,22 @@
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.25. Excluded from base shock model due to unverified/rumor source."
     },
     {
-      "published_date": "2026-11-19",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "Anthropic’s IPO puts AI’s circular financing boom to the test - TechCrunch",
-      "source_name": "TechCrunch",
-      "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPM0M3aVUzbkYxNTJXTXJxdWxKa2x1LXp5bDU5UGQ3amdCdHRxOFc2RUprbzNQa3Z5Z003NjdPcjh6NnNpN1dJbDRsemZRdzl5OTFObGNVTnQzdVdBd0tPWWlHaVd1N2p5NVlvamlRRUxVX3l2WnJEVHJraXRRQUpyLWRtSUlKdV8tUmxkYjdOSG5nZk9hTU55OUlR?oc=5",
-      "credibility_tier": "Tier 2 — Trade / Financial Press",
-      "credibility_badge": "ℹ️ TRADE PRESS",
-      "include_in_base_forecast": true,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C010"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
-    },
-    {
-      "published_date": "2026-11-18",
-      "fetched_at_almaty": "2026-11-21T10:00:00+05:00",
-      "title": "Unconfirmed rumor: anonymous post claims $250B secret GPU guarantee talks",
-      "source_name": "Unverified Social / Market Rumor Feed",
-      "source_url": "https://example.invalid/rumor-sample",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ RUMOR / UNVERIFIED",
-      "include_in_base_forecast": false,
-      "sentiment_score": -0.75,
-      "affected_company_ids": [
-        "C001",
-        "C006"
-      ],
-      "analytical_takeaway": "FLAGGED AS RUMOR: Unconfirmed secondary speculation without SEC filing or official confirmation. Automatically excluded from base quantitative contagion shock unless user manually overrides."
-    },
-    {
-      "published_date": "2026-11-11",
-      "fetched_at_almaty": "2026-11-27T19:40:14.795824+05:00",
-      "title": "Applied Digital Rallies 8% as CoreWeave's Results Revive the AI Data Center Trade; Cipher Digital Jumps 10%, IREN Surges 9% - 24/7 Wall St.",
-      "source_name": "24/7 Wall St.",
-      "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPR2RiS2FlNERtWDZyalN0YW1Fa0phY3YxbFpBcURrZUdTQ2RuTVExNHJNZ2ZQWW1aakVRUTlRaFNLY3ZFTW92bEd1aTNESUlNaHVEX0c1b0NFZnQ5QUQ3d1JEd29rSWR4NzJmOVh6c2pQSGxWYlBlWGtISHEydHNqVEtrQ2N5R1gwcjR6aGdiMHctbl9COWlnQ3B6MFY5N2hGYXJSRXg5Ylhrb1V6dHFTeFBFZ0hqemJVWkRNdnBBYVpHd193ZkNkVzlYelNYQlFoVGxHUTlkc2Vtb2hMTjlLWWRKSVdrSGxIZ2FQZ0hvTnBaTHM?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C005",
-        "C014"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-11-11",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "Morgan Stanley Sees a Buying Window in Top-Tier AI Debt as CoreWeave Fears Ease - BigGo Finance",
+      "published_date": "Sat, 07 Nov 2026",
+      "fetched_at_almaty": "2026-11-25T20:17:23.310015+05:00",
+      "title": "CoreWeave CEO Writes to Texas Governor-Elect, Offers to Work With Her on Data Center Moratorium Pledge - BigGo Finance",
       "source_name": "BigGo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE56Y0xhallRVmhIRTZ0Z3dQVGNIWTZfQmZoVDVmNGtxVGlGa1ZDakQ2X3BNVWpFVkFqR3FHWXR3QTY1M3lkQVp1cmo0VEYtSmxXanBLU0ZETFcxaDdVUXh1aDhxRnAyaVlmcUhPOHVoWm1ZaWg5bVE?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBrU1c5TW11cGVmX1VScUN2TVZTMzhITm5jX2x6QTlyUWxUSTBpQWRUcF9xTWNjZDZrajZjREVNRVlsazMyQnRyaFJQVWhIVFA1bFo0ME1QcllTeUROTGdMNlhqemY2U3ZUMVRwLUhjbW42cmFleUE?oc=5",
       "credibility_tier": "Tier 3 — Unverified / Rumor",
       "credibility_badge": "⚠️ UNVERIFIED SOURCE",
       "include_in_base_forecast": false,
-      "sentiment_score": -0.4,
+      "sentiment_score": -0.6,
       "affected_company_ids": [
         "C005"
       ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.40. Excluded from base shock model due to unverified/rumor source."
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.60. Excluded from base shock model due to unverified/rumor source."
     },
     {
-      "published_date": "2026-11-10",
+      "published_date": "Tue, 10 Nov 2026",
       "fetched_at_almaty": "2026-11-24T20:30:08.130084+05:00",
       "title": "Google, Nvidia and Microsoft Are Among 7 Tech Giants Putting $26 Billion Into Anthropic’s IPO - 24/7 Wall St.",
       "source_name": "24/7 Wall St.",
@@ -287,52 +100,162 @@
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
     {
-      "published_date": "2026-11-09",
-      "fetched_at_almaty": "2026-11-29T18:57:04.411564+05:00",
-      "title": "From CoreWeave's 16% bonds to SpaceX's $40 billion chip lease, lenders are pulling back from AI debt - MLQ.ai",
-      "source_name": "MLQ.ai",
-      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOdk0xRzh5Tm0wdVdXQUNPa1VKOVpGZFFKbWhqOEtxRU1TUDlXR2xXeXF0aUx6YjR1X0gxUThnb2d0bmlVNkxMZHlaQVpOSGliMVRwU3hUeWZNbnlPZVVJdndoWGltQlJkV2ZBTjRNX3JqRm9DZlNrUm1zLXRDZk5JNU9mdm44T1dvNU1ZMUEtZkNwRWZQb0NMWFRUTTZQbEJhcEhDSjVtTTZhTElVdnBaMVJxQzliek0?oc=5",
+      "published_date": "Fri, 23 Oct 2026",
+      "fetched_at_almaty": "2026-11-24T20:30:08.130084+05:00",
+      "title": "AI Debt Nears $500 Billion in 2026: What It Means for Nvidia, Oracle, CoreWeave and AI Stocks - I/O Fund",
+      "source_name": "I/O Fund",
+      "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQMUZSbS1OQ2tyTVVZenp3YXIyTEFjWDlTeWQ5Z1BaUWlXQS1lSDQzdEZSQmlValo5LXpPX0VNcGRUbC1kMWVsRzVmT1k5MTJHOWFFZ2dBRTI5RTFhemdGRFRYeG1oR0JUNldNZjFzS09hZmNHOWE5aFBwZ3o5RWdycDZPSkFFUQ?oc=5",
       "credibility_tier": "Tier 3 — Unverified / Rumor",
       "credibility_badge": "⚠️ UNVERIFIED SOURCE",
       "include_in_base_forecast": false,
       "sentiment_score": 0.0,
       "affected_company_ids": [
+        "C001",
+        "C003",
         "C005"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
     {
-      "published_date": "2026-11-08",
+      "published_date": "Tue, 04 Aug 2026",
+      "fetched_at_almaty": "2026-11-23T20:40:19.804392+05:00",
+      "title": "Google Orchestrates $200 Billion AI Chip Financing Network in Landmark Infrastructure Deal - BigGo Finance",
+      "source_name": "BigGo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBzZjhZWjBoSEw0bTlEYjIyYnpkam9rc2NxVUQtcFJFNEVmNWVQUzRJalFneENlbGtJUjA4UC05SW1KUW02cXZWa0QySEtEUHFfdkhpZVcxQTY0dU9nN1BTbmRZczctOEVhRUIwZEJ6QTRxcGwwZmc?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C008"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "Thu, 19 Nov 2026",
       "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "CoreWeave Bond Yield Tops 16%, Sounding Alarm on AI Data Center Debt Risk - BigGo Finance",
-      "source_name": "BigGo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBrcWVqUHlFVjlSUUpRaGMzRFpfUVpDaW1WeFZ4NXRlWmlIellwb1VUV1dWSzBlcDVpYVpFTzR0Tkhna0hWR2VDWExmdndBRFhJMi1Jd2RLMEJYQkxOUEtjcnhnX0ltTS1JNmljNFcxXy1kZ0czN1E?oc=5",
+      "title": "Anthropic’s IPO puts AI’s circular financing boom to the test - TechCrunch",
+      "source_name": "TechCrunch",
+      "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPM0M3aVUzbkYxNTJXTXJxdWxKa2x1LXp5bDU5UGQ3amdCdHRxOFc2RUprbzNQa3Z5Z003NjdPcjh6NnNpN1dJbDRsemZRdzl5OTFObGNVTnQzdVdBd0tPWWlHaVd1N2p5NVlvamlRRUxVX3l2WnJEVHJraXRRQUpyLWRtSUlKdV8tUmxkYjdOSG5nZk9hTU55OUlR?oc=5",
+      "credibility_tier": "Tier 2 — Trade / Financial Press",
+      "credibility_badge": "ℹ️ TRADE PRESS",
+      "include_in_base_forecast": true,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
+    },
+    {
+      "published_date": "Thu, 01 Oct 2026",
+      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
+      "title": "Broadcom to lend Anthropic up to $42 billion to lease chips, in latest circular investing deal - Yahoo Finance",
+      "source_name": "Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNQlJmeEJQTjhxdTVYWnlpcmw5VDFMREN0N19PN3pYY1BkTjMzZnI3cmticEpGWjVDZmo2V3dwNTRTLWxaUHk4V1lsWXBZVGlhcFplM2pMYUNwU0RXR0c1WVFZMTk2TE4xUUFPS0ZzYVJKOS1MTnhDVEFYZ0NGMnc2RlM3cUdMOVU3eG9URVRvOEJ2TEd4QkNkMnd1UHFKZFBldldWcFBoZGY3aVkzZjl2R1p5M3d4YnB4WFJUMDY0cVZqNGR6cDVFQ2RoZzBmeE1rN0hYOTRBSl8xajBiQlpEYUItRnVlVEk?oc=5",
       "credibility_tier": "Tier 3 — Unverified / Rumor",
       "credibility_badge": "⚠️ UNVERIFIED SOURCE",
       "include_in_base_forecast": false,
-      "sentiment_score": -0.25,
+      "sentiment_score": 0.0,
       "affected_company_ids": [
-        "C005"
+        "C010",
+        "C011"
       ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.25. Excluded from base shock model due to unverified/rumor source."
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
     {
-      "published_date": "2026-11-07",
-      "fetched_at_almaty": "2026-11-25T20:17:23.310015+05:00",
-      "title": "CoreWeave CEO Writes to Texas Governor-Elect, Offers to Work With Her on Data Center Moratorium Pledge - BigGo Finance",
-      "source_name": "BigGo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBrU1c5TW11cGVmX1VScUN2TVZTMzhITm5jX2x6QTlyUWxUSTBpQWRUcF9xTWNjZDZrajZjREVNRVlsazMyQnRyaFJQVWhIVFA1bFo0ME1QcllTeUROTGdMNlhqemY2U3ZUMVRwLUhjbW42cmFleUE?oc=5",
+      "published_date": "Fri, 02 Oct 2026",
+      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
+      "title": "Broadcom lines up $60 billion as suppliers finance the frontier labs’ compute - R&D World",
+      "source_name": "R&D World",
+      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaGhlRVhVUFp5VVlyaWFsVjFfNFBfOTBfMDZLZlljcVN0a20yTUZqd2oxMzBkemhUWXVORGxkM0RZUHBLSUR2R0dzTzZpTVVLbEhKdXJaV005YW9yWGZXUXE1a1g2R2hvMHlBM09QRGFCTktOUklWd0tTdngtSHBHMTdUVFhCRzBUQS1NbENQaW1DakItTEhYaHdwQ1lEdjRhMzNuNFEwSXJoUQ?oc=5",
       "credibility_tier": "Tier 3 — Unverified / Rumor",
       "credibility_badge": "⚠️ UNVERIFIED SOURCE",
       "include_in_base_forecast": false,
-      "sentiment_score": -0.6,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C011"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "Tue, 06 Oct 2026",
+      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
+      "title": "Here's Why I'm Buying Broadcom Even As Concerns About Circular Financing With Anthropic Mount - 24/7 Wall St.",
+      "source_name": "24/7 Wall St.",
+      "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQb21ER1g0QzRYcFh1bkdUYlc5cXVjc1VZTi1qWGFRQ3prSUdxeUlQTW94REY4ZXRmajJBdTVGcExlejJaRUdQdUw0OVpZS0RZX2FJaEFjRXF6TGhrcXFfanpOdjBkaE9odWdGY1czbXhrYmpCTlF6T3N0ZEhSeVh1dHBDMkFweE54Y1lvRnFhMG54YUF2YlZaQ21neWh2UW80Y09XYVhqdVE0WEtqTkUyZDlUU1ZqZTRzZjN2U3c3bXZvZHpkWlFIcVk3dXJaMGxf?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C010",
+        "C011"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "Tue, 06 Oct 2026",
+      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
+      "title": "Here’s Why I’m Buying Broadcom Even As Concerns About Circular Financing With Anthropic Mount - Yahoo Finance",
+      "source_name": "Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQejBTa1lJR0RNWUhsaGtGeEw4aTN3Z1V4ZVRPR25rN0RfTUd4N2RZdUUzRlNUa0VVRV9Gd3l3NGNHMkY3UGZMazdEWXcyYW51cHZvQ0pYeEt4S3FULUJMT1czQXdRUHMwdW1kZEszVnNQX1F1N19vbXh5ZWdsTGNzT1pWNEtlVlcybFF5TzJ1RmFHM0pKU0E?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C010",
+        "C011"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "Fri, 06 Nov 2026",
+      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
+      "title": "The AI ‘credit card’ is getting costlier as CoreWeave bond yield tops 16% - CNBC",
+      "source_name": "CNBC",
+      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZmJ2R19jOTVNbkRoM3U5RWlNUXVuZzdFaWFwR1FEUFBsaTlxZmF4dkdFYjZ1aV9UNzJ3WE54MTFlNnpiR0pXbUZ6ZnYtVG1UdmVSUVNEd1dpbU9zVHdqVlBtOWdZN0pTUjhXdEpya1ZyY2FvTkd6VWZlczhEWVM4R2VONkRGWTdfNmVzV0otYTNIMUVCRXdxemk4QmNjVjjSAaQBQVVfeXFMTjR1MnllbFk3RW1NZ0N4b3ZZR09VV0lrTmpuOTdKclVwMlpsbThLXzRPQy1EUHdBX1NZclJrQ25IWmI5V2RUbDg3SHozeUJmbUZXSXdSWnVlbTZZeGNmemNnY3BsZWJ5c1U0bE00MTJ1U292Qnp1Z1M5S1RjUEpWNDFEZnpNMzN2RG9EMXVOeGRYNk0wa0JmVl9Od2dxUjhkcmF0ZGE?oc=5",
+      "credibility_tier": "Tier 2 — Trade / Financial Press",
+      "credibility_badge": "ℹ️ TRADE PRESS",
+      "include_in_base_forecast": true,
+      "sentiment_score": 0.0,
       "affected_company_ids": [
         "C005"
       ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.60. Excluded from base shock model due to unverified/rumor source."
+      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
     },
     {
-      "published_date": "2026-11-07",
+      "published_date": "Wed, 11 Nov 2026",
+      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
+      "title": "Morgan Stanley Sees a Buying Window in Top-Tier AI Debt as CoreWeave Fears Ease - BigGo Finance",
+      "source_name": "BigGo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE56Y0xhallRVmhIRTZ0Z3dQVGNIWTZfQmZoVDVmNGtxVGlGa1ZDakQ2X3BNVWpFVkFqR3FHWXR3QTY1M3lkQVp1cmo0VEYtSmxXanBLU0ZETFcxaDdVUXh1aDhxRnAyaVlmcUhPOHVoWm1ZaWg5bVE?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": -0.4,
+      "affected_company_ids": [
+        "C005"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.40. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "Mon, 06 Jul 2026",
+      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
+      "title": "Nvidia GPU Debt Backstop Unleashes the AI Project Trinity: Capital, Offtake and Datacenters - SemiAnalysis",
+      "source_name": "SemiAnalysis",
+      "source_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBRMzZBLVVubkluVkNDXzRtX0Z3U0hDVnFiek9YUTFKeUdpVVAzVHQwRXlRS0lGM2wtNGJka3ZiQ3BsNkQzdllNSGx5dGctZWFiZF9RYzI4SkpUYU5mcTFIWWYwdGJ6T2hEbkZNbWJYTWJLQW10ZDQxN2p2alI?oc=5",
+      "credibility_tier": "Tier 2 — Trade / Financial Press",
+      "credibility_badge": "ℹ️ TRADE PRESS",
+      "include_in_base_forecast": true,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
+    },
+    {
+      "published_date": "Sat, 07 Nov 2026",
       "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
       "title": "CoreWeave's 2032 bond yields more than 16% as the cost of AI debt climbs from neoclouds to Nvidia - MLQ.ai",
       "source_name": "MLQ.ai",
@@ -348,19 +271,19 @@
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
     {
-      "published_date": "2026-11-06",
+      "published_date": "Sun, 08 Nov 2026",
       "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "The AI ‘credit card’ is getting costlier as CoreWeave bond yield tops 16% - CNBC",
-      "source_name": "CNBC",
-      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZmJ2R19jOTVNbkRoM3U5RWlNUXVuZzdFaWFwR1FEUFBsaTlxZmF4dkdFYjZ1aV9UNzJ3WE54MTFlNnpiR0pXbUZ6ZnYtVG1UdmVSUVNEd1dpbU9zVHdqVlBtOWdZN0pTUjhXdEpya1ZyY2FvTkd6VWZlczhEWVM4R2VONkRGWTdfNmVzV0otYTNIMUVCRXdxemk4QmNjVjjSAaQBQVVfeXFMTjR1MnllbFk3RW1NZ0N4b3ZZR09VV0lrTmpuOTdKclVwMlpsbThLXzRPQy1EUHdBX1NZclJrQ25IWmI5V2RUbDg3SHozeUJmbUZXSXdSWnVlbTZZeGNmemNnY3BsZWJ5c1U0bE00MTJ1U292Qnp1Z1M5S1RjUEpWNDFEZnpNMzN2RG9EMXVOeGRYNk0wa0JmVl9Od2dxUjhkcmF0ZGE?oc=5",
-      "credibility_tier": "Tier 2 — Trade / Financial Press",
-      "credibility_badge": "ℹ️ TRADE PRESS",
-      "include_in_base_forecast": true,
-      "sentiment_score": 0.0,
+      "title": "CoreWeave Bond Yield Tops 16%, Sounding Alarm on AI Data Center Debt Risk - BigGo Finance",
+      "source_name": "BigGo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBrcWVqUHlFVjlSUUpRaGMzRFpfUVpDaW1WeFZ4NXRlWmlIellwb1VUV1dWSzBlcDVpYVpFTzR0Tkhna0hWR2VDWExmdndBRFhJMi1Jd2RLMEJYQkxOUEtjcnhnX0ltTS1JNmljNFcxXy1kZ0czN1E?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": -0.25,
       "affected_company_ids": [
         "C005"
       ],
-      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.25. Excluded from base shock model due to unverified/rumor source."
     },
     {
       "published_date": "2026-11-05",
@@ -483,23 +406,6 @@
       "analytical_takeaway": "HY HPC index widened +244 bps in a month to 503 bps (peak 544 bps); public debt universe stalled at $629B as >$100B shifted to private GPU deals and equity issuance."
     },
     {
-      "published_date": "2026-10-23",
-      "fetched_at_almaty": "2026-11-24T20:30:08.130084+05:00",
-      "title": "AI Debt Nears $500 Billion in 2026: What It Means for Nvidia, Oracle, CoreWeave and AI Stocks - I/O Fund",
-      "source_name": "I/O Fund",
-      "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQMUZSbS1OQ2tyTVVZenp3YXIyTEFjWDlTeWQ5Z1BaUWlXQS1lSDQzdEZSQmlValo5LXpPX0VNcGRUbC1kMWVsRzVmT1k5MTJHOWFFZ2dBRTI5RTFhemdGRFRYeG1oR0JUNldNZjFzS09hZmNHOWE5aFBwZ3o5RWdycDZPSkFFUQ?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C001",
-        "C003",
-        "C005"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
       "published_date": "2026-10-13",
       "fetched_at_almaty": "2026-11-21T10:00:00+05:00",
       "title": "The New Circular AI Finance Trend Is Global and Spooky",
@@ -518,97 +424,20 @@
       "analytical_takeaway": "Asian chip-export surpluses ('technostates' South Korea & Taiwan) are recycling into risky US AI equities rather than Treasuries; IMF stress test warns an AI crash could imperil global banks."
     },
     {
-      "published_date": "2026-10-06",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "Here's Why I'm Buying Broadcom Even As Concerns About Circular Financing With Anthropic Mount - 24/7 Wall St.",
-      "source_name": "24/7 Wall St.",
-      "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQb21ER1g0QzRYcFh1bkdUYlc5cXVjc1VZTi1qWGFRQ3prSUdxeUlQTW94REY4ZXRmajJBdTVGcExlejJaRUdQdUw0OVpZS0RZX2FJaEFjRXF6TGhrcXFfanpOdjBkaE9odWdGY1czbXhrYmpCTlF6T3N0ZEhSeVh1dHBDMkFweE54Y1lvRnFhMG54YUF2YlZaQ21neWh2UW80Y09XYVhqdVE0WEtqTkUyZDlUU1ZqZTRzZjN2U3c3bXZvZHpkWlFIcVk3dXJaMGxf?oc=5",
+      "published_date": "2026-11-18",
+      "fetched_at_almaty": "2026-11-21T10:00:00+05:00",
+      "title": "Unconfirmed rumor: anonymous post claims $250B secret GPU guarantee talks",
+      "source_name": "Unverified Social / Market Rumor Feed",
+      "source_url": "https://example.invalid/rumor-sample",
       "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "credibility_badge": "⚠️ RUMOR / UNVERIFIED",
       "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
+      "sentiment_score": -0.75,
       "affected_company_ids": [
-        "C010",
-        "C011"
+        "C001",
+        "C006"
       ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-10-06",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "Here’s Why I’m Buying Broadcom Even As Concerns About Circular Financing With Anthropic Mount - Yahoo Finance",
-      "source_name": "Yahoo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQejBTa1lJR0RNWUhsaGtGeEw4aTN3Z1V4ZVRPR25rN0RfTUd4N2RZdUUzRlNUa0VVRV9Gd3l3NGNHMkY3UGZMazdEWXcyYW51cHZvQ0pYeEt4S3FULUJMT1czQXdRUHMwdW1kZEszVnNQX1F1N19vbXh5ZWdsTGNzT1pWNEtlVlcybFF5TzJ1RmFHM0pKU0E?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C010",
-        "C011"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-10-02",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "Broadcom lines up $60 billion as suppliers finance the frontier labs’ compute - R&D World",
-      "source_name": "R&D World",
-      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaGhlRVhVUFp5VVlyaWFsVjFfNFBfOTBfMDZLZlljcVN0a20yTUZqd2oxMzBkemhUWXVORGxkM0RZUHBLSUR2R0dzTzZpTVVLbEhKdXJaV005YW9yWGZXUXE1a1g2R2hvMHlBM09QRGFCTktOUklWd0tTdngtSHBHMTdUVFhCRzBUQS1NbENQaW1DakItTEhYaHdwQ1lEdjRhMzNuNFEwSXJoUQ?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C011"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-10-01",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "Broadcom to lend Anthropic up to $42 billion to lease chips, in latest circular investing deal - Yahoo Finance",
-      "source_name": "Yahoo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNQlJmeEJQTjhxdTVYWnlpcmw5VDFMREN0N19PN3pYY1BkTjMzZnI3cmticEpGWjVDZmo2V3dwNTRTLWxaUHk4V1lsWXBZVGlhcFplM2pMYUNwU0RXR0c1WVFZMTk2TE4xUUFPS0ZzYVJKOS1MTnhDVEFYZ0NGMnc2RlM3cUdMOVU3eG9URVRvOEJ2TEd4QkNkMnd1UHFKZFBldldWcFBoZGY3aVkzZjl2R1p5M3d4YnB4WFJUMDY0cVZqNGR6cDVFQ2RoZzBmeE1rN0hYOTRBSl8xajBiQlpEYUItRnVlVEk?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C010",
-        "C011"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-08-04",
-      "fetched_at_almaty": "2026-11-23T20:40:19.804392+05:00",
-      "title": "Google Orchestrates $200 Billion AI Chip Financing Network in Landmark Infrastructure Deal - BigGo Finance",
-      "source_name": "BigGo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBzZjhZWjBoSEw0bTlEYjIyYnpkam9rc2NxVUQtcFJFNEVmNWVQUzRJalFneENlbGtJUjA4UC05SW1KUW02cXZWa0QySEtEUHFfdkhpZVcxQTY0dU9nN1BTbmRZczctOEVhRUIwZEJ6QTRxcGwwZmc?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C008"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-07-06",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "Nvidia GPU Debt Backstop Unleashes the AI Project Trinity: Capital, Offtake and Datacenters - SemiAnalysis",
-      "source_name": "SemiAnalysis",
-      "source_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBRMzZBLVVubkluVkNDXzRtX0Z3U0hDVnFiek9YUTFKeUdpVVAzVHQwRXlRS0lGM2wtNGJka3ZiQ3BsNkQzdllNSGx5dGctZWFiZF9RYzI4SkpUYU5mcTFIWWYwdGJ6T2hEbkZNbWJYTWJLQW10ZDQxN2p2alI?oc=5",
-      "credibility_tier": "Tier 2 — Trade / Financial Press",
-      "credibility_badge": "ℹ️ TRADE PRESS",
-      "include_in_base_forecast": true,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C001"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
+      "analytical_takeaway": "FLAGGED AS RUMOR: Unconfirmed secondary speculation without SEC filing or official confirmation. Automatically excluded from base quantitative contagion shock unless user manually overrides."
     }
   ]
 }
