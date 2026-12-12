@@ -1,7 +1,37 @@
 {
-  "last_run_almaty": "2026-12-12 02:42 +05 (Asia/Almaty)",
+  "last_run_almaty": "2026-12-13 01:24 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
+    {
+      "published_date": "2026-12-11",
+      "fetched_at_almaty": "2026-12-13T01:24:30.072981+05:00",
+      "title": "Nvidia Shift to Renting Out Chips Could Ease Neoclouds’ Credit Crisis - The Information",
+      "source_name": "The Information",
+      "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOcE9UZWNmM3FXTzlQOWxrcWpSM2k4cEtXVVp6cVBZM016MjBqelRzY1VUUEdqbEI0UktYWkVoNGRRTWtEWl83TjNwZGZqR0ZfX0x2WEhIclZhT2VhclJWZ05aN1U2YjcwRXJHczNCc1JqZk94TTNVSzMtTlVqMFYtT0NBSzAtbTdhSThjbkZETlBlS0pCRlFoVDlMMA?oc=5",
+      "credibility_tier": "Tier 2 — Trade / Financial Press",
+      "credibility_badge": "ℹ️ TRADE PRESS",
+      "include_in_base_forecast": true,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
+    },
+    {
+      "published_date": "2026-12-11",
+      "fetched_at_almaty": "2026-12-13T01:24:30.072981+05:00",
+      "title": "‘Big Short’ Investor Steve Eisman Warns Jensen Huang Will ‘Double Down’ On Nvidia’s Circular Financing — Says LLMs Have ‘No Moats’ - NewsBreak: Local News & Alerts",
+      "source_name": "NewsBreak: Local News & Alerts",
+      "source_url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOaUVkZmdnRGVyZTE5UzdraVhFR1dPWVlzX0dWaVlrRWxZSmlES0J6N2pMRVlIOUJ2VGlUNlBuMDJBMlpON0NRUm9uZmpTZEMtcTZzbmhUNkU1by11cEVpRm5KZHNORDdCYThCMmN6T0o4SE1PbjVua3lBX1BWbklOV2tnY3dfVVRSMjB4WjVzQXZOMVRLTlpHLWRkVHBXQXFNdHh4TWRTMWZtb0lBVjczczJLSk8wWkRYNU9OSTJ4bXFQN1dkN0ttZGpZSmpobG9rVmp3Y0JZVFg4bk1NbEdPUGlQRWpDYkM4RWhRZ3RXVkVaLXhUVmxBb1Zna0x5WnZwajVTRmlfMDZNUQ?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
     {
       "published_date": "2026-12-11",
       "fetched_at_almaty": "2026-12-12T02:42:30.084997+05:00",
