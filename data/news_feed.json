@@ -1,7 +1,38 @@
 {
-  "last_run_almaty": "2026-12-16 05:55 +05 (Asia/Almaty)",
+  "last_run_almaty": "2026-12-16 20:47 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
+    {
+      "published_date": "2026-12-16",
+      "fetched_at_almaty": "2026-12-16T20:47:13.137752+05:00",
+      "title": "CoreWeave Debt Insurance Hits 1,300 bp as Big Tech Eases - shattered.io",
+      "source_name": "shattered.io",
+      "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNR3h3ZkJfOGFMR1hiV3NfdGtVT3J0LVlpY0MzZ052RGh2VEVEaWhCY19aeDZtVEZUdzRaMnktNmx3bDZ0Tkh1Vy1MQ1R4Y0h5aG5fUmFONXRuUjJmWkwyUTNSWE1OT0R2emgycEgtSEN6cWVtdU1qQzVzZHVDRzFkZ1dTM1NFV1pCcEVjOE9MSF9zMUQ0MzhpNVVqWmw?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C005"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-16",
+      "fetched_at_almaty": "2026-12-16T20:47:13.137752+05:00",
+      "title": "OpenAI’s Jalapeno AI Chip Beats Nvidia’s Vera Rubins By 17X On Power Efficiency In New Benchmark, SemiAnalysis Tests Show - TradingView",
+      "source_name": "TradingView",
+      "source_url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOc19WQ2R2a0hFSnNjYkNYWkN6NHltSlhiQ3U3cW9XN2NnNWNnd2xOYkN0SzRCWUpUdi02bUYzalRTWl9hQXY4aTJfc0VUMDVJZlFsZDBZdG5UR1c3TEhPY05qUlVmRGN0LWd4WHRSYV9KNWhYZXBDUkdpZzBaLWVycGM5Sk9TNHdPaTl4U1FfLXlHbFN6Y1dyWW9rcFJfQjhyZHdSNTQ2d2oySGRtX0RFeHdpdm9sOFhrVXloRk1yc3JhdXFWU3g3NEd5YUFNUVdxbVN6c1RXMmtKZVhkMnZLUG1NRzlCWjlQWXRzQ0Y0SHZZaF9seUhUelR5VThELWU4YWs5ci12ZC1KTmxfSXc?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C006"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
     {
       "published_date": "2026-12-15",
       "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
@@ -125,6 +156,21 @@
         "C006"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-14",
+      "fetched_at_almaty": "2026-12-16T20:47:13.137752+05:00",
+      "title": "OpenAI’s Skydive offers high-speed voice-controlled computer use - TechCrunch",
+      "source_name": "TechCrunch",
+      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPekV1LUdwTjgxWDdWUllhVGlQM1NZODliZE1heEw3RlFLakxPeUFuaTUyeUlaS2hIb2FiZ1VlN0xKQVJhT3NHakd4UDJxZnhFYkhSRDVrcHVQLVNOQ2tjbnNIYS1DSENtSHl5SzE1M2l2ZTZhVXYzcEVTZktvdE41OVRvNUdhVWpySVZHTTRubnRCaWpaeXlXWU41ckZva2c?oc=5",
+      "credibility_tier": "Tier 2 — Trade / Financial Press",
+      "credibility_badge": "ℹ️ TRADE PRESS",
+      "include_in_base_forecast": true,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C006"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
     },
     {
       "published_date": "2026-12-14",

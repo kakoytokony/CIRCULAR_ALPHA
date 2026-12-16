@@ -991,3 +991,4 @@ date,company_id,ticker,adjusted_close,currency,source,retrieved_date
 2026-12-11,C007,AMZN,252.38999938964844,USD,https://finance.yahoo.com/quote/AMZN/history/,2026-12-16
 2026-12-14,C007,AMZN,253.27999877929688,USD,https://finance.yahoo.com/quote/AMZN/history/,2026-12-16
 2026-12-15,C007,AMZN,250.8699951171875,USD,https://finance.yahoo.com/quote/AMZN/history/,2026-12-16
+2026-12-16,C007,AMZN,246.8000030517578,USD,https://finance.yahoo.com/quote/AMZN/history/,2026-12-16

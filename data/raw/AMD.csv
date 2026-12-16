@@ -991,3 +991,4 @@ date,company_id,ticker,adjusted_close,currency,source,retrieved_date
 2026-12-11,C004,AMD,420.2799987792969,USD,https://finance.yahoo.com/quote/AMD/history/,2026-12-16
 2026-12-14,C004,AMD,408.5,USD,https://finance.yahoo.com/quote/AMD/history/,2026-12-16
 2026-12-15,C004,AMD,415.7900085449219,USD,https://finance.yahoo.com/quote/AMD/history/,2026-12-16
+2026-12-16,C004,AMD,440.6099853515625,USD,https://finance.yahoo.com/quote/AMD/history/,2026-12-16

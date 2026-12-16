@@ -991,3 +991,4 @@ date,company_id,ticker,adjusted_close,currency,source,retrieved_date
 2026-12-11,C014,APLD,10.664999961853027,USD,https://finance.yahoo.com/quote/APLD/history/,2026-12-16
 2026-12-14,C014,APLD,10.34000015258789,USD,https://finance.yahoo.com/quote/APLD/history/,2026-12-16
 2026-12-15,C014,APLD,10.369999885559082,USD,https://finance.yahoo.com/quote/APLD/history/,2026-12-16
+2026-12-16,C014,APLD,10.425000190734863,USD,https://finance.yahoo.com/quote/APLD/history/,2026-12-16

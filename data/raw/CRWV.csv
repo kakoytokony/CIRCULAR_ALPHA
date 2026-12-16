@@ -431,3 +431,4 @@ date,company_id,ticker,adjusted_close,currency,source,retrieved_date
 2026-12-11,C005,CRWV,40.75,USD,https://finance.yahoo.com/quote/CRWV/history/,2026-12-16
 2026-12-14,C005,CRWV,39.54999923706055,USD,https://finance.yahoo.com/quote/CRWV/history/,2026-12-16
 2026-12-15,C005,CRWV,41.2400016784668,USD,https://finance.yahoo.com/quote/CRWV/history/,2026-12-16
+2026-12-16,C005,CRWV,43.54790115356445,USD,https://finance.yahoo.com/quote/CRWV/history/,2026-12-16
