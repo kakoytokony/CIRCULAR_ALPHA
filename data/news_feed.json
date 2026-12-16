@@ -1,7 +1,162 @@
 {
-  "last_run_almaty": "2026-12-15 02:57 +05 (Asia/Almaty)",
+  "last_run_almaty": "2026-12-16 05:55 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
+    {
+      "published_date": "2026-12-15",
+      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
+      "title": "Oracle said it immediately sold Microsoft’s abandoned GPUs - TechCrunch",
+      "source_name": "TechCrunch",
+      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcG5CTFlDeW5QYXowQVRNWE5RNS1Eam9nMlZ6T0ZTZ21jUGhRVkZJcU54dERzdTFDSkwxY2hUcTJSNW96MGlNNS1NdU11NW1MYkl2dzhxN0NlLUpLYm4xRzZEZnpxRDBrdF8wTVVQUUZpd2Fxb0diejRQaDJ5V2lod3FOdmw2Unl4NDNnd3dVQ2JEQXdxcVdF?oc=5",
+      "credibility_tier": "Tier 2 — Trade / Financial Press",
+      "credibility_badge": "ℹ️ TRADE PRESS",
+      "include_in_base_forecast": true,
+      "sentiment_score": -0.7,
+      "affected_company_ids": [
+        "C002",
+        "C003"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment -0.70. Included in news-adjusted contagion stress layer."
+    },
+    {
+      "published_date": "2026-12-15",
+      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
+      "title": "Oracle's AI buildout and heavy debt drove its stock down about 50% - qz.com",
+      "source_name": "qz.com",
+      "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOdFBVUnhUVmI1R0YwU20zV0o0VGpYODRkVlctVE1VTWFuVk9BYnZTRHU3bFFJc1dlSW9OeVU2OF9kTTg4ZHFUdkxzTnFWSjk0dFF5eEVzbzFGMG9CTlJhMDJhU3YxRzR5WEJRam5vVTBoOElDdFcyUEJVZkJ6cWc1OWh3?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-15",
+      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
+      "title": "Oracle Resold a Microsoft GPU Cluster at a 12% Premium in Hours - Technology Org",
+      "source_name": "Technology Org",
+      "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPOHFDbnZXU0lZc2dfZTdZenphRjdqei1reU9ZN1pXeDNFdWh4ck4zU1BxRjVpcW1ZM09RT29YSjRhOW1zdVFmWkp2ZHNTLVdLWC14TWZpQVpRMllPZGR3TG9WN2p1VWtLdUw1b2xBRURDT0g5bjI5eXhnaWVHd1dRbjlHM0VXNmw0UF9RSWFOV1hJZjVFMy1UY1Q2TVQ1dzljM0lvOXN5Xzc?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C002",
+        "C003"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-15",
+      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
+      "title": "AI drives Oracle’s cloud revenue, but debt remains high - Techzine Global",
+      "source_name": "Techzine Global",
+      "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOa0NYMHVQamZyNDd1eHpFc2tNdjJNT2FJV0J5SWswMEhLNFFwem5zLXctWHByNWJPYUtSMVZ0MUlzT3U3MUd0ZTY4ZV9GUXFoX3FaV21YSFJEZlpiekJ2SlBTM0VYQ245YzFtZG9aSGxURHotVm5SV3diMVgtbjFER1dBRmplYVdScVZaaEtnZDBnODVEai1lLUlxbFV0b2pxbmF0eUVERzY?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-15",
+      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
+      "title": "Oracle Says Abilene Data Center Done: Server Load Is 832 MW, Under One Gigawatt - Tech Times",
+      "source_name": "Tech Times",
+      "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQTEN3YlhXc0lsTk93V3RCbnFjUVd6bEpDZGd5WTU4T0kzX2VaeGVBSnBLZUpzbnhyOUJxNlYwR0s2VmlzcWhvNHh4aWw2d1F0WnkzRUZwRlVWcE82dnB3dWtSV0ZWbkNTdkhDYmVxVXAyRnJkc2I4VXhUOE9MT19FZW9KQzgzdncwMXpieV8wQ0RJdk91SjUxQkVtRWhVUTZ5ekE2VHIzQ2RXRGY2OTNuS09pc3NrTC11X0FJYnQxMDlwelUxMG9PSQ?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-15",
+      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
+      "title": "Neocloud Deals Reach $32B: Can Partners Fund NVIDIA's AI Growth? - TradingView",
+      "source_name": "TradingView",
+      "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZnhZMDVjWWtzdXFTT28zZW1Vb1Z2b2JydmQzbVlkLXFYM1JBb1NuZTdZQjQwc3BVMEtVSTZRdnhhTVBiN3hfbWxtVXdOTzZfQ1dFd2hKeTU2ZzJZR3hwSkFqT3NmUnlpSGIzb1VPZ29LR1NEUUh0bU1MNjZaVlE2bTNDb2ZrSG9qTFZHekpxaGZyUzNtYXJfa2dXVWVHYXBqLTJ3UUJTUWVCVDN1WTNTVE40eFRFU0tw?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.25,
+      "affected_company_ids": [
+        "C001"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.25. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-15",
+      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
+      "title": "Oracle resells Microsoft's abandoned AI GPUs at 12% premium, finds new customer in just 6.5 hours - Livemint",
+      "source_name": "Livemint",
+      "source_url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxONFNqaEhMdlVKZGQ1Umh6bkR2aE9Sd2NBQ3FveGhzVXpDb3NPZWdyLUdDSmJkdUthemlSYjFSbC1hUzBSenVuVDVFWUdlSXhyQzc1elFPRVMtUi1aZW9MTXRrRkdBOEJ1cDV6LUw0bDhTWTBFYm9WZEZDRnpwMVp4YkxFUmFxeXlvR2JTZWc5X1hhbE5HbmM2YU9WQ3NOa0UwOU5pdEs3LV9QUGVDYUczNmxqT2h1NUJvQkp2TTdZcWhCT2ppYTl2U0ZJeUVITzdzZnVHbG9MeEVnU0prYzFaZ1JIU1FFZm1tZ1Rva05xUlQ2QdIB9wFBVV95cUxOWTlFbWNQaVFvRzlSUDdsel9xY2JoSVpnQ1NzOXZJdFlSN2hpQXhBY2ZGZThSREhBU3dESV9PUE52Z3hMN3Bja3JVMWNxanBrWmJhMTRfeTAwQXhCZmNWY1FpVUZWWUNsaURjbEstRVl4UXBBcTZXamZyZG5nVDdlSmFiYjZMdTd1VGZ0aGx4OFU5MHVUSzRKSkRsTjZFZnFFVklvRHFIeWNJSTVURTB2U2tXNUxOLTZnRFoydjhWMFFKV2pmRUlvQ2R0amwzdm9vODM2TEJGLWYzbVYzTXVBYm9WbDZGQnpaenRwVzUxMl83TnZCRnBR?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": -0.7,
+      "affected_company_ids": [
+        "C002",
+        "C003"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.70. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-15",
+      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
+      "title": "Oracle Completes OpenAI’s Flagship Stargate Data Center Ahead of Schedule - TheEnergyMag",
+      "source_name": "TheEnergyMag",
+      "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNVkZvQWlHRllXY2VkMEw3RGpMRHhNSkhsRHNIREkwMlk1U0xvRDM1NDBOYzRrRnc2ZEdKeXUxQUZUQXBzLXJDSS1iel84VWoyajZYWmxPc1hDOFYwYVBDR2JfRmp2cE5DcjVkSWJRZzJMODlscndtLTFGUFpVeld1Q2dOZkNaQk5KYkwwbFpTdHBycG9VRWdPdDhCUWtySzZwcHZwR3Q5ZWt4NjVqZU9OUFlaVEVLWjlLX0x3RQ?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C006"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-14",
+      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
+      "title": "OpenAI Plants New Data Center on Fracking Billionaires’ Land - Yahoo Finance",
+      "source_name": "Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNUHJ3Yk4xZm9DSzZQYmRoSUk1Rjd2QUFjS2FVVW1QOE5SWFljNkFsZXRKcDdqakZKTlc4S3pvaFZqTFZKWFUzQjQ0U1ZxeWRkbXNiMkMxeS1FR3hEQ0s1NEtjU1BSMUU1MWx4SFBablpNNzZuUUtXWUpDNmRoTnlKUXdqRlZQVVhfSHhlTWFsbUs4RGhPR3duWGUzck5Qblk?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C006"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-14",
+      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
+      "title": "Big surge after earnings! Oracle conference call: OpenAI supercomputer data center delivered ahead of schedule; free cash flow expected to turn positive in the second half of fiscal year 2028. - 富途牛牛",
+      "source_name": "富途牛牛",
+      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSl9KMEp0SF9uTWFHWHNQZjM4VFRmcXRvdmlVZWFaZWl4eEV0X0hBMHV6VkFEX1lreENycU9GbjlVRDJVSjVEa01BbHpVT2FWNmNNNTBnWG1UYUpKN3lrSDFtd19MS2t0YXVjQ3hVWnpQR01oLVNtZWpEMUdoUlFxUFhtbGVYVERQVjVUU3NMbWhVZGVfRUVJYl9IUEZRcGNaOWVfNDlnVkFYcUN2TFNESkVHTk53Zlk?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C006"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
     {
       "published_date": "2026-12-14",
       "fetched_at_almaty": "2026-12-15T02:57:45.556358+05:00",
@@ -13,6 +168,22 @@
       "include_in_base_forecast": false,
       "sentiment_score": 0.0,
       "affected_company_ids": [
+        "C003"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-13",
+      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
+      "title": "NVIDIA $25B, Oracle $45B-$50B: AI Debt Wave [2026] - shattered.io",
+      "source_name": "shattered.io",
+      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOTFFNeUg0eEdKWkhEQloyMVQ5ZnBTdWZyLVVPa1psLWlNZ2lOYk0xZDJmMVNGam5IdGtpWkpNOV90aG5NUnZFVEw1WHlMLVRxZUd6ZGZxaHNpMFVJUG1EVlY0dHVPRTMya0I0TDJkcXFLOTM1andxRWg5SjlyZDZVVVhiUHdRemxwVEIxS3dTNE9HdWVINXZj?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
         "C003"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
