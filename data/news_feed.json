@@ -1,7 +1,149 @@
 {
-  "last_run_almaty": "2026-12-16 20:47 +05 (Asia/Almaty)",
+  "last_run_almaty": "2026-12-17 16:26 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
+    {
+      "published_date": "2026-12-17",
+      "fetched_at_almaty": "2026-12-17T16:26:17.083672+05:00",
+      "title": "Anthropic seeks US$17 billion in talks for Nvidia chip financing deal - clb.org.hk",
+      "source_name": "clb.org.hk",
+      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWmJ6SWQxQS1wVEhSUjZDeXdxc3MwTk04RnVHUm0zUEJQVW5WaDZzNEtNUG9QSkFNVURZSE9mR0QzSEZhU3RHZl93ay00SnRaVnFiRktKZjlGdU05WFpaVnV6eFpGTTFtQjc1VDVzNkNHMEZCa0d5X0FKTFkwa0x2UXB5aUstYl9tTWprcUNTdjlSWDdmZlR4NU1fUTZOV1JqcDUtT3NKa0Jfc3I3NFVCMWx2MA?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-17",
+      "fetched_at_almaty": "2026-12-17T16:26:17.083672+05:00",
+      "title": "Wall Street Giants Team Up on New Structure to Back First Deal Under Nvidia's $500 Billion AI Chip Financing Framework - BigGo Finance",
+      "source_name": "BigGo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE51SWR5WXV4QXRYZUNvekZOLTBJY0s1S0Q5dUx2ZjNRYlMyZW9aaXFxbWxBVnlQZzlVMU5fNnBwbzYxQ0plck11SUJfMnJURldGY1FzeVdCY2prbWN0VElURWQ5S3pta2pmRkN3TENkcW1JVFFOeEE?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-17",
+      "fetched_at_almaty": "2026-12-17T16:26:17.083672+05:00",
+      "title": "Anthropic Secures $17 Billion Loan Exclusively for NVIDIA Chip Purchases - 36Kr",
+      "source_name": "36Kr",
+      "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5jWmhUeTVKandCUThrOEpkVkJUSTJmVmlRQjRVTDFqZHRJVmdwMjU0dlNESE02NVh6bl9KT2tXU3JINkNPMHBNVVZhUlVLakJFejhv?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-17",
+      "fetched_at_almaty": "2026-12-17T16:26:17.083672+05:00",
+      "title": "Why Anthropic’s $17 billion chip deal could be a game changer for Nvidia - Invezz",
+      "source_name": "Invezz",
+      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNE9hY24tLXlyNk95Rmd3aVM5cVNCSXhOcE5mNS1KV2U2cVQ0Z2ZKdXlvXzVNWEd5eDFTY2lPQXVRWEFfVEpEWVFmOHdVcjItMEJDbkxnTXNQbW1XUHpsaVJMMk1ST2k2ejRGSnY3Z0JRZmY3Vkx6Z29zV0dfaENnRWoyQlo0TDhxU2dtWDloQThtbW9GSGZScU5fRkFfejV4M3I2QTJ3aTQ0Zw?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-17",
+      "fetched_at_almaty": "2026-12-17T16:26:17.083672+05:00",
+      "title": "Anthropic-Nvidia chips may come with US$17bn of new debt - NewsGhana",
+      "source_name": "NewsGhana",
+      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVHhLeTFaY1BvdWJuSE82VlYteVp2bzlTQWxiR1VXbjdCMVd6LTFrYVhwXy1OZHh0TFNkNjl5Tlp2VjVXaW9UU1VGUVByeHZleWl5bU1fY2lRMjBfY0lTak05bFNvaEZlU2l1d1ZwY0hWQUdYOTZsTHNTTFRFelZXMURoSU5JMi1f?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-16",
+      "fetched_at_almaty": "2026-12-17T16:26:17.083672+05:00",
+      "title": "Anthropic seeks $17 billion in funding to purchase Nvidia chips - The News International",
+      "source_name": "The News International",
+      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPLU5QMXZ2Z04yeXhNdzBxZnBVNXlaeExVWmNYSDdQVmIydWRqckxDZzdHS2V1cENET1pPWlRxNmNKM3oyb2QxLWpSLVR0ZE1ZSkRxMndBSk5EQTNyalVjTzhFa0IwY29LbXVsdkdrU0N1V1RLbDdwbGhSTlJYV2ZBQTZkalUwV2d1Z2JOTjRMTno1UndBdWFvYWhTQTBvS1FZT3B6U3RLZ9IBowFBVV95cUxONHJfd1FEYllxdm5PSDZWdWVXNFBrTmU2bEQ3ZEU0MXhoUm5JX0p3aDU5N2xlcndmMU9RcE04NjZjcWgyZVRvcGo2YXpxOXV1WjBrQ0hoZVJuZmRoU1FkVHJ0eG5WaVBnbkhqWHNEWXpoa2dxNXhuQUNjREY1QUtZSVNjempmNkhxbTVsT25iNFhaekdYWE82cS1kYXJSbVRkMXhv?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-16",
+      "fetched_at_almaty": "2026-12-17T16:26:17.083672+05:00",
+      "title": "Anthropic Seeks $17 Billion Funding for Nvidia Chips Under $500 Billion AI Financing Plan - Brand Icon Image",
+      "source_name": "Brand Icon Image",
+      "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPdmVOcHBZTmp2TUxsaHd6emptc25nQjM4VG10dDRSeDBKNjV1MGJJM3c2N1ZaWWh2S0dfa085ek1FdmNBLTR1cllLbkQxYVR4a2Mxcy11djFZWHNxYjlKVVQ5cklvSjB2YkdBYTF6U2N2YlgwRXhwZXNYTXJpWTg0MTJkWmUwNDJuVVE?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-16",
+      "fetched_at_almaty": "2026-12-17T16:26:17.083672+05:00",
+      "title": "Google Leads the World in AI Compute - Bismarck Brief",
+      "source_name": "Bismarck Brief",
+      "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9ieTFVS1B2QzUtc0hZZ2dsS0NTdkxObTFRU1JDTDFYTTg0RWk1OTZ6MzdjazBhS0s0N2ttdmFUREJ3R09MZzZYeHhnUmhWTmJiTFFHRnR5dzNVa1FqcUFBUTNINmR6eEgybWlHYXlUSDF5VWlLSmozS0I3Z2Zsdw?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C008"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-16",
+      "fetched_at_almaty": "2026-12-17T16:26:17.083672+05:00",
+      "title": "Oracle Just Struck a Rare Chip-Swap Deal With Google—Why I Can’t Stop Buying Even After a 9% Jump - 24/7 Wall St.",
+      "source_name": "24/7 Wall St.",
+      "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQU09ObDBxaFl0bFlPWWc2ZmlxY1ktZFJSNkJKWXRqQVRYTHB4b044Z0UtZFVuZm9zRVJXekdEMGdOOUR1Q3Y1eGxPRW5Lam5ONERldUpoeUF0U0hyMGRmRTZhQ0xPMUxGYVZUbmc1OEN3bE1VcE1NdHdGZVVVN0k1OFpKOHpWM0Y2cjR2VFhldUFVSFQwSDhTN2xIRXNJRk00SXFvZnFhOHdMZ3o4R2N3aVhwNFRoS015QXRjMl9CZjMxQjE5M283Sk9vVkZfZjRfRkJvemZB?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C008"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
     {
       "published_date": "2026-12-16",
       "fetched_at_almaty": "2026-12-16T20:47:13.137752+05:00",
@@ -35,6 +177,22 @@
     },
     {
       "published_date": "2026-12-15",
+      "fetched_at_almaty": "2026-12-17T16:26:17.083672+05:00",
+      "title": "Oracle completes OpenAI's Abilene Stargate campus in Texas ahead of schedule - Data Center Dynamics",
+      "source_name": "Data Center Dynamics",
+      "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRWItMlNxYnJMWTloNUVVTHlEQjU5cHBaU0JlYXEtWldiRUZ0d1d5LXZvSzQxeHdTQi1NUk5mdkxOdDhXWTFpUjhlRUxmdjVnbEYxUXRVOWI0QlhBTmtLV3VDNGVZNEtXZzhUdFU2VDRqdVV0bmVjY1Y2OEtOMjlIU2pBUjVTOXpiZm5VS2YxbWNmUkZ2c1dLMTlVSTVkZnhlT2FkSWw2S2xYRFRvS3hESDh6U3YweTRMVXZv?oc=5",
+      "credibility_tier": "Tier 2 — Trade / Financial Press",
+      "credibility_badge": "ℹ️ TRADE PRESS",
+      "include_in_base_forecast": true,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C006"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
+    },
+    {
+      "published_date": "2026-12-15",
       "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
       "title": "Oracle said it immediately sold Microsoft’s abandoned GPUs - TechCrunch",
       "source_name": "TechCrunch",
@@ -48,6 +206,22 @@
         "C003"
       ],
       "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment -0.70. Included in news-adjusted contagion stress layer."
+    },
+    {
+      "published_date": "2026-12-15",
+      "fetched_at_almaty": "2026-12-17T16:26:17.083672+05:00",
+      "title": "Cost of insuring Big Tech debt dips after Oracle earnings. CoreWeave is an exception. - Oninvest",
+      "source_name": "Oninvest",
+      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPM041QzBpNHA4X1NHOWNPWFRST28xRTJ2YXFTMVliVk5Gc1Q3YlVuOGk0QTB2aHhVcDhnblBLemMtSUNDYURPSVNLQlhnc1AzVUZFb0dCZUlod3lSTkdhMVF5YjZVWkcydUVLdXI4WHUxMGRSaDBiQndqSjZJZE1mMmVKcHBNY2NKVlJmSmkzdmg0UDRrOGFCRlFRMm51TzV3aEVHNHBrTTVQSlZwR2toLUgxakRIZw?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C005"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
     {
       "published_date": "2026-12-15",
@@ -772,194 +946,6 @@
         "C006"
       ],
       "analytical_takeaway": "NVIDIA, AMD, and Broadcom acted as $5B cornerstone investors in Meta's $25B stock sale (inverted vendor financing). CoreWeave 2031 9% bonds trade >1,000 bps over Treasuries; NVIDIA carries a $105B Ohio campus backstop for OpenAI/SB Energy."
-    },
-    {
-      "published_date": "2026-11-01",
-      "fetched_at_almaty": "2026-11-21T10:00:00+05:00",
-      "title": "Investors Are Hedging Against the Risks of the AI Boom",
-      "source_name": "The Wall Street Journal",
-      "source_url": "https://www.wsj.com/articles/investors-are-hedging-against-the-risks-of-the-ai-boom-603203d5",
-      "credibility_tier": "Tier 1 — Verified Primary / Institutional",
-      "credibility_badge": "✅ VERIFIED",
-      "include_in_base_forecast": true,
-      "sentiment_score": -0.45,
-      "affected_company_ids": [
-        "C001",
-        "C002",
-        "C007",
-        "C009",
-        "C010"
-      ],
-      "analytical_takeaway": "Rising demand for options, credit-default swaps, and new compute-price derivatives signals growing institutional hedging against an AI unwind."
-    },
-    {
-      "published_date": "2026-10-30",
-      "fetched_at_almaty": "2026-11-21T10:00:00+05:00",
-      "title": "Is AI Running Out of Money to Borrow? Anthropic's $63B Broadcom Chip Debt Deal",
-      "source_name": "The Wall Street Journal (The Journal)",
-      "source_url": "https://www.wsj.com/",
-      "credibility_tier": "Tier 1 — Verified Primary / Institutional",
-      "credibility_badge": "✅ VERIFIED",
-      "include_in_base_forecast": true,
-      "sentiment_score": -0.68,
-      "affected_company_ids": [
-        "C010",
-        "C011",
-        "C008",
-        "C016"
-      ],
-      "analytical_takeaway": "Broadcom structured a $63B SPV chip-financing package ($40B banks + $23B incl. Blackstone) with Broadcom guarantees and parallel lending revealed in Anthropic's S-1, exposing Broadcom's IG balance sheet to Anthropic default risk."
-    },
-    {
-      "published_date": "2026-10-29",
-      "fetched_at_almaty": "2026-11-21T10:00:00+05:00",
-      "title": "AI Capex Funding: Data Center - Hyperscaler Bond Matrix 3.0",
-      "source_name": "J.P. Morgan North America Credit Research",
-      "source_url": "https://www.jpmorganmarkets.com/",
-      "credibility_tier": "Tier 1 — Verified Primary / Institutional",
-      "credibility_badge": "✅ VERIFIED",
-      "include_in_base_forecast": true,
-      "sentiment_score": -0.52,
-      "affected_company_ids": [
-        "C002",
-        "C003",
-        "C005",
-        "C007",
-        "C008",
-        "C009",
-        "C013",
-        "C014",
-        "C015"
-      ],
-      "analytical_takeaway": "HY HPC index widened +244 bps in a month to 503 bps (peak 544 bps); public debt universe stalled at $629B as >$100B shifted to private GPU deals and equity issuance."
-    },
-    {
-      "published_date": "2026-10-23",
-      "fetched_at_almaty": "2026-11-24T20:30:08.130084+05:00",
-      "title": "AI Debt Nears $500 Billion in 2026: What It Means for Nvidia, Oracle, CoreWeave and AI Stocks - I/O Fund",
-      "source_name": "I/O Fund",
-      "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQMUZSbS1OQ2tyTVVZenp3YXIyTEFjWDlTeWQ5Z1BaUWlXQS1lSDQzdEZSQmlValo5LXpPX0VNcGRUbC1kMWVsRzVmT1k5MTJHOWFFZ2dBRTI5RTFhemdGRFRYeG1oR0JUNldNZjFzS09hZmNHOWE5aFBwZ3o5RWdycDZPSkFFUQ?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C001",
-        "C003",
-        "C005"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-10-13",
-      "fetched_at_almaty": "2026-11-21T10:00:00+05:00",
-      "title": "The New Circular AI Finance Trend Is Global and Spooky",
-      "source_name": "Bloomberg News",
-      "source_url": "https://www.bloomberg.com/",
-      "credibility_tier": "Tier 1 — Verified Primary / Institutional",
-      "credibility_badge": "✅ VERIFIED",
-      "include_in_base_forecast": true,
-      "sentiment_score": -0.5,
-      "affected_company_ids": [
-        "C001",
-        "C007",
-        "C008",
-        "C011"
-      ],
-      "analytical_takeaway": "Asian chip-export surpluses ('technostates' South Korea & Taiwan) are recycling into risky US AI equities rather than Treasuries; IMF stress test warns an AI crash could imperil global banks."
-    },
-    {
-      "published_date": "2026-10-06",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "Here's Why I'm Buying Broadcom Even As Concerns About Circular Financing With Anthropic Mount - 24/7 Wall St.",
-      "source_name": "24/7 Wall St.",
-      "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQb21ER1g0QzRYcFh1bkdUYlc5cXVjc1VZTi1qWGFRQ3prSUdxeUlQTW94REY4ZXRmajJBdTVGcExlejJaRUdQdUw0OVpZS0RZX2FJaEFjRXF6TGhrcXFfanpOdjBkaE9odWdGY1czbXhrYmpCTlF6T3N0ZEhSeVh1dHBDMkFweE54Y1lvRnFhMG54YUF2YlZaQ21neWh2UW80Y09XYVhqdVE0WEtqTkUyZDlUU1ZqZTRzZjN2U3c3bXZvZHpkWlFIcVk3dXJaMGxf?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C010",
-        "C011"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-10-06",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "Here’s Why I’m Buying Broadcom Even As Concerns About Circular Financing With Anthropic Mount - Yahoo Finance",
-      "source_name": "Yahoo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQejBTa1lJR0RNWUhsaGtGeEw4aTN3Z1V4ZVRPR25rN0RfTUd4N2RZdUUzRlNUa0VVRV9Gd3l3NGNHMkY3UGZMazdEWXcyYW51cHZvQ0pYeEt4S3FULUJMT1czQXdRUHMwdW1kZEszVnNQX1F1N19vbXh5ZWdsTGNzT1pWNEtlVlcybFF5TzJ1RmFHM0pKU0E?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C010",
-        "C011"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-10-02",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "Broadcom lines up $60 billion as suppliers finance the frontier labs’ compute - R&D World",
-      "source_name": "R&D World",
-      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaGhlRVhVUFp5VVlyaWFsVjFfNFBfOTBfMDZLZlljcVN0a20yTUZqd2oxMzBkemhUWXVORGxkM0RZUHBLSUR2R0dzTzZpTVVLbEhKdXJaV005YW9yWGZXUXE1a1g2R2hvMHlBM09QRGFCTktOUklWd0tTdngtSHBHMTdUVFhCRzBUQS1NbENQaW1DakItTEhYaHdwQ1lEdjRhMzNuNFEwSXJoUQ?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C011"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-10-01",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "Broadcom to lend Anthropic up to $42 billion to lease chips, in latest circular investing deal - Yahoo Finance",
-      "source_name": "Yahoo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNQlJmeEJQTjhxdTVYWnlpcmw5VDFMREN0N19PN3pYY1BkTjMzZnI3cmticEpGWjVDZmo2V3dwNTRTLWxaUHk4V1lsWXBZVGlhcFplM2pMYUNwU0RXR0c1WVFZMTk2TE4xUUFPS0ZzYVJKOS1MTnhDVEFYZ0NGMnc2RlM3cUdMOVU3eG9URVRvOEJ2TEd4QkNkMnd1UHFKZFBldldWcFBoZGY3aVkzZjl2R1p5M3d4YnB4WFJUMDY0cVZqNGR6cDVFQ2RoZzBmeE1rN0hYOTRBSl8xajBiQlpEYUItRnVlVEk?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C010",
-        "C011"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-08-04",
-      "fetched_at_almaty": "2026-11-23T20:40:19.804392+05:00",
-      "title": "Google Orchestrates $200 Billion AI Chip Financing Network in Landmark Infrastructure Deal - BigGo Finance",
-      "source_name": "BigGo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBzZjhZWjBoSEw0bTlEYjIyYnpkam9rc2NxVUQtcFJFNEVmNWVQUzRJalFneENlbGtJUjA4UC05SW1KUW02cXZWa0QySEtEUHFfdkhpZVcxQTY0dU9nN1BTbmRZczctOEVhRUIwZEJ6QTRxcGwwZmc?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C008"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-07-06",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "Nvidia GPU Debt Backstop Unleashes the AI Project Trinity: Capital, Offtake and Datacenters - SemiAnalysis",
-      "source_name": "SemiAnalysis",
-      "source_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBRMzZBLVVubkluVkNDXzRtX0Z3U0hDVnFiek9YUTFKeUdpVVAzVHQwRXlRS0lGM2wtNGJka3ZiQ3BsNkQzdllNSGx5dGctZWFiZF9RYzI4SkpUYU5mcTFIWWYwdGJ6T2hEbkZNbWJYTWJLQW10ZDQxN2p2alI?oc=5",
-      "credibility_tier": "Tier 2 — Trade / Financial Press",
-      "credibility_badge": "ℹ️ TRADE PRESS",
-      "include_in_base_forecast": true,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C001"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
     }
   ]
 }
