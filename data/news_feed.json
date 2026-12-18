@@ -1,7 +1,55 @@
 {
-  "last_run_almaty": "2026-12-17 16:26 +05 (Asia/Almaty)",
+  "last_run_almaty": "2026-12-18 15:56 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
+    {
+      "published_date": "2026-12-18",
+      "fetched_at_almaty": "2026-12-18T15:56:08.618331+05:00",
+      "title": "Is Anthropic buying $17 billion of Nvidia chips? Not yet. How the reported loan would work - Nacionale",
+      "source_name": "Nacionale",
+      "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONnl2YTJaWnhoMnBoenVVOWlTbVVfZzFNdnpuOWlobHpGU1JCdkNDeVd0Y2piUUlVWmRHU2xOYVRoYmVVRGZHT2stZHptQVFxQnhYV08wdENqLVpJSjFjZFlndmpYWTRjNS1RWm40TTRKS2JYMWozakdEX1M5OUp0SzFQaFM0bHBpUU0xNC1FYmM0TXVSQjM5aHRIUWRIcy1Y?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-18",
+      "fetched_at_almaty": "2026-12-18T15:56:08.618331+05:00",
+      "title": "Is the Anthropic-Nvidia chip loan circular financing? What the term means and why investors care - Nacionale",
+      "source_name": "Nacionale",
+      "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQQnVMUWlRMGJmTFBseExmSEppNi1fM0FRUUx5bG5fcmh1TVNLcko5WTNiUnZNTjBSVk9VRDU1RnBOd1JpUENlN2FmODUwWTJfSFdPSEwya1FyVTNOM1RZNG1vRUc3R3pmM1J4dUNpREJTQi1lLXhiMkxjTEtNeW11SzAzNFN4NkpSRm1PN3djQWRaSGFYQ2lPc2ZuUEVuZVpkbkVES2VqdFduSG1EUmVqMA?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-17",
+      "fetched_at_almaty": "2026-12-18T15:56:08.618331+05:00",
+      "title": "Oracle Completes OpenAI’s Abilene Stargate Data Center Campus Ahead of Schedule - eWeek",
+      "source_name": "eWeek",
+      "source_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5XQzBGd3hBRW9MbTY4Y2djbmhZejd2X3pnM2RWMDFFUkVIVEF4NExzcGlmMXQ0ejZEYU9OeWM4bmxKQ2Ywc0VHUGZfVzdXMFQzMS1GSGVMeUJLNWIxQnZ1YzZpQXpONHR3SVJHTXp2NzJmbmc?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C006"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
     {
       "published_date": "2026-12-17",
       "fetched_at_almaty": "2026-12-17T16:26:17.083672+05:00",
@@ -78,6 +126,22 @@
       "affected_company_ids": [
         "C001",
         "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-16",
+      "fetched_at_almaty": "2026-12-18T15:56:08.618331+05:00",
+      "title": "Nvidia Backs $15.7 Billion Oracle Equipment Financing as Oracle Borrows at Low Rate to Buy Chips - BigGo Finance",
+      "source_name": "BigGo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1icXNNY2pFdnBoclV5cTMyVWRyTF9RWUtmWllrbEsyamtfZ19yWWlRQXpVTzFndnJjTE5GMW1MY2l5QkI0bFdpTHh3OFVtSE9UdmRRSEdmRkFFVUttMGpkQzhTc1U3S3RuTUdlSGowTzd3ZjNLZUE?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C003"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
@@ -871,81 +935,6 @@
         "C005"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-11-06",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "The AI ‘credit card’ is getting costlier as CoreWeave bond yield tops 16% - CNBC",
-      "source_name": "CNBC",
-      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZmJ2R19jOTVNbkRoM3U5RWlNUXVuZzdFaWFwR1FEUFBsaTlxZmF4dkdFYjZ1aV9UNzJ3WE54MTFlNnpiR0pXbUZ6ZnYtVG1UdmVSUVNEd1dpbU9zVHdqVlBtOWdZN0pTUjhXdEpya1ZyY2FvTkd6VWZlczhEWVM4R2VONkRGWTdfNmVzV0otYTNIMUVCRXdxemk4QmNjVjjSAaQBQVVfeXFMTjR1MnllbFk3RW1NZ0N4b3ZZR09VV0lrTmpuOTdKclVwMlpsbThLXzRPQy1EUHdBX1NZclJrQ25IWmI5V2RUbDg3SHozeUJmbUZXSXdSWnVlbTZZeGNmemNnY3BsZWJ5c1U0bE00MTJ1U292Qnp1Z1M5S1RjUEpWNDFEZnpNMzN2RG9EMXVOeGRYNk0wa0JmVl9Od2dxUjhkcmF0ZGE?oc=5",
-      "credibility_tier": "Tier 2 — Trade / Financial Press",
-      "credibility_badge": "ℹ️ TRADE PRESS",
-      "include_in_base_forecast": true,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C005"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
-    },
-    {
-      "published_date": "2026-11-05",
-      "fetched_at_almaty": "2026-11-21T10:00:00+05:00",
-      "title": "How the Data Center Backlash Could Play Into the Hands of Big Tech",
-      "source_name": "The Wall Street Journal",
-      "source_url": "https://www.wsj.com/tech/ai/how-the-data-center-backlash-could-play-into-the-hands-of-big-tech-a37dfb29",
-      "credibility_tier": "Tier 1 — Verified Primary / Institutional",
-      "credibility_badge": "✅ VERIFIED",
-      "include_in_base_forecast": true,
-      "sentiment_score": 0.25,
-      "affected_company_ids": [
-        "C002",
-        "C007",
-        "C001",
-        "C011",
-        "C005"
-      ],
-      "analytical_takeaway": "Post-midterm slowdown in new data-center builds creates scarcity value for existing capacity. Positive for Amazon and Microsoft (+6% post-election) and chipmaker bonds; negative for chipmaker equities and Texas-heavy pipelines."
-    },
-    {
-      "published_date": "2026-11-04",
-      "fetched_at_almaty": "2026-11-21T10:00:00+05:00",
-      "title": "Early Thoughts On Blue Wave Implications On DC & Power Funding",
-      "source_name": "J.P. Morgan North America Credit Research",
-      "source_url": "https://www.jpmorganmarkets.com/",
-      "credibility_tier": "Tier 1 — Verified Primary / Institutional",
-      "credibility_badge": "✅ VERIFIED",
-      "include_in_base_forecast": true,
-      "sentiment_score": -0.62,
-      "affected_company_ids": [
-        "C005",
-        "C014",
-        "C015",
-        "C012",
-        "C001",
-        "C009"
-      ],
-      "analytical_takeaway": "Democratic governor wins in TX, GA, NM, NV, OH and 42/45 local anti-DC ballot measures threaten 2028+ energizations. ~27% of HY project-finance MW and ~78% of public HY DC builder pipelines (incl. Galaxy) sit in Texas."
-    },
-    {
-      "published_date": "2026-11-01",
-      "fetched_at_almaty": "2026-11-21T10:00:00+05:00",
-      "title": "The Tangled Web of AI Bets Is Reason to Fear Tech Stocks",
-      "source_name": "The Wall Street Journal",
-      "source_url": "https://www.wsj.com/tech/the-tangled-web-of-ai-bets-is-reason-to-fear-tech-stocks-905bde86",
-      "credibility_tier": "Tier 1 — Verified Primary / Institutional",
-      "credibility_badge": "✅ VERIFIED",
-      "include_in_base_forecast": true,
-      "sentiment_score": -0.58,
-      "affected_company_ids": [
-        "C001",
-        "C004",
-        "C011",
-        "C009",
-        "C005",
-        "C012",
-        "C006"
-      ],
-      "analytical_takeaway": "NVIDIA, AMD, and Broadcom acted as $5B cornerstone investors in Meta's $25B stock sale (inverted vendor financing). CoreWeave 2031 9% bonds trade >1,000 bps over Treasuries; NVIDIA carries a $105B Ohio campus backstop for OpenAI/SB Energy."
     }
   ]
 }
