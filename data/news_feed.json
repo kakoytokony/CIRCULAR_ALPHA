@@ -1,5 +1,5 @@
 {
-  "last_run_almaty": "2026-12-18 15:56 +05 (Asia/Almaty)",
+  "last_run_almaty": "2026-12-19 15:27 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
     {
@@ -24,6 +24,22 @@
       "title": "Is the Anthropic-Nvidia chip loan circular financing? What the term means and why investors care - Nacionale",
       "source_name": "Nacionale",
       "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQQnVMUWlRMGJmTFBseExmSEppNi1fM0FRUUx5bG5fcmh1TVNLcko5WTNiUnZNTjBSVk9VRDU1RnBOd1JpUENlN2FmODUwWTJfSFdPSEwya1FyVTNOM1RZNG1vRUc3R3pmM1J4dUNpREJTQi1lLXhiMkxjTEtNeW11SzAzNFN4NkpSRm1PN3djQWRaSGFYQ2lPc2ZuUEVuZVpkbkVES2VqdFduSG1EUmVqMA?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-17",
+      "fetched_at_almaty": "2026-12-19T15:27:41.416947+05:00",
+      "title": "Anthropic seeks US$17 billion in talks for Nvidia chip financing deal - China Labour Bulletin",
+      "source_name": "China Labour Bulletin",
+      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWmJ6SWQxQS1wVEhSUjZDeXdxc3MwTk04RnVHUm0zUEJQVW5WaDZzNEtNUG9QSkFNVURZSE9mR0QzSEZhU3RHZl93ay00SnRaVnFiRktKZjlGdU05WFpaVnV6eFpGTTFtQjc1VDVzNkNHMEZCa0d5X0FKTFkwa0x2UXB5aUstYl9tTWprcUNTdjlSWDdmZlR4NU1fUTZOV1JqcDUtT3NKa0Jfc3I3NFVCMWx2MA?oc=5",
       "credibility_tier": "Tier 3 — Unverified / Rumor",
       "credibility_badge": "⚠️ UNVERIFIED SOURCE",
       "include_in_base_forecast": false,
@@ -126,6 +142,21 @@
       "affected_company_ids": [
         "C001",
         "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-16",
+      "fetched_at_almaty": "2026-12-19T15:27:41.416947+05:00",
+      "title": "Oracle AI cloud backlog falls $26 billion following US chip export rules - ET Datacenters",
+      "source_name": "ET Datacenters",
+      "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPOGVqcWdfd0RBQXZUaDJJZ3VUVHQ2R1RrSEJGWXJsMXl2VjRfM2F0X1V6UjVYdTJxZV9yQU1xZXdCMFIyRm5iWU9HU0NVUU9hTkVlQUpSTzdQRE9ELVNCWHFWNUpyN1FLVVpBVG04ZHhLUHFGQVFvMnphN1JEakZuNy0xY2JSTmV4clBxYXU4VDhTcDlua0RpSEdBN3YtV1VBREZKR1ZobXRqdExqdzE1MFNVN21ISDBYQ3hXaHphN0NUaGQza3l6UU1INGJKRFdmX1JMUm1zQjZ5Z3MyUEY2dWFsZmprdUdxVDY5cktzNG05Uk3SAfgBQVVfeXFMUExNMmJ0Vm5rRGp3RDNWdnI3eUFQa3hrekRKUUY5ZUZNYWdxeDJIWDU2anpHVTRWQlRnalhYMUF0T2lxeFdFanBCNFpiRTJ4TEJQSkpZbUtEdXRSWmx2aVhWMGd2Rk92dTAyNmVTTkdCR0loQ2ozMy12eUpuNmZvT0t1Tm1rZXRSSjgtY3FUaVlMdEg5OWd2b01DRHRtdi16WWhoWWJibHlHd3ZSRXB5ZkV6YnFpRmJvSGU1b0RaSTl3UzdZNE9xdVRmNUxLVVpQcjJCNTdqLUM4dk9ZRXhEMWkyWlJBUTd0SWNkYlV1YUZ0ZVBjMjZnb1Q?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
@@ -270,6 +301,22 @@
         "C003"
       ],
       "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment -0.70. Included in news-adjusted contagion stress layer."
+    },
+    {
+      "published_date": "2026-12-15",
+      "fetched_at_almaty": "2026-12-19T15:27:41.416947+05:00",
+      "title": "Oracle Earnings Call: OpenAI Supercomputer Data Center Delivered Ahead of Schedule, Cash Flow Expected to Turn Positive in the Second Half of Fiscal Year 2028 - 富途牛牛",
+      "source_name": "富途牛牛",
+      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVHVHeGZITG9IdHQzUGpzUHFGdjRfSFRxMzJkN1o3YnlTbHl2QUUwUWNSbnVYMlUxYzQxb254VjFvd0NKVlZrM0MxX0Qxck5VUHUxNDZyWkJCUDFTdUtsblJkSnZkRGw1Q0xKaEUwYWpBRmN2Q0Ryd3RCRFBsZHhwOGNiWDZxTTByc3BEU1RUYm5kc25HdjRwOHlZdkwwZ1Jxel9raEVDXzBwcHlEU2s5ZVlNVk15Zw?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C006"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
     {
       "published_date": "2026-12-15",
@@ -886,52 +933,6 @@
       "include_in_base_forecast": false,
       "sentiment_score": 0.0,
       "affected_company_ids": [
-        "C005"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-11-08",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "CoreWeave Bond Yield Tops 16%, Sounding Alarm on AI Data Center Debt Risk - BigGo Finance",
-      "source_name": "BigGo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBrcWVqUHlFVjlSUUpRaGMzRFpfUVpDaW1WeFZ4NXRlWmlIellwb1VUV1dWSzBlcDVpYVpFTzR0Tkhna0hWR2VDWExmdndBRFhJMi1Jd2RLMEJYQkxOUEtjcnhnX0ltTS1JNmljNFcxXy1kZ0czN1E?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": -0.25,
-      "affected_company_ids": [
-        "C005"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.25. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-11-07",
-      "fetched_at_almaty": "2026-11-25T20:17:23.310015+05:00",
-      "title": "CoreWeave CEO Writes to Texas Governor-Elect, Offers to Work With Her on Data Center Moratorium Pledge - BigGo Finance",
-      "source_name": "BigGo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBrU1c5TW11cGVmX1VScUN2TVZTMzhITm5jX2x6QTlyUWxUSTBpQWRUcF9xTWNjZDZrajZjREVNRVlsazMyQnRyaFJQVWhIVFA1bFo0ME1QcllTeUROTGdMNlhqemY2U3ZUMVRwLUhjbW42cmFleUE?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": -0.6,
-      "affected_company_ids": [
-        "C005"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.60. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-11-07",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "CoreWeave's 2032 bond yields more than 16% as the cost of AI debt climbs from neoclouds to Nvidia - MLQ.ai",
-      "source_name": "MLQ.ai",
-      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNb2l1NGpIajBzeDdqSkViR3dhWnpGblh1UDh2c2M4MWtjVTVreVJOb0k1b2Q5RkZhSlgzOExldVF0MkF5QW8zNHV3WGZ0V2F3WTlaeXBpYzlrREJJVkxkRHcxaUEwcmhJTFN0MWJkbDY4VWpMX0FzZ05MOUJ3V0xVclB1UDRRQl9zTWNQbHlDM2VUY3k0Ymd5cHRHSEh0MGt5akxLZkJQQ01qaDdaSG1ydGd2cFJOcHc?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C001",
         "C005"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
