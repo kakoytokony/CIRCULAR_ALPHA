@@ -1,7 +1,26 @@
 {
-  "last_run_almaty": "2026-12-19 15:27 +05 (Asia/Almaty)",
+  "last_run_almaty": "2026-12-20 15:34 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
+    {
+      "published_date": "2026-12-19",
+      "fetched_at_almaty": "2026-12-20T15:34:44.667646+05:00",
+      "title": "CoreWeave’s founders turned a “hobby,” as one put it, into an empire of data centers that feed Microsoft, OpenAI, Nvidia and others. The company, which is now teetering atop a mountain of debt, is at the center of the conversation about how and whether the A.I. bubble will burst. - Facebook",
+      "source_name": "Facebook",
+      "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOQTB3VWtiS3dMcHFrNFRXclNSNkF5UWRLWlhjSWZCOXNNRVFuRDBCeTRDZ0x0VENZaTc5YTBkUDFFQ190TFVkYVJPQkhvc1dCb0Y5NjBPTzFLRWpGdlNGSzZEMnNScm5XY0dnT0dxTE81XzNPYmRPNnBDbEFyTHdFS19PT0NodzNxUENLRm5oOXlZZVdybDlLQmhqeTU3ZFBIUzcxai1XcDkxSld4dTB4WS1UazFvWnN2cGoyVWFKMTVZbUpFR2tYdjVpNkRWRXg3MEM4UQ?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": -0.5,
+      "affected_company_ids": [
+        "C001",
+        "C002",
+        "C005",
+        "C006",
+        "C009"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.50. Excluded from base shock model due to unverified/rumor source."
+    },
     {
       "published_date": "2026-12-18",
       "fetched_at_almaty": "2026-12-18T15:56:08.618331+05:00",
@@ -301,6 +320,21 @@
         "C003"
       ],
       "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment -0.70. Included in news-adjusted contagion stress layer."
+    },
+    {
+      "published_date": "2026-12-15",
+      "fetched_at_almaty": "2026-12-20T15:34:44.667646+05:00",
+      "title": "CoreWeave Is Back to Its IPO Value With $39 Billion More Debt - Business Model Analyst",
+      "source_name": "Business Model Analyst",
+      "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1oMkUxTE9yX083T3FhMDRZa2o3R1V1LWR5alk2VUIxLTdCczQ4U1dqOWcxSThoUzV1dG9KVmZQVjgwWkQ2cGFVVHNtbGhicWFnWnE0Y01qREtYTExtMkpwel94cWV6X0tGci1fdTl5ck5lRmF5bnJvalk3NA?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C005"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
     {
       "published_date": "2026-12-15",
@@ -903,39 +937,6 @@
         "C005"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.40. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-11-10",
-      "fetched_at_almaty": "2026-11-24T20:30:08.130084+05:00",
-      "title": "Google, Nvidia and Microsoft Are Among 7 Tech Giants Putting $26 Billion Into Anthropic’s IPO - 24/7 Wall St.",
-      "source_name": "24/7 Wall St.",
-      "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOMEtJeF9nel9IRUpWQ29OSF9YZ1NiTzFiLXZXWGxiMTRFd0R1UkRzQVE5NGRrVmFVY192T095WVZpOVN0V256cGN4RnljRDdvQlNhbi14NGtHNmVrWU9hVHFqZFBIdWRyYWwzVTRRMmMwWkRVMHBxeWE4TXVuVFlnMU5DUEpVV2h0eW41LXpvNlhWaEo4SlFGbDFJWHJWSlRHOURTb1JEa0JPQjZtTERLSTJaZEh2UlZTTms1aVFWWC1hRWFTazdldUpCemJ1eHc?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C001",
-        "C002",
-        "C008",
-        "C010"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-11-09",
-      "fetched_at_almaty": "2026-11-29T18:57:04.411564+05:00",
-      "title": "From CoreWeave's 16% bonds to SpaceX's $40 billion chip lease, lenders are pulling back from AI debt - MLQ.ai",
-      "source_name": "MLQ.ai",
-      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOdk0xRzh5Tm0wdVdXQUNPa1VKOVpGZFFKbWhqOEtxRU1TUDlXR2xXeXF0aUx6YjR1X0gxUThnb2d0bmlVNkxMZHlaQVpOSGliMVRwU3hUeWZNbnlPZVVJdndoWGltQlJkV2ZBTjRNX3JqRm9DZlNrUm1zLXRDZk5JNU9mdm44T1dvNU1ZMUEtZkNwRWZQb0NMWFRUTTZQbEJhcEhDSjVtTTZhTElVdnBaMVJxQzliek0?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C005"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     }
   ]
 }
