@@ -1,7 +1,57 @@
 {
-  "last_run_almaty": "2026-12-20 15:34 +05 (Asia/Almaty)",
+  "last_run_almaty": "2026-12-22 17:24 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
+    {
+      "published_date": "2026-12-22",
+      "fetched_at_almaty": "2026-12-22T17:24:07.937998+05:00",
+      "title": "Nvidia, OpenAI and other tech giants hire energy traders to power expanding AI data centres - ETHRWorld",
+      "source_name": "ETHRWorld",
+      "source_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNTk5FWTdrNUNFNUNYWDRzYXZSTkR2a0pfUlkxblg2UUdIRXNBc0hMbjlJTmdJR3ZRRDNlN2pkbm9nbWVGcVZhTFY3SFBpeWdKdXhfTW1ES2hmeWt0OU9WUVptbUhtUHl5LWl3NFBVMGZjNDExdWxzcVgwMUw0a0ZkbnFwSnZsSmV1eHlVZ1A1djlab1F6Rmo0Y051THk3REFCNjFxMVRYRkFoSUREbF83VVpyVlVxcjU5T0Fvcng1TFBNUzlNbHZORERfOFlVZDVUeVkwNi1SZmxFZWFIX1hJbVo5c1ZfdFNySlHSAe8BQVVfeXFMUE95SFI5UUhGTUFfWU1MMVZOZVlNTUFJQVlpY1MzVGg1bVdKYkE3YmM3eDQ5UlQ1eUlUMnJBQlJzZU80VHFvRGswN0hjMUM5azBteVRyU3Nmdk9FYWxBeFdwNlk3bjJRMFdmRUNnMnJVOFg0ei1sWnFlMFlENEFFVWNaQ3M1TzVUSEhpcXNJc2hnNjFCbURJU3ZHWjlDaXJJYlNkZlZBLTVFdXNNTkJhWGlDSEd4T1lZQVdMRUw0eklLVzVMXzNhLUJ4MjBOUE90WEtLOGs5azA4ank0NkhNLWNtelNlRjlXOFFubHR3NE0?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C006"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-21",
+      "fetched_at_almaty": "2026-12-22T17:24:07.937998+05:00",
+      "title": "Scott Galloway Says Data Center Crackdown Could Favor Microsoft, Meta Over OpenAI, Anthropic - Yahoo Finance",
+      "source_name": "Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPNGdUQk9ZZW9zZHhIMGp6SlB0YWE0d0s3bWF2YkdkT2xtOEY5eE0xQ3VGYUtaSDFoUDYtZGdjVDVTM0VKRGVCR3dfeE5kX3ZmbkUxY1hGa0R4cEkzN29kZi1jUHE5WTdSVDR5Mm9tNWN2VVFBZEVOS09qNVI5Q3E3bUt2QlRqTnNYSjJBVUI5eUJpQ3hqd0cyaWtnTQ?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C002",
+        "C006",
+        "C009",
+        "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-21",
+      "fetched_at_almaty": "2026-12-22T17:24:07.937998+05:00",
+      "title": "Nvidia, Anthropic and Six Hyperscalers Bid Up Energy Traders and Grid Engineers as AI Power Crunch Hits Hiring - AI Weekly",
+      "source_name": "AI Weekly",
+      "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVzRmVU9MV3FkdU40TEVOYTVwU3cybjRlUlRYLXQ2RFVsTTdwT3pIRDJBZl9iVU5vMnlLN3JscGtHTmRUc1Q5WFdpZUdyOEl4TU1lVjVJTi1yWVFqY0JhLW9FWjNnU3VhZG1NbWdndVNDSFhxLWgtNVRmVGo3RTJXb2FKdUFQbEZCcWZrVWdFQWh5VjdmRVlWVzJEamZfOThPUmM1eVlTSGo?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
     {
       "published_date": "2026-12-19",
       "fetched_at_almaty": "2026-12-20T15:34:44.667646+05:00",
@@ -43,6 +93,38 @@
       "title": "Is the Anthropic-Nvidia chip loan circular financing? What the term means and why investors care - Nacionale",
       "source_name": "Nacionale",
       "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQQnVMUWlRMGJmTFBseExmSEppNi1fM0FRUUx5bG5fcmh1TVNLcko5WTNiUnZNTjBSVk9VRDU1RnBOd1JpUENlN2FmODUwWTJfSFdPSEwya1FyVTNOM1RZNG1vRUc3R3pmM1J4dUNpREJTQi1lLXhiMkxjTEtNeW11SzAzNFN4NkpSRm1PN3djQWRaSGFYQ2lPc2ZuUEVuZVpkbkVES2VqdFduSG1EUmVqMA?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-17",
+      "fetched_at_almaty": "2026-12-22T17:24:07.937998+05:00",
+      "title": "Anthropic in Talks to Raise $17 Billion for Nvidia AI Chip Purchases, Bloomberg Reports - Yahoo Finance",
+      "source_name": "Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPWDRKSjZrLXVUc3VHQThkOVlVem50OXJHLXAxU0N0RUJ4YWxoTjAtZTZaQXIxVEpxSGNOQTlYUUxPU1o5TWZNcVRFck9XTmJCT18wLVZXOWNxdmNNTFhQNWZId1paOGJ4cGxiZ2w0WjM5MnBZWl9ON2pKZ2FoNUpxaTJpSFpCVjMwVFZlbExhZm5PZ3czaVlFWkRiTV8?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-17",
+      "fetched_at_almaty": "2026-12-22T17:24:07.937998+05:00",
+      "title": "Anthropic in talks for US$17 billion financing to buy Nvidia chips, source says - The Standard (HK)",
+      "source_name": "The Standard (HK)",
+      "source_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQT1lGV0FNb2hfVHBiTUE1czVkcDZaV0d3YWRaSXp3SDhwckFma1RhN0Qyc0FFTVdrVVZXNDcwb0tvVkIxa0FpZmJVN2g2YmlrV1NnTG1pRWc4TURxYjRuTWV4X2lGSVhuQV9JY1R2YU5QOGJPdS1XZGtieFZENDY2VFBHeFVuTFA0c0Q2LUZvSEphV01IMEEyUlFkWFFDSGJzNkU5Y3RSRUxNaHdFNFdsdTVjV3VSSnZfY19kZ2hwVFR3dFJyVmpmWFNXTQ?oc=5",
       "credibility_tier": "Tier 3 — Unverified / Rumor",
       "credibility_badge": "⚠️ UNVERIFIED SOURCE",
       "include_in_base_forecast": false,
@@ -163,6 +245,22 @@
         "C010"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-16",
+      "fetched_at_almaty": "2026-12-22T17:24:07.937998+05:00",
+      "title": "Anthropic in talks for $17 billion financing to buy Nvidia chips, source says - Reuters",
+      "source_name": "Reuters",
+      "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPY1VaeFg4RjUwaDBiQ3I1TTl2VGFXNzh0enBhbk03Vm1EUEFIcXkxazE5aG5xNnN2VmkxY19mOGh6MHVJdjU1T08wckpVek1sQ3ZHb1pWUG0xdDZPYTFMMWMyNU90MldvTHZsMFJ2b2k2VTQwc3pELUh5M3VyQTh4TWE2V2FMSjQ3a2RCYjRxTVR5UzZwU1lHYkJTNnFzNGxrTUR2SDBkTXZkekJoYnJ4MjF5aDZRUmJBaklWa2FZTnRFRjJrcHg4a3NGZS1FdDJrN1E?oc=5",
+      "credibility_tier": "Tier 1 — Verified Primary / Institutional",
+      "credibility_badge": "✅ VERIFIED",
+      "include_in_base_forecast": true,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 1 — Verified Primary / Institutional). Sentiment +0.00. Included in news-adjusted contagion stress layer."
     },
     {
       "published_date": "2026-12-16",
@@ -842,101 +940,6 @@
         "C006"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-11-26",
-      "fetched_at_almaty": "2026-11-26T19:42:47.499514+05:00",
-      "title": "Nvidia's AI Ecosystem Monopoly Shows Cracks as OpenAI, Anthropic Shift to AMD and In-House Chips - BigGo Finance",
-      "source_name": "BigGo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5wN2FLWUM3akRJTnpHaXowME9TQ0pSOUw3SFo3UmRLajQwRFE3WTR3Z3hQZnNtM0FRWHZzeGdQR0ZpdUs5Rk5FX0tjeUZQTENDWUhNTG01TWE5VXd0SjBjUkJJSmxIUG15bXB2dl9QdFlYMm5Xc0E?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C001",
-        "C004",
-        "C006",
-        "C010"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-11-23",
-      "fetched_at_almaty": "2026-11-25T20:17:23.310015+05:00",
-      "title": "Amazon AECJ Fights AI Data Center Growth (Nov 2026) - explainx.ai",
-      "source_name": "explainx.ai",
-      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOVDhiOHNVTWgwOWhjRVpLNFZ4TFROMFRFVVVtV2YxOEhrRjFCOGtqcEY4cFVySU1zdGNaaElqS3R6WWJWcTlBUmNLRmxtSGNMZWdMVURIVFZmaUlfU0hQeURpMlFRb1dIb2RfakxsWWp2MGhaSERLRm42RVpwNWFVU1VOXzhYWE1fWHJUb0xrWXhtNE5PeGJB?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.25,
-      "affected_company_ids": [
-        "C007"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.25. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-11-19",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "Anthropic’s IPO puts AI’s circular financing boom to the test - TechCrunch",
-      "source_name": "TechCrunch",
-      "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPM0M3aVUzbkYxNTJXTXJxdWxKa2x1LXp5bDU5UGQ3amdCdHRxOFc2RUprbzNQa3Z5Z003NjdPcjh6NnNpN1dJbDRsemZRdzl5OTFObGNVTnQzdVdBd0tPWWlHaVd1N2p5NVlvamlRRUxVX3l2WnJEVHJraXRRQUpyLWRtSUlKdV8tUmxkYjdOSG5nZk9hTU55OUlR?oc=5",
-      "credibility_tier": "Tier 2 — Trade / Financial Press",
-      "credibility_badge": "ℹ️ TRADE PRESS",
-      "include_in_base_forecast": true,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C010"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
-    },
-    {
-      "published_date": "2026-11-18",
-      "fetched_at_almaty": "2026-11-21T10:00:00+05:00",
-      "title": "Unconfirmed rumor: anonymous post claims $250B secret GPU guarantee talks",
-      "source_name": "Unverified Social / Market Rumor Feed",
-      "source_url": "https://example.invalid/rumor-sample",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ RUMOR / UNVERIFIED",
-      "include_in_base_forecast": false,
-      "sentiment_score": -0.75,
-      "affected_company_ids": [
-        "C001",
-        "C006"
-      ],
-      "analytical_takeaway": "FLAGGED AS RUMOR: Unconfirmed secondary speculation without SEC filing or official confirmation. Automatically excluded from base quantitative contagion shock unless user manually overrides."
-    },
-    {
-      "published_date": "2026-11-11",
-      "fetched_at_almaty": "2026-11-27T19:40:14.795824+05:00",
-      "title": "Applied Digital Rallies 8% as CoreWeave's Results Revive the AI Data Center Trade; Cipher Digital Jumps 10%, IREN Surges 9% - 24/7 Wall St.",
-      "source_name": "24/7 Wall St.",
-      "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPR2RiS2FlNERtWDZyalN0YW1Fa0phY3YxbFpBcURrZUdTQ2RuTVExNHJNZ2ZQWW1aakVRUTlRaFNLY3ZFTW92bEd1aTNESUlNaHVEX0c1b0NFZnQ5QUQ3d1JEd29rSWR4NzJmOVh6c2pQSGxWYlBlWGtISHEydHNqVEtrQ2N5R1gwcjR6aGdiMHctbl9COWlnQ3B6MFY5N2hGYXJSRXg5Ylhrb1V6dHFTeFBFZ0hqemJVWkRNdnBBYVpHd193ZkNkVzlYelNYQlFoVGxHUTlkc2Vtb2hMTjlLWWRKSVdrSGxIZ2FQZ0hvTnBaTHM?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C005",
-        "C014"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-11-11",
-      "fetched_at_almaty": "2026-11-21T13:48:24.163666+05:00",
-      "title": "Morgan Stanley Sees a Buying Window in Top-Tier AI Debt as CoreWeave Fears Ease - BigGo Finance",
-      "source_name": "BigGo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE56Y0xhallRVmhIRTZ0Z3dQVGNIWTZfQmZoVDVmNGtxVGlGa1ZDakQ2X3BNVWpFVkFqR3FHWXR3QTY1M3lkQVp1cmo0VEYtSmxXanBLU0ZETFcxaDdVUXh1aDhxRnAyaVlmcUhPOHVoWm1ZaWg5bVE?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": -0.4,
-      "affected_company_ids": [
-        "C005"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.40. Excluded from base shock model due to unverified/rumor source."
     }
   ]
 }
