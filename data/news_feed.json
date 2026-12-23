@@ -1,5 +1,5 @@
 {
-  "last_run_almaty": "2026-12-22 17:24 +05 (Asia/Almaty)",
+  "last_run_almaty": "2026-12-23 16:58 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
     {
@@ -53,6 +53,21 @@
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
     {
+      "published_date": "2026-12-20",
+      "fetched_at_almaty": "2026-12-23T16:58:51.494972+05:00",
+      "title": "AWS Confirms Permanent Data Loss at Middle East Data Centers Six Months After Drone Attacks - BigGo Finance",
+      "source_name": "BigGo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE01Y1VwMEh5QVJiUE1Fb01HR3BTZ3FEVFZDVDc1YmczdlprT19sT1BpZ2FWY0l1Qjd0aTNseG5qUDdXQWU5LTZiSVprUGhqQWE1RkVyeGRqalJWbklmR2YxQXpLeUVFaVgxd0pJZ1MwU19Qd2tXaVE?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": -0.45,
+      "affected_company_ids": [
+        "C007"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.45. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
       "published_date": "2026-12-19",
       "fetched_at_almaty": "2026-12-20T15:34:44.667646+05:00",
       "title": "CoreWeave’s founders turned a “hobby,” as one put it, into an empire of data centers that feed Microsoft, OpenAI, Nvidia and others. The company, which is now teetering atop a mountain of debt, is at the center of the conversation about how and whether the A.I. bubble will burst. - Facebook",
@@ -93,6 +108,22 @@
       "title": "Is the Anthropic-Nvidia chip loan circular financing? What the term means and why investors care - Nacionale",
       "source_name": "Nacionale",
       "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQQnVMUWlRMGJmTFBseExmSEppNi1fM0FRUUx5bG5fcmh1TVNLcko5WTNiUnZNTjBSVk9VRDU1RnBOd1JpUENlN2FmODUwWTJfSFdPSEwya1FyVTNOM1RZNG1vRUc3R3pmM1J4dUNpREJTQi1lLXhiMkxjTEtNeW11SzAzNFN4NkpSRm1PN3djQWRaSGFYQ2lPc2ZuUEVuZVpkbkVES2VqdFduSG1EUmVqMA?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C010"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-17",
+      "fetched_at_almaty": "2026-12-23T16:58:51.494972+05:00",
+      "title": "Anthropic Seeks $17 Billion to Buy Nvidia Chips in First Test of Nvidia’s $500 Billion Plan - ProPakistani",
+      "source_name": "ProPakistani",
+      "source_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPOG9NY1JJMUIwLXNNUGstaWVtZElESEtsQlNPRGpzdlkzNExHWnJjaFJOZkNmMThfZ0ZId2ZmbTFlTGJYWGZTMVpQaVJRMjNuOUk2SWMya2ZCWTZGVmNjYnktU1JVMkh0Vzlwbjl6aEdlVUZtblRWYWFPYTNlREwteUVzRWR0XzBYaVItZ1AwSS10cE94WDQxaVE5aGFrV1N5MHU5bzJpN1ZUaEJQTl9qcHhOdXZPUFV5NktGT3lLYXRBUdIBxwFBVV95cUxQWWlicmRhSm1PcVpVVFUxd3hXN0k0QURwOVlRRU81M1NDaVlMLUJSNndPVGQ3VURLNDFuWEt6MHZDRXBzTkVucmZxU2dVTGxjODVCejRpRzhaajVRMzRwcmt5YUpNZnZiSUdvcldWbG1heDBLR01FQUtGMzEtcTVzdk5PR01qS25scV9xSHdfT2YyQkkxaGp2elhyUDhWYTR0Q09sRGoxWm9lLVpmYThqSDdWTmFCNjZfRTVqQUp3S21ZV2VvU3V3?oc=5",
       "credibility_tier": "Tier 3 — Unverified / Rumor",
       "credibility_badge": "⚠️ UNVERIFIED SOURCE",
       "include_in_base_forecast": false,
@@ -906,38 +937,6 @@
       "sentiment_score": 0.0,
       "affected_company_ids": [
         "C001"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-04",
-      "fetched_at_almaty": "2026-12-11T11:45:39.506028+05:00",
-      "title": "Google guarantees Anthropic rent as its data center partner raises $5B: report (ANT:NASDAQ) - Seeking Alpha",
-      "source_name": "Seeking Alpha",
-      "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPU2RIcGMwTWp0SjFNNzY5ZDlwajFadmJFY284SlBraG5qejZ6REtrYm1OSk9ZVFN2eVZLOHBKb0oza0VfakxmVjZ3QkxxdXI1ZjlTTC1yUVNXNEllV0xyT0JiaGF3VG1Rd0RXRUIyS3gxakFZemF0Wkp1QXcxU01QV1NBZTN2ZXB2QnIzMk5pVFF2SGlIRTAtS3pFbjFIbDJqczU4MUhMMEQzUTF1a2RDdHZVY3M?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C008",
-        "C010"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-04",
-      "fetched_at_almaty": "2026-12-11T11:45:39.506028+05:00",
-      "title": "Oracle, Chip Stocks Fall After OpenAI Revenue Report - The Defiant",
-      "source_name": "The Defiant",
-      "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNYVNsMVVsQWZpb0tqVVpOak9KVWxRVnYzdmZ1ZVJnTmZFV3AtNGJSZ2JJYlBfLTc1U1ZwVlAwcGtFb2tQck10ZmJGWVRCa1U2N2R5TFhHZ2Y2dnRkRnpnaGU4UjZzckR3cWI0WFFjYVRNVGhobkZ1LTVjeU1zVHNKWWF0Vzd1b3daYUxLbDZKaFZCb09q?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C003",
-        "C006"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     }
