@@ -1,7 +1,37 @@
 {
-  "last_run_almaty": "2026-12-23 16:58 +05 (Asia/Almaty)",
+  "last_run_almaty": "2026-12-24 17:06 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
+    {
+      "published_date": "2026-12-23",
+      "fetched_at_almaty": "2026-12-24T17:06:50.926129+05:00",
+      "title": "OpenAI Wants to Go Public. Its $90 Billion Compute Bill May Force Its Hand - The Information",
+      "source_name": "The Information",
+      "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWF9vaFpRZHNPTDBHWFptRDR0T0hmTDA4V0pGWExxR1lZYmxDbWVJejdvWERxRHhHM0dOeHdhWVc3M1hLV3MyVGdEcHlaaDZJOHBINmFBUFlZTXA4QVJ0RHQyaFctcHVKZVFDSTF0RVdCcmZRcGNjUjAtZXd2c0t6TVVXbEJTWmRlLUs3S1YtLTBnUGtBc2hMWWFyY3NVaWVJRU5B?oc=5",
+      "credibility_tier": "Tier 2 — Trade / Financial Press",
+      "credibility_badge": "ℹ️ TRADE PRESS",
+      "include_in_base_forecast": true,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C006"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
+    },
+    {
+      "published_date": "2026-12-23",
+      "fetched_at_almaty": "2026-12-24T17:06:50.926129+05:00",
+      "title": "Nvidia to Invest at Least $70 Billion in AI During 2026: How Big Is the Circular Financing Risk? - TradingKey",
+      "source_name": "TradingKey",
+      "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOOS1FOXBGb0d2NjlObW15M25FazlJNWc4Z1dEbkQ0NzJJZllzVVlHU0xuOW1nUTdPZHZBakJrUW5CdThNNGN1eFFBeDZacTNheXF6bDNLbjEzNzhMMW55TFhvbWFrNDFaQk12WVowcTg4TmQ2XzBXbVZUSVhsOHU4Umh1Y3U3OGxFc0E0bGNkV0VBaGpDTUZJU2IwQzZsMl9BWGhzbmp2UTQ4c2NRanNOc0czd09ZeVoxM1BwdE90Vi1kRFhzYWc?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": -0.25,
+      "affected_company_ids": [
+        "C001"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.25. Excluded from base shock model due to unverified/rumor source."
+    },
     {
       "published_date": "2026-12-22",
       "fetched_at_almaty": "2026-12-22T17:24:07.937998+05:00",
@@ -85,6 +115,21 @@
         "C009"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.50. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-18",
+      "fetched_at_almaty": "2026-12-24T17:06:50.926129+05:00",
+      "title": "Behind Nvidia's 364-Day Credit Terms: AI Giants' Push Into Custom Chips Shakes Up Computing Power Pricing Power - BigGo Finance",
+      "source_name": "BigGo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5DaGEwUzA3YzEwUnZ4SUtoMGloT3JscUJEUnItZksxN1B1eTg1VUFSd1VtdE1PeUNVQ3BjS3JoSERrS3pJMkFmSXFwQXRoLU5NcWctdG83T0xTNzR3VmFPRDZnOXY2ZTBJQzZuVWY5dlhYM3JLMUE?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
     {
       "published_date": "2026-12-18",
@@ -894,51 +939,6 @@
         "C009"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.50. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-07",
-      "fetched_at_almaty": "2026-12-11T11:45:39.506028+05:00",
-      "title": "What Is AI Circular Financing? Why Does Nvidia Also Bear Risk When Compute Goes Unrented? - TradingKey",
-      "source_name": "TradingKey",
-      "source_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPWGFOR2toRExTbDdBX2F6YW4yNlpCLTVJTHFDQ2lCd1l6V01yemExUmxqYnBZT2ZQemx1LUNLV3licE1YS0NFM1MyZVZwUUJXbC1RUTNrR0o1SWsyVEZ2WUtzaXg4Z0RLLWRjbmJ2Sk4tMVg0ZjV2YThXY1RTWkMyaXV0UVMxU1IxUWUxZW9IcUJlUzRmWmFUZS1VMk4wVkxoUDJGbW9US25YRmt1czZkTC13T0tnUktJb2k0RmdyZ1pFQQ?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": -0.25,
-      "affected_company_ids": [
-        "C001"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.25. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-07",
-      "fetched_at_almaty": "2026-12-11T11:45:39.506028+05:00",
-      "title": "Applied Digital (NASDAQ: APLD) Faces $10 Billion Financing Test As Debt Already Exceeds $6 Billion - Foreign Policy Journal",
-      "source_name": "Foreign Policy Journal",
-      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPSlpGaXVOR3dFMG1ZbFNpcXpQbjFxTWxWeXp2Y2FGYWk4QTFJT00taUZCUjFZQ1lhRmdiZkZVejNSM0NQeUowZHBlOEZ2NzBERWtIaHh5X2ZnTzliZGx5STNKOVJzdHBKTUZ2X0lBX21yU0x3YmlmMVU3R3RLcmhEdlpmU0FSLVctWlAyNkVQZFZCRE10RGlYd25WdDVuUnBFZFE2eDRCcnFMTms0VUxYdHF6N1VxVm8zcTVvU1pvRi1TQlI4YUFuNVlvZ1Vhdmw4RmF3cUcweXZRQQ?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C014"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-06",
-      "fetched_at_almaty": "2026-12-11T11:45:39.506028+05:00",
-      "title": "Guy Adami Bets Jensen Huang Is Out at Nvidia Within Six Months as AI Capex Doubts Build - BigGo Finance",
-      "source_name": "BigGo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5wdkIyMEVnZk5oNE9pV2EyY2ItdHA5dDk3N3I0dEM2SG5lU1k3TktPT1E3eHpIc0Z1OHV6RHRpbEJWc2o5b2EzcGVTUFdlNEpwZTJRcWp2Z1doSG8?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C001"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     }
   ]
 }
