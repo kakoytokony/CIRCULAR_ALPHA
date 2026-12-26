@@ -1,5 +1,5 @@
 {
-  "last_run_almaty": "2026-12-25 16:55 +05 (Asia/Almaty)",
+  "last_run_almaty": "2026-12-26 16:26 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
     {
@@ -31,6 +31,21 @@
         "C006"
       ],
       "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
+    },
+    {
+      "published_date": "2026-12-23",
+      "fetched_at_almaty": "2026-12-26T16:26:03.009418+05:00",
+      "title": "\"AI Central Bank\" Nvidia Plows $70 Billion Into Investments This Year; S&P Downgrade May Prompt Tighter Spending in 2027 - BigGo Finance",
+      "source_name": "BigGo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE41SWQxeGtXV0pWMW5adVVsakduaVk3Uk9YN25QWU5zQmtDdUZJQ3lqaE40OTRsT1B4ZjF0NWZsaXJJLXBjczZxRmlGSDlnd2RSUGhOUXBpM2h0dWVBXzR0eTNLbWQ2NmtaNWEwdFhQVEtQTzJINUE?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": -0.57,
+      "affected_company_ids": [
+        "C001"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.57. Excluded from base shock model due to unverified/rumor source."
     },
     {
       "published_date": "2026-12-23",
@@ -923,21 +938,6 @@
       "affected_company_ids": [
         "C001",
         "C011"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-09",
-      "fetched_at_almaty": "2026-12-11T11:45:39.506028+05:00",
-      "title": "‘Look Before You Leap’ in AI. Labs, Microsoft & Neoclouds. ARD #224 - AI: Reset to Zero",
-      "source_name": "AI: Reset to Zero",
-      "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPTHRIcjNGQzR5WFA4T0tZRDVWYWh1a1pXV1phMTUyQTJPSFZNR1p4UFFlZmRSSHhxenQyMExJRUpwcUU5OEFwcWtZMjJ3V0d4MkItUmdyTTQ4TkdxTHpjek15b2s2QkhEQTVWMmdTbmRESk1MblVHZGQ3RWhGSF9rTXRIUkU?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C002"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     }
