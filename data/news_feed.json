@@ -1,7 +1,37 @@
 {
-  "last_run_almaty": "2026-12-26 16:26 +05 (Asia/Almaty)",
+  "last_run_almaty": "2026-12-27 16:35 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
+    {
+      "published_date": "2026-12-27",
+      "fetched_at_almaty": "2026-12-27T16:35:38.254037+05:00",
+      "title": "Nvidia Vera Rubin Ships With 10x Lower AI Inference Cost Claim as Cloud Providers Build Custom Chips - Windows Forum",
+      "source_name": "Windows Forum",
+      "source_url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNbkZ4RUJNZXo0dGFZczVXUU9ZZjB5eUZHR0t4Vkt0alh4LVhpbk9ScTY2SFh6RW1UM21vUG1jc25pSkdBZjBUa1ZXaTVJVFhnSWFvNTdRcVQ5cXRTbE1PRC1LVmM0eFdLQ3hnYjNzQldYMkg5N0g5R19iWFBLV0xZYWFqSVhobTlRS0F6em5KMkFrOXpXM3AtNTFta1ptZ2xQQ0d6cU82SE5YU0FWZWNoNFBneGVsR3QyLXJGbERlZXJkaWo3dHh4SkJ1UTkwWGVxX1dIS1o0RU5uM1Ix?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-26",
+      "fetched_at_almaty": "2026-12-27T16:35:38.254037+05:00",
+      "title": "Why AWS CEO Matt Garman Saves Room for Startups as A.I. Labs Snap Up Chips - Observer",
+      "source_name": "Observer",
+      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1IdndrREhXSF9zLWJTem54bW0tVGROeUpqWkdqOTZkRDJsdlVUZDV1bVVhZFE5dEZLUXdHaXBvLUF6dkR3cVZiZUVMWWhEQjFLUHQ2MjdWMWk1M3ZxeG1TTmMzZWxIYnd4aFM2Z0Q5Y2k?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C007"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
     {
       "published_date": "2026-12-24",
       "fetched_at_almaty": "2026-12-25T16:55:38.137849+05:00",
@@ -907,37 +937,6 @@
       "sentiment_score": 0.0,
       "affected_company_ids": [
         "C001"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-10",
-      "fetched_at_almaty": "2026-12-11T11:45:39.506028+05:00",
-      "title": "What is Nscale? The London AI cloud company behind Anthropic's paused West Virginia data center - Nacionale",
-      "source_name": "Nacionale",
-      "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQNEpTemhWQmxHMzV0bDRlVXFkcU9VX0x5UmZiZ1dIT1pwYWlMVDY3REFLSE1hYmw5RzFoZ1pJb21XUGRFSE43UVJ4TGo2R0tpSzliWnJURDBTTWlpdzdrUFRzaGNYSDcwRW5XZFRLUHFtd2xfaUpRSWdBM09BQUtVQ2RpaGlKbmIzUEZDaUl1S1JVbmdjNnVlSzln?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": -0.45,
-      "affected_company_ids": [
-        "C010"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.45. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-09",
-      "fetched_at_almaty": "2026-12-11T11:45:39.506028+05:00",
-      "title": "Broadcom AI Chip Revenue Jumps 245%, Offers Upbeat Outlook Despite Nvidia Turmoil - Seoul Economic Daily",
-      "source_name": "Seoul Economic Daily",
-      "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSzFiRjBBODZwenA5M0JMSTI4X2ljYm9mN1BFbmJCS1Z5Ni1zUVlBWlFYcUlEakIxWVNDU0RITWstSGxycnNGYlg3VHVqeWFJYXNKQ01BTnMyOHBMMkRxRkQwOFZmWGo3WVVKSGhoc1ZGdG9PVnNfcHJETWlGTWRrVXNURzR5SlE1aFJ3SkpIM3AtalRRUndLMEN2U04?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C001",
-        "C011"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     }
