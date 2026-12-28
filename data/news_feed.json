@@ -1,7 +1,23 @@
 {
-  "last_run_almaty": "2026-12-27 16:35 +05 (Asia/Almaty)",
+  "last_run_almaty": "2026-12-28 18:53 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
+    {
+      "published_date": "2026-12-28",
+      "fetched_at_almaty": "2026-12-28T18:53:28.225566+05:00",
+      "title": "Wall Street Is Paying Record Prices to Insure Nvidia and Oracle Debt - Coinpaper",
+      "source_name": "Coinpaper",
+      "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaFdmbnBGc0QwUjhfZ3hVTVZDX2hwM2ZFQUxHZTFHSC1BMzhaaUp2NnRpQk93enpydFliSTM5aEhZei1JcHVzamh2d0haX1RNLUlQVTllR0hUeEROaVdGYzYydlVTNENwemR0T2NaOVExR0swMFk1bUJkZkhHX1BjM21vc0xBUnlUNTF1U1I4MWRJNEpSY3YyWmo5WTI?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C003"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
     {
       "published_date": "2026-12-27",
       "fetched_at_almaty": "2026-12-27T16:35:38.254037+05:00",
@@ -105,6 +121,22 @@
       "affected_company_ids": [
         "C001",
         "C006"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-21",
+      "fetched_at_almaty": "2026-12-28T18:53:28.225566+05:00",
+      "title": "Nvidia vs. Broadcom: Which Is the Better AI Chip Stock for 2027? - The Motley Fool",
+      "source_name": "The Motley Fool",
+      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOSEhUV1hPYTZPR3F5OGwtcW1fWUpXanFkQlQwV2NnVjVuUXE2SU1XZlZPZkJlZVhoVkJYd3JESUhITWs3a1RZZWJvYnRLeXpMeS0xRU5VZnVvcmVnUVdSek9vR2VkeEtlc0tHdkxJem5lX29wcGdoWllzeTdOUXoxazBrdnB3WWplc1RMTzBMTnYzb0psMXA4bGU1NFVHd2JRVlVoRDdrdw?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C011"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
@@ -907,36 +939,6 @@
       "sentiment_score": 0.0,
       "affected_company_ids": [
         "C004"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-10",
-      "fetched_at_almaty": "2026-12-11T11:45:39.506028+05:00",
-      "title": "Nscale unable to secure funding for Anthropic data center - Techzine Global",
-      "source_name": "Techzine Global",
-      "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNb0wtRlVUeW81LVM4WEtlWjVweHgxbHJXU3N3MWhRUjE3X245Vm9hbHY2eXBfeDVmdGNKNFN1dWtWeFZsbmp2bFJ0SGJ5TlFLbDQ5TXZaZ2MwZk9ncVFCQThnY1RtTUdwa3VYX1lLZFgyWVpsbUVGMDMxVERDUGxRRVNEOV9OOTJSRTBvUmdJY1JockI3R1ZSalBEVE0xNWFfTGltWkx5MHFxWXF4ZlE?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C010"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-10",
-      "fetched_at_almaty": "2026-12-11T11:45:39.506028+05:00",
-      "title": "Nvidia’s 10-Q Shows Up to $9.5 Billion of Guarantees for Its AI Cloud Partners - 24/7 Wall St.",
-      "source_name": "24/7 Wall St.",
-      "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPdm1JaEVEZVRaXzgzT0djVjhhZUd5WVBOZnpmaTBKd2ZrZWQyWV8yamFHbU5pTVBBU2ZoVEtCVEstNURMREs5T3BZR1lSNlhiZTg4ZmxLcE5OSU9FUzBQNElvS05fX090a3FlNEFhU24tendzYi1WSWxrQ1MwaHNVeUJIa1hNbU5kWk1ZZ2VWU3JQc0lxRllFZmhVNDBRalowSFJXbUNiQ2R0VjVIdm9iUGg5UHNVSkpkM2o5dQ?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C001"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     }
