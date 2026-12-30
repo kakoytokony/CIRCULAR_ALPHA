@@ -1,7 +1,104 @@
 {
-  "last_run_almaty": "2026-12-29 18:17 +05 (Asia/Almaty)",
+  "last_run_almaty": "2026-12-30 17:32 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
+    {
+      "published_date": "2026-12-30",
+      "fetched_at_almaty": "2026-12-30T17:32:19.038258+05:00",
+      "title": "AI \"Circular Financing\" Secures Another Billion-Dollar Deal: Broadcom, Oracle, and OpenAI Form a Closed Funding Loop - Moomoo",
+      "source_name": "Moomoo",
+      "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUE02Qk5LWEM1T013WVJXQU5SdjBJWEpzb2FHUy1vVmQ3Y3BkQU5SaUdCUE4wQmp5MVY4VUtvQTZGWHpzV3YyTDJacW5OWjBCU0ZVT2gwVXdsNGJnek1EMmR5aUotQWFURm9vdGFZUU00X1pwNl9neFplNmZ0b05hNE5ZVkpRRVFwUWJCY0x1ZkgtMEx6dUVJRVRsYUNzWml6NkFEeFJ2T2pkWXI2X3RGNXBKV1pjaU90?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C006",
+        "C011"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-30",
+      "fetched_at_almaty": "2026-12-30T17:32:19.038258+05:00",
+      "title": "Oracle is reportedly borrowing from Broadcom to buy OpenAI's Jalapeño chips - Startup Fortune",
+      "source_name": "Startup Fortune",
+      "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOdmdCRzVNaGt6bmYzSm40OFlzOTllaHFSSnlLYVN2OWxSQ1ZFcGpBd3E2eUZkbmdCN3Q2c1NmQzlkT2l0T25ISzhZMkRiQXJkZWJiTHk0eWNNZlhSa2tORE92dWdYVkZTaVpTbEVackcwSlNDVWg1UlFheXo0UDZxb1FJWlNEVDduVS00NzBhZ0daUkw1RjJzWXdzeC1iRS1VWlJR?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C006",
+        "C011"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-30",
+      "fetched_at_almaty": "2026-12-30T17:32:19.038258+05:00",
+      "title": "Oracle Arranges $15.7 Billion Vendor Financing to Buy OpenAI Custom Chips - BigGo Finance",
+      "source_name": "BigGo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9GVzFSTjI4Y3g0Q2ZQcXpBM1hEbmxwOUtPLVJWbWp3d3FDQVprUEtBeF94blA4QjE1T05KQkdUSmlOQzVHNGVrZUdLU2VpbkRIZjBhaVphMU9jcGtfWnRaZ2tQX25DZkNpaDBDd1Z0TG5xVmJWRnc?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C006"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-30",
+      "fetched_at_almaty": "2026-12-30T17:32:19.038258+05:00",
+      "title": "Oracle Secures $15.7B Broadcom Deal for OpenAI Chips - The Tech Buzz",
+      "source_name": "The Tech Buzz",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQcnBWS013MHpFdHRMQ0doQVc0NTdYM1ViM09XNkczN1Q1SkVPLWF0N3BTcnV0SFVqRmRyVjFjQ1ktS1AtamU1ZV9WaUphbmpFNUZmSlBtUS05NFFfTUlSakJKZS1yMGtIWi1PVHIwVVhqZ1FkMWFOc1BNQ1Y4cmduT0pMMmJrRk1UNkdFSw?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C006",
+        "C011"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-29",
+      "fetched_at_almaty": "2026-12-30T17:32:19.038258+05:00",
+      "title": "Oracle Debt Protection Eases as AI Borrowing Grows - The Defiant",
+      "source_name": "The Defiant",
+      "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdnp5UFFiTm5jdlhCVHpaVS1WZjc5STAwMEUwR0lYeEN6dHkyZFJNTE9zZmhVSUdMc2Q3aTBzaVU5YlNGcHVuUERKdGgtS1I4OXlyZW9hdzFINUpoTWVxWm5kLUhLN3pBRXk3Nm1RRGdSMHpuU2puTU40NWRjUzR1eHJiOEdoeWNwNjF6MFlFdHl2c0U?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-28",
+      "fetched_at_almaty": "2026-12-30T17:32:19.038258+05:00",
+      "title": "OpenAI's Riskiest Number: $90bn Compute Bill in 2027 Tests AI Biz Model - Longbridge",
+      "source_name": "Longbridge",
+      "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE42bkNKcGlxRG1zc3Z0NFJjOV80SnhnTndEdVdpakVSelkxOW41QWh6TXV1UGM3SWs5ZVpUcVVURER6bzkwMGh3THl5bU1yNTVxeE1F?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": -0.25,
+      "affected_company_ids": [
+        "C006"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.25. Excluded from base shock model due to unverified/rumor source."
+    },
     {
       "published_date": "2026-12-28",
       "fetched_at_almaty": "2026-12-29T18:17:46.567248+05:00",
@@ -849,98 +946,6 @@
         "C006"
       ],
       "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
-    },
-    {
-      "published_date": "2026-12-14",
-      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
-      "title": "OpenAI Plants New Data Center on Fracking Billionaires’ Land - Yahoo Finance",
-      "source_name": "Yahoo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNUHJ3Yk4xZm9DSzZQYmRoSUk1Rjd2QUFjS2FVVW1QOE5SWFljNkFsZXRKcDdqakZKTlc4S3pvaFZqTFZKWFUzQjQ0U1ZxeWRkbXNiMkMxeS1FR3hEQ0s1NEtjU1BSMUU1MWx4SFBablpNNzZuUUtXWUpDNmRoTnlKUXdqRlZQVVhfSHhlTWFsbUs4RGhPR3duWGUzck5Qblk?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C006"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-14",
-      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
-      "title": "Big surge after earnings! Oracle conference call: OpenAI supercomputer data center delivered ahead of schedule; free cash flow expected to turn positive in the second half of fiscal year 2028. - 富途牛牛",
-      "source_name": "富途牛牛",
-      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSl9KMEp0SF9uTWFHWHNQZjM4VFRmcXRvdmlVZWFaZWl4eEV0X0hBMHV6VkFEX1lreENycU9GbjlVRDJVSjVEa01BbHpVT2FWNmNNNTBnWG1UYUpKN3lrSDFtd19MS2t0YXVjQ3hVWnpQR01oLVNtZWpEMUdoUlFxUFhtbGVYVERQVjVUU3NMbWhVZGVfRUVJYl9IUEZRcGNaOWVfNDlnVkFYcUN2TFNESkVHTk53Zlk?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C003",
-        "C006"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-14",
-      "fetched_at_almaty": "2026-12-15T02:57:45.556358+05:00",
-      "title": "Oracle, Micron earnings put AI spending and mechip demand in focus - Yahoo Finance Australia",
-      "source_name": "Yahoo Finance Australia",
-      "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVk5RVTlJU1E0bkY5eWJsQVFOS0VpVUVoa3o0a1ZIek90TmxnaEZDeHk2MVdkSDV5bG1Gb2JXcVNyN2FRSnRHeU5YdnlPbXNxZFdVQW9OQkY2S2pvZ09WaWdaWVdjbHZUYXJuN1lmWThZTy1BVUVneFFIVTJ0TEdhUzliMFJrWTIwSnRhd1ZyNzZKeVNab0V2VlV3amUtcVVRRlh1YU9ROUZHZXlOaUdLS0hR?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C003"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-13",
-      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
-      "title": "NVIDIA $25B, Oracle $45B-$50B: AI Debt Wave [2026] - shattered.io",
-      "source_name": "shattered.io",
-      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOTFFNeUg0eEdKWkhEQloyMVQ5ZnBTdWZyLVVPa1psLWlNZ2lOYk0xZDJmMVNGam5IdGtpWkpNOV90aG5NUnZFVEw1WHlMLVRxZUd6ZGZxaHNpMFVJUG1EVlY0dHVPRTMya0I0TDJkcXFLOTM1andxRWg5SjlyZDZVVVhiUHdRemxwVEIxS3dTNE9HdWVINXZj?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C001",
-        "C003"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-13",
-      "fetched_at_almaty": "2026-12-14T00:42:43.961386+05:00",
-      "title": "Meta's $145 Billion AI Bet Faces Its Reckoning as Hyperscaler Debt Spigot Runs Dry - BigGo Finance",
-      "source_name": "BigGo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE13amM1MXVJQWlrSWlKdXNoZ0Q3cm0yQ0Y2RXpBdEdrTkV4bEpjeVhmNUFYM1Y4dDRsWGp1S2VmZ3JQU04yMHFBd0M0T0VOeF9nLWUxemJoU29ZRlFHcUxxX0tHbG8wR3pGc2UzWGFZZUdnd2prb3c?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C009"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-13",
-      "fetched_at_almaty": "2026-12-14T00:42:43.961386+05:00",
-      "title": "NVIDIA GPU Business Model 2026: Platform & Ecosystem - FourWeekMBA",
-      "source_name": "FourWeekMBA",
-      "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBaallRaVJJWnhGLUliN0JBZ0l5MWRfdlVLMmFHcm5HaF9EYlp0MTFrYVFhZ1BfN3dISmxoU0t1NmhSV3ltNWtLaFRfeDkyV0tNelY0cm1DeWFMQQ?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C001"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     }
   ]
 }
