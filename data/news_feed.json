@@ -1,7 +1,167 @@
 {
-  "last_run_almaty": "2026-12-30 17:32 +05 (Asia/Almaty)",
+  "last_run_almaty": "2026-12-31 17:52 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
+    {
+      "published_date": "2026-12-31",
+      "fetched_at_almaty": "2026-12-31T17:52:27.054183+05:00",
+      "title": "CRWV Stock Heads For December Win — CoreWeave Credit Spread Sinks Into Year-End After $7.3B Liquidity Push - TradingView",
+      "source_name": "TradingView",
+      "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPVVN5d2oyc0Y4cFRwcHAtOUdibzhQVjNuUnhYelpKaTZrQldqWXVJb2Z5LWkwZ3BrM2xSWm9MQlFEWERHWXl2NGhMTXhqYWtWTmxiUExoT2NpWEQtQ29MQVQxR01YaVNNWWRZbExKWDVlSkpUeVY5QUd0eGpsMnpjcC1QNGIxdklHMUhYM3JTcGFBN3QyN3F0NU1UbWxQeTg1NTFMYVVxNUlmbkdackE1M0tvM0ptNDc2b0t1OHN3VnlkZWp2Qk5xN21SRlBDVzNQYTA0WlJmRXNaSDFENThWUHBIcHFibTE2bXNGVnNJOThiTUREWndZ?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C005"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-31",
+      "fetched_at_almaty": "2026-12-31T17:52:27.054183+05:00",
+      "title": "Bond-market panic fades! After raising more than $7.3 billion, CoreWeave’s credit spread retreats from over 1,200 basis points to 928 - WEEX",
+      "source_name": "WEEX",
+      "source_url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxORjFJX0JuYjRDZWdBeHdIS1R3S2s5MkQwYkdocVVObFFWUGNYbE5VbDljUGFxVGRIMzZfMFpxcDZDeGd4d3BaUEQtNG5vQTIyTklIMS1pUDZIRFhXMmVnLWU1MjdHalU4bW5Balp4WXhsb21Gcm5lSnNSajh4TnZtWFRiMEdPWjRTdlg1U0l0eXFWalJwSWxQWjcwbkE3bUNOX0M5VzdKQWw0cUt0aWZsUk5lc3RMQlJoWjRZZjBjM1NkOFczUlBMZFhyUUc5czhlaUNFN0Qxb0NLSFl2aTBCQUk4MS1vd1NVblBTTTNEQ0g2NGVxNE5Wek9jNFBDYWlXb2cyUzRJUk1GcUJJblpkbk1COA?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C005"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-31",
+      "fetched_at_almaty": "2026-12-31T17:52:27.054183+05:00",
+      "title": "Microsoft Maia 200 Runs Copilot as Nvidia Rubin Racks Reach Azure: AI Inference Chip Competition Grows - Windows Forum",
+      "source_name": "Windows Forum",
+      "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNamRPbVBtbjZxdHQzdVRrX2RJNXZKNzVvb24wRU83Z1p5ZTkwdGZFX0tpUUtjZnlOWk5LcFVpMVh5bG95VjNwX1dmeEx0VlFmMElhTFp0bWtLRDFoRmg5RWlLRWNScVdwMDdvTlJ5WmtrZFJ2bmh3cVA1M3c4QzVOUzlTODJhSnoxd0w5S2JXNDRYSE8xcVE1b0xVOC1ReVRGU2tIMml6dzhlS1FHOUR1cVRvUUI0UmgxUVdldkNmN0tfcFZjakhBMURhcmJwM2ltajQyZG13?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C002"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-30",
+      "fetched_at_almaty": "2026-12-31T17:52:27.054183+05:00",
+      "title": "Oracle Borrowing Up To $16 Billion to Buy OpenAI’s Jalapeño Chips - The Information",
+      "source_name": "The Information",
+      "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeUdsWUdFS294cnRnYno1UkFrc0xqQTJpbzhNWlRWaUs2bmdiSjhEVDc4QVVNcXFwMGtRVFRPOGEyVFZIRW5mTUVqR0FMWHM0T0c1MFJVcVVzWS1RM1lHaUZpRDRkRzJRa1VfNVBVX2tHMG8yT0lNbmdMeVJPbHJISnFfdmFNVlZoeWQ2WDV6M013b3BhV28wZmVR?oc=5",
+      "credibility_tier": "Tier 2 — Trade / Financial Press",
+      "credibility_badge": "ℹ️ TRADE PRESS",
+      "include_in_base_forecast": true,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C006"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
+    },
+    {
+      "published_date": "2026-12-30",
+      "fetched_at_almaty": "2026-12-31T17:52:27.054183+05:00",
+      "title": "Broadcom, not Nvidia, is financing Oracle's $15.7 billion AI chip deal: Report - Yahoo Finance",
+      "source_name": "Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPeGw5VHdTSDZZcjdGQnhmUkJ3VjVoTkJkQzJWXzhPSEhMeENMM0RlYm03dW5ra2NRcl9ySmozaFUwQ09vZHR1NjRZekxqS2NveGhhT2pSWXFUMk0xYlRtdnc4Rno4cy1sakJQLUp2OWVjWEtuSHI4VWk3VGV6enBIcGlwQ0RBZGNySWFMemduQTdPU2hvZkFZNXFIcVMtWGN0T0I2N2E3cl92LUpoLTkxOTEyUXppNWtEcGVZMDBJa3Badm1iQlJsZ1BxNko?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C003",
+        "C011"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-30",
+      "fetched_at_almaty": "2026-12-31T17:52:27.054183+05:00",
+      "title": "Oracle to secure up to $15.7B from Broadcom for OpenAI's Jalapeño chips - report (ORCL) - Seeking Alpha",
+      "source_name": "Seeking Alpha",
+      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMk9VSmZBRld1SEdoam9ya1ZvWG82Z3paQlpvc0RVY1p1azRzdlU4UUFCZkxmNTlDOGxyMUIwSURvTlZibE5IUXRJTXlpaFpxX1VpSnJxaVh1NkpWMnhHNzN0bDljbnc2OS1UV2tkMFNZUWRiR2tGcXVGUEJQaXBDenpWcDlCeER3amJZLUtzZ1liX29EbzBCQlBGcjFGQ295Vkk1SUlzc0hRbmJlRENUcGlHR0Nydw?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C006",
+        "C011"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-30",
+      "fetched_at_almaty": "2026-12-31T17:52:27.054183+05:00",
+      "title": "Oracle said to be exploring $15.7 billion Broadcom loan for OpenAI's Jalapeño chips - Yahoo Finance UK",
+      "source_name": "Yahoo Finance UK",
+      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNT3p1UFl2US1LNTVrWFZwZmM2ejd3bjlDYnVVWDVnUTBXNXFLVEt4ZE5TMmRaaDc0cHRyMnlCak5mSk1XVC1Wc3Z4OXV0cVJKTU5Yd3pIMGhYLXJTaTNjbGNYb2h0QUQ3QXRRMGI5MFpyUnY5Z3VGUk9VcDRlckFVdw?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C006",
+        "C011"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-30",
+      "fetched_at_almaty": "2026-12-31T17:52:27.054183+05:00",
+      "title": "Why Broadcom Bankrolling Oracle’s Chip Purchases for OpenAI Would Matter - 24/7 Wall St.",
+      "source_name": "24/7 Wall St.",
+      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUkg5by1KekNkbVdfWTloWHo0TmlwREpzYVluWjBlazVqbUduSXRPMWdCbEw4WXN6Wm1TM3ZTM0lIWjhCcWhXTEhtcEhtZTctWXZwOFQySVREMzRHS2NPUUVZdmd2ODA5cWs1eEdtaGNMcXdxR3NRaDB2MTBiQWptLVJNclhTY2FDTFVrZ0QwYlZyRDNuOUVJSE0xcFBmdm9HNnNUU29Tb0xzUG5YZFZPUUxfYjlBQQ?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": -0.7,
+      "affected_company_ids": [
+        "C003",
+        "C006",
+        "C011"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.70. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-30",
+      "fetched_at_almaty": "2026-12-31T17:52:27.054183+05:00",
+      "title": "Are in-house chips not enough? OpenAI hardware VP does not rule out building its own fabs for full vertical integration - WEEX",
+      "source_name": "WEEX",
+      "source_url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPb2lpZnVFdVhiR2lKQzJ4VWFiam9DdjNUSGd2SFllRzZtN3daNElCdU80cG9MSVdZMDJOdkhYZ0dRby0xV2xXaTFaWjlmd3ZXS3dUWHF1LTY0dE0xd3h3N29IaE5tdXAyUW5veVEteVJrQTdvd0lNdHg5eHNIWDB1ZmlaMG5NbUhFcGR3S25iWEFnMThoVnkzcmZOdEo4cURyc01hbHY2Y1JZQ3NzNTlNSHNyRFA4U2kwTG10YkJJYXFmVXZhS19lMzgtbHh6d015a213c3VxUmxtVVRtVGs0WlRYSWhadUVlTzU4cktrNHdnYmxwNVM1ckFEZDVWNTFpalVaa2pISQ?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C006"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-30",
+      "fetched_at_almaty": "2026-12-31T17:52:27.054183+05:00",
+      "title": "Midday Need to Know: Oracle secures financing for AI chips, Apple agrees to price hike for Samsung & more - TradingView",
+      "source_name": "TradingView",
+      "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPMjNkUGxwaFNudkJSVHNabUVxSmtLMVRKb2NYQVRIaXJveDlxX3hqcXhtazNkU29kdEQxWF9CX0ZfSjdZRGxnNnVjN0JGT1huRGhCRmZMc1BjZ3JpQWJwc1N2bXk4LTFSTG9ld3Bad2ljaV9Kd2hfVHhQUGxyYThlU2M2WUpKZ3ZZY2NMbWRYam5vWm1ZTFQtTklobUZQNHU2RmxTX1RNTVg1ajJHSXJsMl9GazVaZk9TUDREbG1TVzYwanY1T1BHQjFrX2J1cjhCYTRheW9KcGpHVlJRQmVrSnpONEY2R3BRMXpEME93UGV4QTA0U1Bz?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
     {
       "published_date": "2026-12-30",
       "fetched_at_almaty": "2026-12-30T17:32:19.038258+05:00",
@@ -791,161 +951,6 @@
         "C005"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-15",
-      "fetched_at_almaty": "2026-12-19T15:27:41.416947+05:00",
-      "title": "Oracle Earnings Call: OpenAI Supercomputer Data Center Delivered Ahead of Schedule, Cash Flow Expected to Turn Positive in the Second Half of Fiscal Year 2028 - 富途牛牛",
-      "source_name": "富途牛牛",
-      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVHVHeGZITG9IdHQzUGpzUHFGdjRfSFRxMzJkN1o3YnlTbHl2QUUwUWNSbnVYMlUxYzQxb254VjFvd0NKVlZrM0MxX0Qxck5VUHUxNDZyWkJCUDFTdUtsblJkSnZkRGw1Q0xKaEUwYWpBRmN2Q0Ryd3RCRFBsZHhwOGNiWDZxTTByc3BEU1RUYm5kc25HdjRwOHlZdkwwZ1Jxel9raEVDXzBwcHlEU2s5ZVlNVk15Zw?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C003",
-        "C006"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-15",
-      "fetched_at_almaty": "2026-12-17T16:26:17.083672+05:00",
-      "title": "Cost of insuring Big Tech debt dips after Oracle earnings. CoreWeave is an exception. - Oninvest",
-      "source_name": "Oninvest",
-      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPM041QzBpNHA4X1NHOWNPWFRST28xRTJ2YXFTMVliVk5Gc1Q3YlVuOGk0QTB2aHhVcDhnblBLemMtSUNDYURPSVNLQlhnc1AzVUZFb0dCZUlod3lSTkdhMVF5YjZVWkcydUVLdXI4WHUxMGRSaDBiQndqSjZJZE1mMmVKcHBNY2NKVlJmSmkzdmg0UDRrOGFCRlFRMm51TzV3aEVHNHBrTTVQSlZwR2toLUgxakRIZw?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C003",
-        "C005"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-15",
-      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
-      "title": "Oracle's AI buildout and heavy debt drove its stock down about 50% - qz.com",
-      "source_name": "qz.com",
-      "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOdFBVUnhUVmI1R0YwU20zV0o0VGpYODRkVlctVE1VTWFuVk9BYnZTRHU3bFFJc1dlSW9OeVU2OF9kTTg4ZHFUdkxzTnFWSjk0dFF5eEVzbzFGMG9CTlJhMDJhU3YxRzR5WEJRam5vVTBoOElDdFcyUEJVZkJ6cWc1OWh3?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C003"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-15",
-      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
-      "title": "Oracle Resold a Microsoft GPU Cluster at a 12% Premium in Hours - Technology Org",
-      "source_name": "Technology Org",
-      "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPOHFDbnZXU0lZc2dfZTdZenphRjdqei1reU9ZN1pXeDNFdWh4ck4zU1BxRjVpcW1ZM09RT29YSjRhOW1zdVFmWkp2ZHNTLVdLWC14TWZpQVpRMllPZGR3TG9WN2p1VWtLdUw1b2xBRURDT0g5bjI5eXhnaWVHd1dRbjlHM0VXNmw0UF9RSWFOV1hJZjVFMy1UY1Q2TVQ1dzljM0lvOXN5Xzc?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C002",
-        "C003"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-15",
-      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
-      "title": "AI drives Oracle’s cloud revenue, but debt remains high - Techzine Global",
-      "source_name": "Techzine Global",
-      "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOa0NYMHVQamZyNDd1eHpFc2tNdjJNT2FJV0J5SWswMEhLNFFwem5zLXctWHByNWJPYUtSMVZ0MUlzT3U3MUd0ZTY4ZV9GUXFoX3FaV21YSFJEZlpiekJ2SlBTM0VYQ245YzFtZG9aSGxURHotVm5SV3diMVgtbjFER1dBRmplYVdScVZaaEtnZDBnODVEai1lLUlxbFV0b2pxbmF0eUVERzY?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C003"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-15",
-      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
-      "title": "Oracle Says Abilene Data Center Done: Server Load Is 832 MW, Under One Gigawatt - Tech Times",
-      "source_name": "Tech Times",
-      "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQTEN3YlhXc0lsTk93V3RCbnFjUVd6bEpDZGd5WTU4T0kzX2VaeGVBSnBLZUpzbnhyOUJxNlYwR0s2VmlzcWhvNHh4aWw2d1F0WnkzRUZwRlVWcE82dnB3dWtSV0ZWbkNTdkhDYmVxVXAyRnJkc2I4VXhUOE9MT19FZW9KQzgzdncwMXpieV8wQ0RJdk91SjUxQkVtRWhVUTZ5ekE2VHIzQ2RXRGY2OTNuS09pc3NrTC11X0FJYnQxMDlwelUxMG9PSQ?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C003"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-15",
-      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
-      "title": "Neocloud Deals Reach $32B: Can Partners Fund NVIDIA's AI Growth? - TradingView",
-      "source_name": "TradingView",
-      "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZnhZMDVjWWtzdXFTT28zZW1Vb1Z2b2JydmQzbVlkLXFYM1JBb1NuZTdZQjQwc3BVMEtVSTZRdnhhTVBiN3hfbWxtVXdOTzZfQ1dFd2hKeTU2ZzJZR3hwSkFqT3NmUnlpSGIzb1VPZ29LR1NEUUh0bU1MNjZaVlE2bTNDb2ZrSG9qTFZHekpxaGZyUzNtYXJfa2dXVWVHYXBqLTJ3UUJTUWVCVDN1WTNTVE40eFRFU0tw?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.25,
-      "affected_company_ids": [
-        "C001"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.25. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-15",
-      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
-      "title": "Oracle resells Microsoft's abandoned AI GPUs at 12% premium, finds new customer in just 6.5 hours - Livemint",
-      "source_name": "Livemint",
-      "source_url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxONFNqaEhMdlVKZGQ1Umh6bkR2aE9Sd2NBQ3FveGhzVXpDb3NPZWdyLUdDSmJkdUthemlSYjFSbC1hUzBSenVuVDVFWUdlSXhyQzc1elFPRVMtUi1aZW9MTXRrRkdBOEJ1cDV6LUw0bDhTWTBFYm9WZEZDRnpwMVp4YkxFUmFxeXlvR2JTZWc5X1hhbE5HbmM2YU9WQ3NOa0UwOU5pdEs3LV9QUGVDYUczNmxqT2h1NUJvQkp2TTdZcWhCT2ppYTl2U0ZJeUVITzdzZnVHbG9MeEVnU0prYzFaZ1JIU1FFZm1tZ1Rva05xUlQ2QdIB9wFBVV95cUxOWTlFbWNQaVFvRzlSUDdsel9xY2JoSVpnQ1NzOXZJdFlSN2hpQXhBY2ZGZThSREhBU3dESV9PUE52Z3hMN3Bja3JVMWNxanBrWmJhMTRfeTAwQXhCZmNWY1FpVUZWWUNsaURjbEstRVl4UXBBcTZXamZyZG5nVDdlSmFiYjZMdTd1VGZ0aGx4OFU5MHVUSzRKSkRsTjZFZnFFVklvRHFIeWNJSTVURTB2U2tXNUxOLTZnRFoydjhWMFFKV2pmRUlvQ2R0amwzdm9vODM2TEJGLWYzbVYzTXVBYm9WbDZGQnpaenRwVzUxMl83TnZCRnBR?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": -0.7,
-      "affected_company_ids": [
-        "C002",
-        "C003"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment -0.70. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-15",
-      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
-      "title": "Oracle Completes OpenAI’s Flagship Stargate Data Center Ahead of Schedule - TheEnergyMag",
-      "source_name": "TheEnergyMag",
-      "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNVkZvQWlHRllXY2VkMEw3RGpMRHhNSkhsRHNIREkwMlk1U0xvRDM1NDBOYzRrRnc2ZEdKeXUxQUZUQXBzLXJDSS1iel84VWoyajZYWmxPc1hDOFYwYVBDR2JfRmp2cE5DcjVkSWJRZzJMODlscndtLTFGUFpVeld1Q2dOZkNaQk5KYkwwbFpTdHBycG9VRWdPdDhCUWtySzZwcHZwR3Q5ZWt4NjVqZU9OUFlaVEVLWjlLX0x3RQ?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C003",
-        "C006"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-14",
-      "fetched_at_almaty": "2026-12-16T20:47:13.137752+05:00",
-      "title": "OpenAI’s Skydive offers high-speed voice-controlled computer use - TechCrunch",
-      "source_name": "TechCrunch",
-      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPekV1LUdwTjgxWDdWUllhVGlQM1NZODliZE1heEw3RlFLakxPeUFuaTUyeUlaS2hIb2FiZ1VlN0xKQVJhT3NHakd4UDJxZnhFYkhSRDVrcHVQLVNOQ2tjbnNIYS1DSENtSHl5SzE1M2l2ZTZhVXYzcEVTZktvdE41OVRvNUdhVWpySVZHTTRubnRCaWpaeXlXWU41ckZva2c?oc=5",
-      "credibility_tier": "Tier 2 — Trade / Financial Press",
-      "credibility_badge": "ℹ️ TRADE PRESS",
-      "include_in_base_forecast": true,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C006"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
     }
   ]
 }
