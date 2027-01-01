@@ -1,7 +1,56 @@
 {
-  "last_run_almaty": "2026-12-31 17:52 +05 (Asia/Almaty)",
+  "last_run_almaty": "2027-01-01 18:24 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
+    {
+      "published_date": "2027-01-01",
+      "fetched_at_almaty": "2027-01-01T18:24:10.183455+05:00",
+      "title": "ORCL Stock Soars 7% After-Hours — Oracle Cloud Surge Powers Q1 Beat As AI Demand Fuels Record Backlog - Stocktwits",
+      "source_name": "Stocktwits",
+      "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNQlZJZi0ybGtGT1dEOXdJRVBHM3hvTkZyR0NSVGhjcjk5WklfX0EtbWNqb3FtRFBYbkJ4aUltbER6SnF4OUZ5ajBuRE1ub29zNlFQOVFOUVROUTZoaEVIeW80OUNwMmNCZkp3SG11RjZrOEphR1g0bmFYS2FNQ2ZSNFlNZENmQldhVmNMRmt0SXlPX2xvakNSdFVNSjVyV081TklOVW1teU5GRFV4b21pRkZiRHN3YUh3Uko4TW9zelFCUUlQTzVxYnROU3VjQjdpdWtWbjBYNUZHX3BQSWNnS0dQeDZSUDNCSHJGN2xGdHF0NThV?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2027-01-01",
+      "fetched_at_almaty": "2027-01-01T18:24:10.183455+05:00",
+      "title": "Oracle Reportedly to Borrow $16B From Broadcom for OpenAI Chips - Wowtale",
+      "source_name": "Wowtale",
+      "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFA4czZPc0JxR2J5YzM4QS1ZVWd4Z1JWa1ZYZ3dFWUh1c0hnQV9uMzkxWEpSVmNWa0tPakRmY3Zob21SOENBSzhKYlgyLUpwY3VWNnZZ?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C006",
+        "C011"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-31",
+      "fetched_at_almaty": "2027-01-01T18:24:10.183455+05:00",
+      "title": "Oracle to Borrow approximately $15.7 Billion from Broadcom to Buy OpenAI's Custom Chips - BigGo Finance",
+      "source_name": "BigGo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9ZemxtYVNzRWg1Z1ZqS2I4ZGQtbGJMOUNZU2NBVHJ0a1cwZXRQWUs2c0NKc2UzejZPMGgzdld6T01hOUM5MUFicDlXbnh6NlZVSmZHeWRsbFZwaEVpLUVzVDlhVjhCQUNPeFJXWm9qYzI3ZWJXcUE?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C006",
+        "C011"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
     {
       "published_date": "2026-12-31",
       "fetched_at_almaty": "2026-12-31T17:52:27.054183+05:00",
@@ -63,6 +112,23 @@
         "C006"
       ],
       "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
+    },
+    {
+      "published_date": "2026-12-30",
+      "fetched_at_almaty": "2027-01-01T18:24:10.183455+05:00",
+      "title": "Oracle borrows $15.7b to buy OpenAI's custom AI chips, cutting reliance on Nvidia - 헤럴드경제",
+      "source_name": "헤럴드경제",
+      "source_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE05alVkNUtqY19MSEljblVaR0xNNllBNTluOFFJYWZucGxrcTFSQmhYd3ZtNnc1LXd0c1ZTMnpTdVRiZGxsbGZOSm5XUUF1RldCRExmaWg5OA?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001",
+        "C003",
+        "C006"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
     {
       "published_date": "2026-12-30",
@@ -226,6 +292,21 @@
         "C003",
         "C006",
         "C011"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-29",
+      "fetched_at_almaty": "2027-01-01T18:24:10.183455+05:00",
+      "title": "Nvidia Has “Become the Co-Signer for the AI Boom.” Its Holders Now Carry Its Customers’ Debts - TIKR.com",
+      "source_name": "TIKR.com",
+      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPLWpLYVJWMFJ0Q2xMczlyTktDaEl1SUR6dXQ4WWNDeUxuQ2NmM29rX1pmczJ0OWJmY1dRZHZBMFZSX2VhOG5MQ3h5U3d2NGJSLTlsVTNvNWw4Ym4tV2dlemFDa2owRXBCR2VLLVRFVUZseDliUmdGdVZGUUlLQ1hwS3NZbFZQY0tUT2R5Q0dVcXF6Y1NWdmQ0eUVxYzNPWHMxbnFlS3luUnJoYzFPNUc2ODdBRXhnQQ?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C001"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
@@ -871,84 +952,6 @@
       "affected_company_ids": [
         "C003",
         "C008"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-16",
-      "fetched_at_almaty": "2026-12-16T20:47:13.137752+05:00",
-      "title": "CoreWeave Debt Insurance Hits 1,300 bp as Big Tech Eases - shattered.io",
-      "source_name": "shattered.io",
-      "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNR3h3ZkJfOGFMR1hiV3NfdGtVT3J0LVlpY0MzZ052RGh2VEVEaWhCY19aeDZtVEZUdzRaMnktNmx3bDZ0Tkh1Vy1MQ1R4Y0h5aG5fUmFONXRuUjJmWkwyUTNSWE1OT0R2emgycEgtSEN6cWVtdU1qQzVzZHVDRzFkZ1dTM1NFV1pCcEVjOE9MSF9zMUQ0MzhpNVVqWmw?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C005"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-16",
-      "fetched_at_almaty": "2026-12-16T20:47:13.137752+05:00",
-      "title": "OpenAI’s Jalapeno AI Chip Beats Nvidia’s Vera Rubins By 17X On Power Efficiency In New Benchmark, SemiAnalysis Tests Show - TradingView",
-      "source_name": "TradingView",
-      "source_url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOc19WQ2R2a0hFSnNjYkNYWkN6NHltSlhiQ3U3cW9XN2NnNWNnd2xOYkN0SzRCWUpUdi02bUYzalRTWl9hQXY4aTJfc0VUMDVJZlFsZDBZdG5UR1c3TEhPY05qUlVmRGN0LWd4WHRSYV9KNWhYZXBDUkdpZzBaLWVycGM5Sk9TNHdPaTl4U1FfLXlHbFN6Y1dyWW9rcFJfQjhyZHdSNTQ2d2oySGRtX0RFeHdpdm9sOFhrVXloRk1yc3JhdXFWU3g3NEd5YUFNUVdxbVN6c1RXMmtKZVhkMnZLUG1NRzlCWjlQWXRzQ0Y0SHZZaF9seUhUelR5VThELWU4YWs5ci12ZC1KTmxfSXc?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C001",
-        "C006"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-15",
-      "fetched_at_almaty": "2026-12-17T16:26:17.083672+05:00",
-      "title": "Oracle completes OpenAI's Abilene Stargate campus in Texas ahead of schedule - Data Center Dynamics",
-      "source_name": "Data Center Dynamics",
-      "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRWItMlNxYnJMWTloNUVVTHlEQjU5cHBaU0JlYXEtWldiRUZ0d1d5LXZvSzQxeHdTQi1NUk5mdkxOdDhXWTFpUjhlRUxmdjVnbEYxUXRVOWI0QlhBTmtLV3VDNGVZNEtXZzhUdFU2VDRqdVV0bmVjY1Y2OEtOMjlIU2pBUjVTOXpiZm5VS2YxbWNmUkZ2c1dLMTlVSTVkZnhlT2FkSWw2S2xYRFRvS3hESDh6U3YweTRMVXZv?oc=5",
-      "credibility_tier": "Tier 2 — Trade / Financial Press",
-      "credibility_badge": "ℹ️ TRADE PRESS",
-      "include_in_base_forecast": true,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C003",
-        "C006"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment +0.00. Included in news-adjusted contagion stress layer."
-    },
-    {
-      "published_date": "2026-12-15",
-      "fetched_at_almaty": "2026-12-16T05:55:16.867897+05:00",
-      "title": "Oracle said it immediately sold Microsoft’s abandoned GPUs - TechCrunch",
-      "source_name": "TechCrunch",
-      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcG5CTFlDeW5QYXowQVRNWE5RNS1Eam9nMlZ6T0ZTZ21jUGhRVkZJcU54dERzdTFDSkwxY2hUcTJSNW96MGlNNS1NdU11NW1MYkl2dzhxN0NlLUpLYm4xRzZEZnpxRDBrdF8wTVVQUUZpd2Fxb0diejRQaDJ5V2lod3FOdmw2Unl4NDNnd3dVQ2JEQXdxcVdF?oc=5",
-      "credibility_tier": "Tier 2 — Trade / Financial Press",
-      "credibility_badge": "ℹ️ TRADE PRESS",
-      "include_in_base_forecast": true,
-      "sentiment_score": -0.7,
-      "affected_company_ids": [
-        "C002",
-        "C003"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 2 — Trade / Financial Press). Sentiment -0.70. Included in news-adjusted contagion stress layer."
-    },
-    {
-      "published_date": "2026-12-15",
-      "fetched_at_almaty": "2026-12-20T15:34:44.667646+05:00",
-      "title": "CoreWeave Is Back to Its IPO Value With $39 Billion More Debt - Business Model Analyst",
-      "source_name": "Business Model Analyst",
-      "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1oMkUxTE9yX083T3FhMDRZa2o3R1V1LWR5alk2VUIxLTdCczQ4U1dqOWcxSThoUzV1dG9KVmZQVjgwWkQ2cGFVVHNtbGhicWFnWnE0Y01qREtYTExtMkpwel94cWV6X0tGci1fdTl5ck5lRmF5bnJvalk3NA?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C005"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     }
