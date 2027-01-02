@@ -1,7 +1,24 @@
 {
-  "last_run_almaty": "2027-01-01 18:24 +05 (Asia/Almaty)",
+  "last_run_almaty": "2027-01-02 16:57 +05 (Asia/Almaty)",
   "schedule": "Daily 10:00 Asia/Almaty (05:00 UTC) via GitHub Actions",
   "items": [
+    {
+      "published_date": "2027-01-02",
+      "fetched_at_almaty": "2027-01-02T16:57:08.709986+05:00",
+      "title": "Broadcom's $15.7B Oracle Loan for OpenAI Chips Explained - TechJuice",
+      "source_name": "TechJuice",
+      "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1jNnZNNzNrR2tTSE5DeENnZnN4QVFOdjVpNkZsZmFsSlNPR19aeHhyRXBTV3hkdDNYdUQ0V3VfNXBjVU5CS2MtY2FCaEFIVWE0NGJWU2lieXhTUFp0X3k4T1czYVRNRXFSQ21tTnVuSmRhT0ktb3pR?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C003",
+        "C006",
+        "C011"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
     {
       "published_date": "2027-01-01",
       "fetched_at_almaty": "2027-01-01T18:24:10.183455+05:00",
@@ -31,6 +48,21 @@
         "C003",
         "C006",
         "C011"
+      ],
+      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
+    },
+    {
+      "published_date": "2026-12-31",
+      "fetched_at_almaty": "2027-01-02T16:57:08.709986+05:00",
+      "title": "CRWV Stock Heads For December Win — CoreWeave Credit Spread Sinks Into Year-End After $7.3B Liquidity Push - Yahoo Finance",
+      "source_name": "Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQMFgtbWg4R0Q2enlGaVZlSG9nSThxeFR2VFhEa0FzUjVqN1JZV3hFNHMzT09FNjB2NXRvNElIQWRPOXRDdzhvSEVNZEktSjkxdE1qTi1xSlZybGctUXpxaUEyeTJERW9zaC1LUFZsN3VaQ0MtNmZHVmtSdUhoS19lU3NPSy00MUY5V2hGV0lpMVRzZ0c2REFhV3VB?oc=5",
+      "credibility_tier": "Tier 3 — Unverified / Rumor",
+      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
+      "include_in_base_forecast": false,
+      "sentiment_score": 0.0,
+      "affected_company_ids": [
+        "C005"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     },
@@ -921,37 +953,6 @@
       "affected_company_ids": [
         "C001",
         "C010"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-16",
-      "fetched_at_almaty": "2026-12-17T16:26:17.083672+05:00",
-      "title": "Google Leads the World in AI Compute - Bismarck Brief",
-      "source_name": "Bismarck Brief",
-      "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9ieTFVS1B2QzUtc0hZZ2dsS0NTdkxObTFRU1JDTDFYTTg0RWk1OTZ6MzdjazBhS0s0N2ttdmFUREJ3R09MZzZYeHhnUmhWTmJiTFFHRnR5dzNVa1FqcUFBUTNINmR6eEgybWlHYXlUSDF5VWlLSmozS0I3Z2Zsdw?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C008"
-      ],
-      "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
-    },
-    {
-      "published_date": "2026-12-16",
-      "fetched_at_almaty": "2026-12-17T16:26:17.083672+05:00",
-      "title": "Oracle Just Struck a Rare Chip-Swap Deal With Google—Why I Can’t Stop Buying Even After a 9% Jump - 24/7 Wall St.",
-      "source_name": "24/7 Wall St.",
-      "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQU09ObDBxaFl0bFlPWWc2ZmlxY1ktZFJSNkJKWXRqQVRYTHB4b044Z0UtZFVuZm9zRVJXekdEMGdOOUR1Q3Y1eGxPRW5Lam5ONERldUpoeUF0U0hyMGRmRTZhQ0xPMUxGYVZUbmc1OEN3bE1VcE1NdHdGZVVVN0k1OFpKOHpWM0Y2cjR2VFhldUFVSFQwSDhTN2xIRXNJRk00SXFvZnFhOHdMZ3o4R2N3aVhwNFRoS015QXRjMl9CZjMxQjE5M283Sk9vVkZfZjRfRkJvemZB?oc=5",
-      "credibility_tier": "Tier 3 — Unverified / Rumor",
-      "credibility_badge": "⚠️ UNVERIFIED SOURCE",
-      "include_in_base_forecast": false,
-      "sentiment_score": 0.0,
-      "affected_company_ids": [
-        "C003",
-        "C008"
       ],
       "analytical_takeaway": "Auto-classified (Tier 3 — Unverified / Rumor). Sentiment +0.00. Excluded from base shock model due to unverified/rumor source."
     }
